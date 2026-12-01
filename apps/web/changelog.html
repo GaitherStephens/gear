@@ -11,12 +11,12 @@
 <meta name="theme-color" content="#0f1419">
 <meta property="og:site_name" content="GEAR">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://housingtriage.org/og-image.jpg?v=3">
+<meta property="og:image" content="https://housingtriage.org/og-image.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The GEAR home page: Housing assessment without the black box.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://housingtriage.org/og-image.jpg?v=3">
+<meta name="twitter:image" content="https://housingtriage.org/og-image.jpg?v=4">
 <script src="/theme-init.js?v=b6cc9f29"></script>
 <script src="/services.js"></script>
 <link rel="stylesheet" href="/heat.css?v=3e1a029c">
@@ -86,6 +86,13 @@
     </p>
 
     <section class="sect sect--entry">
+      <h2>2026-12-01 &middot; v0.102.1 &middot; Pilot Candidate 1 &middot; instrument 0.43.0-pilot &middot; A link to the code from the home page, and a new share picture</h2>
+      <p class="help"><b>What changed.</b> The home page now has one link to where GEAR's code and questions are published. The picture that shows when a link to this site is shared was taken again, so it shows the gear-in-a-house mark. The published copy's front page now says first that anyone can try GEAR here without installing anything.</p>
+      <p class="help"><b>What it does not change.</b> No question, answer, rule or result moved. The instrument stays 0.43.0-pilot.</p>
+      <p class="help"><b>Scope:</b> <span class="mono">all</span>. Both deployments ship from this commit.</p>
+    </section>
+
+    <section class="sect sect--entry">
       <h2>2026-12-01 &middot; v0.102.0 &middot; Pilot Candidate 1 &middot; instrument 0.43.0-pilot &middot; GEAR's code and questions are published, under open licenses</h2>
       <p class="help"><b>Published.</b> GEAR's code, questions, rules, wording, Spanish and documents are now published at <a href="https://github.com/GaitherStephens/gear">github.com/<wbr>GaitherStephens/<wbr>gear</a>. The code is under the Apache License 2.0. The questions, rules, wording, Spanish and documents are under Creative Commons Attribution 4.0. Anyone may use them and change them. A changed copy must say it was changed. It is offered as is, with no support.</p>
       <p class="help"><b>What changed underneath.</b> Little a visitor will notice, by design. Underneath, every address these pages send anything to now lives in one small file. Each feature that needs one of those addresses switches itself off cleanly when the address is empty: no request is made, and its button is hidden or the page says plainly that no such service is connected. The automated tests now use a made-up demo community instead of a real one. The repository now carries license labels and notices for its files.</p>
@@ -118,12 +125,12 @@
     <p class="attrib">Created by Gaither Stephens · <a href="https://gaitherresearch.org">GaitherResearch.org</a></p>
     <p class="hudnote">GEAR is not approved or endorsed by HUD. It is a beta decision-support tool and is not for production decisions.</p>
     <p class="asisnote"><a href="/governance#as-is">Offered as is: read the limits</a></p>
-    <div>© 2026 Gaither Stephens · <span class="ver">GEAR v0.102.0</span><span class="ver relcand"> · Pilot Candidate 1</span></div>
+    <div>© 2026 Gaither Stephens · <span class="ver">GEAR v0.102.1</span><span class="ver relcand"> · Pilot Candidate 1</span></div>
   </div>
 </footer>
 
 <button type="button" class="flagfab noprint" data-gd-flag="open" aria-label="Send feedback or flag a problem"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21.5V3.5"/><path d="M5 4.5h13.5l-2.8 4 2.8 4H5z"/></svg>Feedback</button>
-<script id="gd-flag-config" type="application/json">{"site":"housingtriage.org","version":"0.102.0"}</script>
+<script id="gd-flag-config" type="application/json">{"site":"housingtriage.org","version":"0.102.1"}</script>
 <script src="/prefs.js?v=d7de7790" defer></script>
 <script src="/heat-flag.js?v=325e959b" defer></script>
 <script src="/glossary.js?v=06ed6214" defer></script>

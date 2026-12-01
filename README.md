@@ -13,16 +13,27 @@ not approved or endorsed by HUD. It is not for production decisions.
 It is offered as is, with no support. Read [`docs/INTENDED_USE.md`](docs/INTENDED_USE.md)
 and the notice at <https://housingtriage.org/governance#as-is> before you use it.
 
+## Try it first
+
+You do not need to install anything to try GEAR. Open
+<https://housingtriage.org/assessment> in a browser. That preview runs the same
+code as this repository, and nothing you enter is saved or sent.
+
+To run your own copy you need a computer with Node.js 22 to build it and any
+static web host to publish it. There is no server and no database.
+
+## Who made it
+
 GEAR is made by Gaither Stephens. Its public home is <https://housingtriage.org>.
 GEAR was named HEAT until 2026-11-30; some file names and storage keys still use
 the old name on purpose.
 
 ## Status
 
-**Status:** v0.102.0, **Pilot Candidate 1**, instrument 0.43.0-pilot. A beta: not
+**Status:** v0.102.1, **Pilot Candidate 1**, instrument 0.43.0-pilot. A beta: not
 validated against housing outcomes, and not approved or endorsed by HUD.
 
-- **Release:** v0.102.0, Pilot Candidate 1. What a candidate version means is in
+- **Release:** v0.102.1, Pilot Candidate 1. What a candidate version means is in
   [`docs/RELEASE_POLICY.md`](docs/RELEASE_POLICY.md).
 - **Instrument:** 0.43.0-pilot. Every question is in
   [`instruments/core/0.1.0-pilot/`](instruments/core/0.1.0-pilot/) and on the

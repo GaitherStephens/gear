@@ -531,12 +531,12 @@ const html = `<!doctype html>
 <meta name="theme-color" content="#0f1419">
 <meta property="og:site_name" content="GEAR">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://housingtriage.org/og-image.jpg?v=3">
+<meta property="og:image" content="https://housingtriage.org/og-image.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The GEAR home page: Housing assessment without the black box.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://housingtriage.org/og-image.jpg?v=3">
+<meta name="twitter:image" content="https://housingtriage.org/og-image.jpg?v=4">
 <script src="/theme-init.js"></script>
 <script src="/services.js"></script>
 <link rel="stylesheet" href="/heat.css">
