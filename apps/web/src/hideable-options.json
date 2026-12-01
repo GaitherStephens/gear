@@ -1,0 +1,11 @@
+{
+  "about": "The answer choices a community configuration may hide (local-config.json hiddenOptions), each with the answer to pick instead. An answer may be listed here only when every GEAR engine treats it exactly like its twin, so hiding it can move no determination; packages/test-scenarios/src/hiddenOptions.test.ts runs the whole answer sweep both ways to prove it. Read by tools/build-deployment.mjs (validation, the questions page and the governance settings list) and by apps/web/src/app.ts (the line under the question).",
+  "items": {
+    "living_situation": {
+      "safe_haven": {
+        "instead": "emergency_shelter",
+        "basis": "A safe haven is literally homeless (HUD Category 1) exactly as an emergency shelter is, and 24 CFR 578.3 \"chronically homeless\" (1)(i) names the two side by side, so both are qualifying time for the chronic count. SHELTER_EQUIVALENT_SITUATIONS in @heat/instrument-schema holds both."
+      }
+    }
+  }
+}

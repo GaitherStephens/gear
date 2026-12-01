@@ -1,0 +1,26 @@
+{
+  "localConfigVersion": "demo-0.4.0",
+  "cocName": "Demo CoC",
+  "proxyMode": "preparation",
+  "participantLanguages": ["en", "es"],
+  "interventions": {
+    "psh": { "offered": true },
+    "rrh": {
+      "offered": true,
+      "localName": "Rapid Re-Housing (Demo CoC)",
+      "localNote": "Waitlist through the CE lead."
+    },
+    "th": {
+      "offered": false,
+      "localNote": "Demo CoC runs no transitional housing (documented suppression example)."
+    },
+    "emergency_shelter": { "offered": true },
+    "safe_haven": {
+      "offered": false,
+      "localNote": "Demo CoC has no safe haven projects."
+    },
+    "prevention_diversion": { "offered": true },
+    "street_outreach": { "offered": true }
+  },
+  "appealsContact": "Demo CoC coordinated entry lead (demo value; replace in production config)"
+}

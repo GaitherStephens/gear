@@ -1,0 +1,17 @@
+{
+  "about": "The words a community configuration may keep out of its help text (local-config.json hiddenTerms), each with every form it takes in the instrument, in English and in Spanish. A community lists the term; the forms come from here, so a configuration can never name a word the instrument does not use, and the build fails if a form is not found anywhere in the instrument. `continuations` are whole sentences that only finish the sentence before them (\"It is for people coming from the street.\" after \"A safe haven is a low barrier program.\"); one is dropped only when the sentence directly before it was. Read by apps/web/src/hidden-terms.mjs, which both apps/web/src/app.ts and tools/build-deployment.mjs use, so the question screen, the questions page and /revision drop the same sentences.",
+  "terms": {
+    "safe haven": {
+      "forms": {
+        "en": ["safe haven", "safe havens"],
+        "es": ["refugio seguro", "refugios seguros"]
+      },
+      "continuations": {
+        "en": ["It is for people coming from the street."],
+        "es": ["Es para quien viene de la calle."]
+      },
+      "pairsWith": "hiddenOptions living_situation safe_haven",
+      "basis": "A community with no safe haven hides the answer (hideable-options.json); the help text that explains what a safe haven is, or that says one counts, describes a place the community does not have. The rule the sentence states is unchanged: a safe haven elsewhere is recorded as an emergency shelter, which every engine treats the same way."
+    }
+  }
+}

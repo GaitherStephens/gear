@@ -1,0 +1,42 @@
+{
+  "localConfigVersion": "example-0.1.0",
+  "cocName": "Example Community CoC",
+  "proxyMode": "off",
+  "scenarioTesting": true,
+  "participantLanguages": [
+    "en",
+    "es"
+  ],
+  "appealsContact": "Your CoC's appeals contact (set this before use)",
+  "hiddenOptions": {
+    "living_situation": [
+      "safe_haven"
+    ]
+  },
+  "hiddenTerms": [
+    "safe haven"
+  ],
+  "interventions": {
+    "psh": {
+      "offered": true
+    },
+    "rrh": {
+      "offered": true
+    },
+    "th": {
+      "offered": true
+    },
+    "emergency_shelter": {
+      "offered": true
+    },
+    "safe_haven": {
+      "offered": false
+    },
+    "prevention_diversion": {
+      "offered": true
+    },
+    "street_outreach": {
+      "offered": true
+    }
+  }
+}

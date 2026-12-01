@@ -1,0 +1,60 @@
+# Which license covers which file (REUSE specification 3.x, https://reuse.software).
+# Decision D-163: Apache-2.0 for the software, CC-BY-4.0 for the instrument,
+# its wording and Spanish, the page text and the documents. NOTICE lists the
+# work of others included here. When more than one table below matches a
+# file, the LAST one wins: the broad tables come first and the exceptions
+# after them, so every file ends with exactly one license expression.
+# Every file is matched by at least one table.
+version = 1
+
+# 1. Software, configuration and build files.
+[[annotations]]
+path = [
+  ".gitignore", ".gitleaks.toml", ".github/**", "package.json", "package-lock.json",
+  "tsconfig.json", "vitest.config.ts", "NOTICE", "MANIFEST.sha256.json",
+  "packages/**", "tools/**", "assurance/**", "configs/**",
+  "apps/web/*.js", "apps/web/*.css", "apps/web/src/**",
+  "apps/web/_headers", "apps/web/robots.txt", "apps/web/sitemap.xml",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Gaither Stephens"
+SPDX-License-Identifier = "Apache-2.0"
+
+# 2. Content: the instrument, the wording and its Spanish, the page text,
+#    the pictures that are the project's own, and the documents.
+[[annotations]]
+path = [
+  "README.md", "SECURITY.md", "CONTRIBUTING.md", "CITATION.cff",
+  "docs/**", "instruments/**",
+  "apps/web/*.html", "apps/web/*.svg", "apps/web/*.jpg",
+  "apps/web/src/ui.en.json", "apps/web/src/ui.es.json",
+  "tools/study-pooled.json",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Gaither Stephens"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# 3. The browser bundle: GEAR's own code (Apache-2.0) and instrument and
+#    wording (CC-BY-4.0), with zod (MIT) and icon shapes from Lucide (ISC)
+#    and Feather (MIT) compiled in. See NOTICE.
+[[annotations]]
+path = ["apps/web/assessment.js"]
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "2026 Gaither Stephens",
+  "2025 Colin McDonnell",
+  "2026 Lucide Icons and Contributors",
+  "2013-2023 Cole Bemis",
+]
+SPDX-License-Identifier = "Apache-2.0 AND CC-BY-4.0 AND ISC AND MIT"
+
+# 4. The icon sprite's source: shapes from Lucide (ISC) and Feather (MIT).
+[[annotations]]
+path = ["tools/sprite.mjs"]
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "2026 Lucide Icons and Contributors",
+  "2013-2023 Cole Bemis",
+  "2026 Gaither Stephens",
+]
+SPDX-License-Identifier = "ISC AND MIT"

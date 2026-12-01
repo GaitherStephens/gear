@@ -1,0 +1,2274 @@
+/* GEAR shared design system. One look for every page.
+   Themes via html[data-theme] (set pre-paint by theme-init.js; default follows
+   the system). Color-vision variant via html[data-vision="colorblind"]
+   (Okabe-Ito accents; off by default). No state is ever color-only. */
+
+/* --warn-line is a RULE colour and --warn-ink is its readable twin, the same
+   split --cyan and --accent-ink already make. A rule or a glyph needs 3:1
+   (WCAG 1.4.11 non-text contrast) and an ink needs 4.5:1.
+
+   The light --warn-line was #d9b96a until the 2026-09-02 government-lens
+   audit, which measured it: 1.89:1 on white and 1.81:1 on --bg. That is a
+   real 1.4.11 failure, and it was drawn as a GLYPH in three places
+   (.zone--yellow, .iaband--caution, .evd__sens--moderate), one of which is
+   the zone mark on the page written to the person being assessed. The earlier
+   status-colour pass declared those three "out of scope"; a scope note is not
+   a contrast ratio. It is now #a8821f: 3.57:1 on white, 3.42:1 on --bg,
+   3.25:1 on --warn-bg. tools/contrast-check.mjs measures every token pair on
+   every commit so no palette can drift back under the line. */
+html[data-theme="light"] {
+  color-scheme: light; /* native controls must follow the CHOSEN theme, not the OS */
+  --cyan: #0099CC;
+  --accent-ink: #007399;
+  --fg: #1a1a1a; --muted: #4a4a4a; --bg: #fafaf7; --card-bg: #ffffff;
+  --line: #d5d2cb; --line-strong: #767470;
+  --err: #b3244a; --ok: #1c7a43;
+  --warn-bg: #fdf3e3; --warn-line: #a8821f; --warn-ink: #7a5f14;
+  --btn-ink: #06222c;
+  /* THE CATEGORICAL FAMILY. Nominal kinds, never ranks. See the colour
+     contract in docs/DESIGN_SYSTEM.md section 4c. */
+  --cat1: #12436D; --cat2: #0F7268; --cat3: #8E1A5A; --cat4: #6A4C9C;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --cyan: #01CCFF;
+  --accent-ink: #4fd6ff;
+  --fg: #e8e6df; --muted: #b3b0a6; --bg: #0f1419; --card-bg: #1a2129;
+  --line: #3d454e; --line-strong: #6b7681;
+  --err: #ff8fa8; --ok: #5fd39a;
+  --warn-bg: #2a2314; --warn-line: #8a7434; --warn-ink: #e0c070;
+  --btn-ink: #06222c;
+  --cat1: #7AB0E2; --cat2: #8FE9DB; --cat3: #DE7BAB; --cat4: #B195EE;
+}
+/* Colour-vision variant. --warn-line is remapped here as well as --err,
+   because the amber family became load-bearing wayfinding on the worker
+   result (documentation and data quality) at the same time as the red one
+   (safety). Okabe-Ito puts --err on the ORANGE slot, and the default amber
+   (#d9b96a / #8a7434) is an orange neighbour, so the two families sat one
+   hue apart for a deuteranope. Amber moves to the palette's YELLOW slot
+   instead, darkened on light backgrounds because #F0E442 on white is 1.2:1
+   and this variable is drawn as a glyph, not only as a rule. Every one of
+   these states also carries an icon and a word, so colour is confirming a
+   distinction the markup already makes; this only keeps it from confirming
+   the wrong one. */
+html[data-vision="colorblind"][data-theme="light"] {
+  --cyan: #0072B2; --accent-ink: #005a8e;
+  --err: #B24A00; --ok: #007a5e;
+  --warn-line: #8a6d00; --warn-ink: #7a6100;
+  --btn-ink: #ffffff;
+}
+html[data-vision="colorblind"][data-theme="dark"] {
+  --cyan: #56B4E9; --accent-ink: #7cc4ee;
+  --err: #E69F00; --ok: #66c2a4;
+  --warn-line: #F0E442; --warn-ink: #F0E442;
+}
+
+/* ---------- base ---------- */
+:root {
+  /* THE READING MEASURE, in one place, in pixels on purpose. A ch-based cap
+     gives every text size its own right edge (78ch of 15.6px help text ends
+     90px short of 78ch of 17px body text), so a page of mixed sizes has a
+     ragged stack of right edges no one can name. One pixel measure gives every
+     paragraph on the page the same right edge, whatever its size: 900px is 88
+     characters of 17px body text and 96 of the smaller help text, both inside
+     the range that keeps a reader from losing the start of the next line. */
+  --measure: 900px;
+}
+/* ---------------------------------------------------------------------------
+   THE TEXT SIZE SCALE (v0.80.0). Owner: "A font size button would be great
+   too that showed changed based on the font size. Make sure the font size
+   button works for the entire site. I've seen terrible font size buttons that
+   only do titles or stupid stuff."
+
+   ONE DECLARATION DOES THE WHOLE SITE, and it is a PERCENTAGE rather than a
+   pixel value on purpose. A px root font-size replaces the reader's own
+   browser preference instead of multiplying it (MDN, CSS font-size: "defining
+   font sizes in px is not accessible"), so somebody who has already set 20px
+   in their browser would be silently pushed back to 16. A percentage on the
+   root resolves against that preference, so 125% means a quarter larger than
+   whatever the reader already asked for.
+
+   Everything else in this sheet is then rem, which is why the pixel audit in
+   v0.80.0 was the actual work: 19 px font-sizes and 87 px glyph and control
+   boxes were converted, because a control that grows the body copy and leaves
+   the register cards, the flag panel and every icon at their old size is the
+   "only does titles" button the owner has seen and did not want.
+
+   It composes with browser zoom rather than fighting it (zoom scales CSS
+   pixels; this scales the root font), and the reflow gate is measured at 320
+   CSS pixels at EVERY step rather than only at 100%.
+
+   Written pre-paint by theme-init.js from heat.gaitherdyn:textsize, which is a
+   DEVICE preference under the shelf rule in docs/DESIGN_SYSTEM.md section 7:
+   it changes how the page looks, not what it says.
+--------------------------------------------------------------------------- */
+html { font-size: 100%; }
+html[data-textsize="125"] { font-size: 125%; }
+html[data-textsize="150"] { font-size: 150%; }
+
+* { box-sizing: border-box; margin: 0; }
+/* Nothing on this site is sticky, so an anchor only needs to clear the viewport
+   edge rather than a fixed header; 24px is the gap that keeps a section's
+   hairline rule from landing flush against the top of the screen. */
+html { scroll-padding-top: 24px; }
+/* In-page jumps animate, so a reader can see WHERE they were moved to. Anyone
+   who has asked their system for less motion gets the instant jump instead. */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg); color: var(--fg);
+  line-height: 1.55; font-size: 1.0625rem;
+  /* Room for the floating flag button. In rem, not px: the button's own
+     label grows with the text size, so a fixed reserve stops reserving
+     enough the moment somebody turns the text up. */
+  padding-bottom: 4.75rem;
+}
+a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+:focus-visible { outline: 3px solid #ffdd00; outline-offset: 2px; box-shadow: 0 0 0 6px #0b0c0c; border-radius: 4px; }
+/* Visually hidden, still in the accessibility tree. One class, so the pattern
+   is not re-invented as an inline style every time a screen reader needs a
+   word the eye does not (see app.ts, which had two copies of it). */
+.vh { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+/* A file path, a config key or a literal value, sitting inside a sentence.
+   <code> gets the browser's monospace for nothing; <span class="mono"> got
+   nothing at all, and there has never been a .mono rule in this stylesheet,
+   so twenty-two of them on /changelog and one on /governance have been
+   reading as ordinary body text since the day they shipped (v0.91.0). Same
+   family and the same size ratio the browser gives <code>, set here so the
+   two never read as different kinds of thing. */
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92em; overflow-wrap: anywhere; }
+/* WCAG 2.2 2.4.11 Focus Not Obscured. Three controls are fixed to the bottom
+   corners: Leave quickly, Feedback and Back to top. A browser scrolling a
+   newly focused element into view stops with its bottom edge on the viewport's
+   bottom edge, which is exactly where those three sit, so a control reached by
+   Tab can arrive underneath one of them.
+
+   Stated precisely, because the measurement says two different things. The AA
+   criterion (2.4.11, Minimum) is about a control being ENTIRELY hidden, and
+   GEAR passes it with or without this rule: the fixed controls are small
+   corner chips and every target is at least 24px, so no control was ever
+   completely covered. This is written for the part above that line: partial
+   obscuration, which is 2.4.12 (Enhanced, AAA) and is also just the difference
+   between seeing your focus ring and hunting for it. scroll-margin is the
+   platform's own answer, it costs nothing where nothing is fixed, and the
+   assurance suite measures the AA case on every build either way. */
+:where(a, button, input, select, textarea, summary, [tabindex]) {
+  scroll-margin-bottom: 80px;
+  scroll-margin-top: 12px;
+}
+.skip { position: absolute; left: -9999px; top: 0; background: #ffdd00; color: #0b0c0c; padding: 10px 16px; font-weight: 700; z-index: 100; }
+.skip:focus { left: 8px; top: 8px; }
+/* One shared container, and the ONLY thing on the page that centres itself.
+   Wide enough that grids, drawers and side-by-side cards can use the screen,
+   narrow enough that one column of text inside it is not marooned: at 1080px
+   the content box is 1040px and the 900px measure fills 87% of it. Prose is
+   capped separately (see "readable measure" below) so a wide window never
+   produces a 200-character line. */
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+/* Anything a person fills in stays a single readable column: question screens,
+   the intro, the interstitials, and check-your-answers. */
+.wrap--narrow { max-width: 760px; }
+/* Results, including a sample result, are reading surfaces rather than forms:
+   they get the full container so checklists and drawers can sit side by side.
+   app.ts already publishes the current screen as html[data-heat-item], so this
+   needs no extra plumbing. */
+html[data-heat-item="results"] .wrap--narrow,
+html[data-heat-item="sample"] .wrap--narrow { max-width: 1080px; }
+/* ---------- alignment system: ONE RAIL ----------
+   Every page has exactly ONE left rail: the container's own left padding edge.
+   A heading, a paragraph, a card grid and a card all start at the same x on
+   every page, at every width. Nothing between <main> and a block may cap or
+   centre itself, and the audit script fails the build if anything does.
+
+   This replaces a system with three competing widths: a 78ch paragraph cap
+   inside a 1010px centred prose column inside a 1160px container. On the
+   landing page that put the section heading and its intro on one rail and the
+   card grid below them on another, 55px apart, which reads as two pages
+   stacked; on every reading page it left a third of the width empty beside the
+   text. Neither is visible while reading the CSS and both are the first thing
+   anyone sees on a screenshot.
+
+   .col is kept as a no-op class so the markup on a dozen pages did not have to
+   change to make this true. It caps nothing and centres nothing. Do not give
+   it back a width: the rail is the whole rule.
+
+   The reading measure still exists, because a 1040px line is unreadable, but
+   it now belongs to the text (--measure, one value, one right edge) instead of
+   to a column that moved the text away from the rail. */
+.col { width: 100%; }
+
+/* ---------- banner + header ---------- */
+/* Burnt orange + centered (Gaither 2026-08-31): the 911 line must draw
+   the eye before anything else. Fixed color in both themes; white text
+   on #A64500 is >= 4.5:1. */
+.topbanner { background: #A64500; color: #fff; border-bottom: 1px solid #7c3300; padding: 8px 0; font-size: 0.88rem; text-align: center; }
+.topbanner strong { color: #fff; }
+header.site { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.headrow { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.brandmark { font-weight: 800; letter-spacing: 0.04em; color: var(--cyan); font-size: 1.2rem; text-decoration: none; }
+.brandname { color: var(--muted); font-size: 0.85rem; margin-right: auto; }
+.prefs { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.prefs fieldset { border: 0; padding: 0; display: flex; align-items: center; }
+.prefs legend { position: absolute; left: -9999px; }
+.seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 10px; overflow: hidden; }
+.seg label { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 12px; cursor: pointer; font-size: 0.82rem; color: var(--muted); position: relative; }
+.seg label + label { border-left: 1px solid var(--line); }
+.seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.seg input:checked + span { color: var(--fg); font-weight: 700; }
+.seg label:has(input:checked) { background: var(--card-bg); box-shadow: inset 0 -3px 0 var(--cyan); }
+.seg input:focus-visible + span { outline: 3px solid #ffdd00; outline-offset: 6px; }
+/* Header preference icons: monitor / sun / moon / eye. They ride beside the
+   labels, never instead of them, and take the brand accent when selected so
+   the chosen option reads at a glance. */
+.picon { flex: none; color: currentColor; }
+.seg .picon { width: 0.9375rem; height: 0.9375rem; margin-right: 7px; }
+.seg label:has(input:checked) .picon { color: var(--cyan); }
+/* NEVER A DEAD CHOICE. Spanish exists on the assessment and the participant
+   page and nowhere else, so on every other page prefs.js swaps the ES radio
+   for this: the same segment, the same second item, the same mark and the same
+   box, and an arrow saying it is a place rather than a state. It is styled
+   from .seg label deliberately, value by value, because the control has to
+   look like one control and not like a button with a link glued to it. */
+.seg .langgo { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 12px; font-size: 0.82rem; color: var(--muted); text-decoration: none; border-left: 1px solid var(--line); }
+.seg .langgo .picon { width: 0.9375rem; height: 0.9375rem; margin-right: 7px; }
+.seg .langgo:hover { color: var(--fg); background: var(--card-bg); }
+.seg .langgo:focus-visible { outline: 3px solid #ffdd00; outline-offset: -3px; color: var(--fg); }
+.seg .langgo__go { margin-left: 7px; color: var(--cyan); font-weight: 700; }
+/* The two plain buttons in the display group, the colour-vision toggle and the
+   text size button, are ONE box: same height, same border, same radius, same
+   quiet ink, so the header reads as one control family and not as a toggle
+   beside a widget. 44px of height at every width and every step (WCAG 2.5.5
+   Enhanced, the AAA line, which the rest of this site takes too). */
+.cbtoggle, .tszbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: transparent; color: var(--muted); font-size: 0.82rem; cursor: pointer; }
+.cbtoggle[aria-pressed="true"] { color: var(--fg); font-weight: 700; background: var(--card-bg); box-shadow: inset 0 -3px 0 var(--cyan); }
+.cbtoggle .picon, .tszbtn .picon { width: 1rem; height: 1rem; }
+.cbtoggle[aria-pressed="true"] .picon { color: var(--cyan); }
+/* ---------------------------------------------------------------------------
+   THE DISPLAY COLLAPSE (v0.74.0).
+
+   Five controls in the header (three theme radios, the colour-vision toggle
+   and the two-item language control) fit one row on a laptop and took THREE at
+   390px, where the header, the banner and the nav were 313px of chrome before
+   a phone showed a single word of the page. Below 700px the theme radios and
+   the colour-vision toggle now sit behind one button, "Display", and the
+   language control stays where it is: language is not a display preference in
+   the sense the other four are, it changes what the page SAYS, and a Spanish
+   reader should not have to find it behind a word written in English.
+
+   The markup is byte-identical on every page, because none of this is in the
+   markup: prefs.js moves the two controls into the panel at runtime, and this
+   stylesheet decides whether the panel is a panel or just part of the row. The
+   coherence gate compares the header block byte for byte across all eight
+   pages and that is exactly the property this must not break.
+
+   Above 700px the panel is display:contents, so its children are still the
+   same flex items of .prefs they always were and the wide header is what it
+   was in v0.73.0, to the pixel.
+--------------------------------------------------------------------------- */
+.dispbtn { display: none; }
+.disppanel { display: contents; }
+@media (max-width: 699px) {
+  /* Anchored to the HEADER ROW, not to .prefs. Below about 560px the control
+     group wraps onto a line of its own and sits at the START of it, so a panel
+     hung off its right edge opened leftwards off the screen (measured: 2px of
+     it outside the viewport at 390). The row is always the full content width,
+     so its right edge is the one edge that is in the same place at every
+     width. */
+  .headrow { position: relative; }
+  .dispbtn {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
+    border: 1px solid var(--line-strong); border-radius: 10px; background: transparent;
+    color: var(--muted); font-size: 0.82rem; cursor: pointer;
+  }
+  .dispbtn .picon { width: 1rem; height: 1rem; }
+  .dispbtn[aria-expanded="true"] { color: var(--fg); font-weight: 700; background: var(--card-bg); box-shadow: inset 0 -3px 0 var(--cyan); }
+  .dispbtn[aria-expanded="true"] .picon { color: var(--cyan); }
+  /* Closed is display:none rather than visibility or a height animation: a
+     control a screen reader can still reach, sitting behind a button that says
+     it is closed, is worse than no button. */
+  .disppanel {
+    display: none; position: absolute; top: calc(100% + 8px); right: 20px; z-index: 40;
+    flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px;
+    background: var(--card-bg); border: 1px solid var(--line-strong); border-radius: 12px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+    max-width: calc(100vw - 40px);
+  }
+  .disppanel--open { display: flex; }
+}
+/* Narrow screens: the icons cost width the header row does not have, so the
+   controls tighten by exactly what the icons add. Measured at 320-460px, the
+   preference row occupies the same rows and the same height it did before the
+   icons existed; labels stay visible and every target stays 44px. */
+@media (max-width: 460px) {
+  .dispbtn { padding: 0 8px; gap: 5px; font-size: 0.76rem; }
+  .dispbtn .picon { width: 0.875rem; height: 0.875rem; }
+  .prefs { gap: 8px; }
+  .seg label, .seg .langgo { padding: 0 6px; font-size: 0.76rem; }
+  .seg .picon, .seg .langgo .picon { width: 0.8125rem; height: 0.8125rem; margin-right: 3px; }
+  .seg .langgo__go { margin-left: 4px; }
+  .cbtoggle, .tszbtn { padding: 0 8px; gap: 5px; font-size: 0.76rem; }
+  .cbtoggle .picon, .tszbtn .picon { width: 0.875rem; height: 0.875rem; }
+}
+/* ---------- site navigation ----------
+   A second header row, identical on every surface, so no page is a dead end
+   that has to be left through the front page. It borrows the segmented
+   control's language rather than inventing a second one: muted by default,
+   full-strength text plus a cyan underline for the current page. The row sits
+   flush with the header's own bottom border (margin-bottom cancels the header
+   padding), so the underline lands ON that line instead of floating above it.
+   Links pad to 44px of height at every width and the row wraps to two lines
+   when it has to; nothing is hidden behind a menu button. */
+nav.sitenav { margin: 10px 0 -10px; border-top: 1px solid var(--line); }
+nav.sitenav .wrap { display: flex; flex-wrap: wrap; padding-left: 10px; padding-right: 10px; }
+nav.sitenav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px;
+  font-size: 0.86rem; color: var(--muted); text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+nav.sitenav a:hover { color: var(--fg); border-bottom-color: var(--line-strong); }
+nav.sitenav a[aria-current="page"] { color: var(--fg); font-weight: 700; border-bottom-color: var(--cyan); }
+/* Each destination carries a mark, in the same wire language as the preference
+   icons: 24-unit box, 2px stroke, round caps, no fill. The mark inherits the
+   link's colour rather than taking the brand accent, so the whole link (icon,
+   word and underline) brightens together on the current page and stays muted
+   everywhere else. It is always beside the word, never instead of it. */
+nav.sitenav a .picon { width: 0.9375rem; height: 0.9375rem; margin-right: 7px; }
+/* The header is now two rows tall, so a page that opens straight on its h1
+   would start flush against the nav underline. The landing hero already buys
+   its own 46px, so it is excluded; everything else gets a matching opening. */
+main > .wrap > h1:first-child,
+main > .wrap > .col:first-child:not(.hero) > h1:first-child,
+main.wrap > .col:first-child:not(.hero) > h1:first-child { margin-top: 26px; }
+/* Same reason on the assessment, which opens straight on a card. */
+main.wrap--narrow { padding-top: 22px; }
+@media (max-width: 460px) {
+  nav.sitenav .wrap { padding-left: 12px; padding-right: 12px; }
+  nav.sitenav a { padding: 0 8px; font-size: 0.8rem; }
+  nav.sitenav a .picon { width: 0.8125rem; height: 0.8125rem; margin-right: 5px; }
+}
+/* Below this the icons cost a third wrap line, and a nav that grows a row is a
+   worse trade than a nav without pictures. Labels never go: the words are the
+   navigation, the marks are decoration that has to earn its width. Measured at
+   320 and 390px, seven links wrap to exactly two rows with the icons hidden. */
+@media (max-width: 400px) {
+  nav.sitenav a .picon { display: none; }
+}
+
+/* ---------- content ---------- */
+.card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-bottom: 14px; }
+h1 { font-size: 1.35rem; line-height: 1.3; margin-bottom: 10px; }
+/* Headings wrap rather than push the page wide. At the largest text step on a
+   320px viewport a single long word ("homelessness") is most of the line, and
+   a heading that will not break is 25px of horizontal scroll (WCAG 1.4.10). */
+h1, h2, h3 { overflow-wrap: break-word; }
+/* Each screen moves focus to its own h1 so a screen reader announces the new
+   page. A heading is not a control and is not reachable by Tab, so it must not
+   also paint the focus ring: on arrival at the assessment and on every sample,
+   the ring drew a heavy black box around the page title. Clearing the outline
+   alone left the ring, because the ring is the box-shadow. */
+h1:focus, h1:focus-visible { outline: none; box-shadow: none; }
+/* Same reasoning for <main>, which gained tabindex="-1" on 2026-09-02. The
+   skip link's target has to be able to RECEIVE focus, or activating it moves
+   the scroll position and leaves the tab order where it was, which is the
+   failure the skip link exists to prevent. It is not an interactive control,
+   so a 3px ring around the entire page is noise rather than an indicator; the
+   next Tab lands on a real control and that one is ringed. */
+main[tabindex="-1"]:focus, main[tabindex="-1"]:focus-visible { outline: none; box-shadow: none; }
+h2 { font-size: 1.1rem; margin-bottom: 10px; font-weight: 680; }
+h3 { font-size: 0.98rem; margin: 10px 0 4px; }
+p { margin-bottom: 10px; }
+ul, ol { padding-left: 20px; margin-bottom: 10px; }
+li { margin-bottom: 5px; font-size: 0.93rem; }
+/* ---------- readable measure ----------
+   The container is wide so structure (grids, checklists, drawers, the SBAR
+   record) can use the room. Running prose must not follow it: past roughly 90
+   characters the eye loses the start of the next line. Cards, grids and
+   sections keep their full width; only the text inside them is capped, and
+   every capped block ends on the same right edge (see --measure). */
+main p, main li, .card dd, .card blockquote, .zone, .qitem h3 { max-width: var(--measure); }
+/* 1.4.10 again: prose breaks, the page does not scroll. One rejected-option
+   line on the Evidence Register ("Discharge-status detail (rejected): ...")
+   was a single unbreakable run 7px wider than a 320px viewport. */
+main p, main li, .card dd, main dt, main h1, main h2, main h3 { overflow-wrap: break-word; }
+
+.modehint { color: var(--accent-ink); font-size: 0.85rem; font-style: italic; margin: 2px 0 6px; }
+.help { color: var(--muted); font-size: 0.92rem; }
+/* A boxed callout is a band, not running prose, so it spans its card like the
+   status band it sits beside. Capping it at the reading measure gave a card
+   three consecutive notices with two different right edges. */
+.warn { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 8px; padding: 10px 12px; font-size: 0.92rem; }
+main p.warn, main .warn { max-width: none; }
+/* WCAG 2.5.8 target size. Both back links take this: the one under the
+   sample banner was a bare <a> measuring 183.9 x 17px with 21px of clear
+   space to the button above it, which is a real 2.5.8 failure and was the
+   only one axe found on the site. min-height plus the existing padding puts
+   every back link over 24px in both directions. */
+.backlink { display: inline-block; min-height: 24px; margin: 6px 0 10px; color: var(--accent-ink); background: none; border: none; font: inherit; font-size: 0.92rem; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; padding: 10px 10px 10px 0; }
+.cgroup .help { margin-top: 12px; }
+
+/* ---------- buttons ---------- */
+button { font: inherit; cursor: pointer; border-radius: 10px; border: 1px solid var(--line-strong); }
+.primary { display: block; width: 100%; min-height: 54px; padding: 13px; margin-top: 18px; background: var(--cyan); color: var(--btn-ink); font-weight: 700; border: none; font-size: 1.05rem; }
+.primary:hover { opacity: 0.92; }
+.secondary { display: block; width: 100%; min-height: 48px; padding: 11px; margin-top: 10px; background: transparent; color: var(--fg); font-size: 0.95rem; }
+.cta { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 24px; background: var(--cyan); color: var(--btn-ink); font-weight: 700; border-radius: 10px; font-size: 0.98rem; text-decoration: none; }
+.cta:hover { opacity: 0.92; text-decoration: none; }
+/* Quiet twin of the primary button: the shadow pilot is the second door on
+   the hero, offered without shouting. Outline style, same height and radius,
+   so the pair reads as one control group. Wraps under the primary on phones. */
+.cta--quiet { background: transparent; color: var(--accent-ink); border: 2px solid var(--cyan); }
+.cta--quiet:hover { background: var(--card-bg); opacity: 1; }
+.herocta { display: flex; flex-wrap: wrap; gap: 10px; }
+/* The landing sample card borrows the result page's own chip classes so its
+   color coding IS the sample page's color coding, not a lookalike: info for
+   determinations and discuss-first, neutral for quieter states. Sized down to
+   sit inside definition rows. */
+.srow .chip { margin-bottom: 0; font-size: 0.88rem; padding: 4px 12px; }
+.srow .catline--chip { font-size: 0.88rem; padding: 4px 12px; }
+.schips .chip { margin-bottom: 6px; }
+/* On the wide screens a 100%-width button stops reading as a control and
+   starts reading as a banner. Form screens keep the full-bleed button. */
+html[data-heat-item="results"] .primary, html[data-heat-item="results"] .secondary,
+html[data-heat-item="sample"] .primary, html[data-heat-item="sample"] .secondary { max-width: 560px; }
+
+/* ---------- forms (assessment) ---------- */
+/* Question progress: "N of about M", M = length of the currently active
+   sequence. Branching changes M, so the wording never promises a fixed total. */
+.qprogress { font-size: .8rem; color: var(--muted); margin-bottom: 6px; }
+.qprogressbar { height: 3px; background: var(--line); border-radius: 2px; margin-bottom: 14px; }
+.qprogressbar > span { display: block; height: 100%; background: var(--cyan); border-radius: 2px; }
+/* WHO THIS ASSESSMENT IS ABOUT. One quiet line under the progress bar on every
+   question screen and on check-your-answers. Six practitioner flags in one
+   round (188/189/190/192/195, 2026-08-10) said the same thing: the mode is
+   chosen once on the intro and then invisible, so a session that changes hands
+   mid-way, or a page read later, has nothing on it saying who was answering.
+   Quiet by design: it must be findable, never compete with the question. NOT
+   .noprint, because the printed page is exactly where the question gets asked
+   again. */
+.modeline { font-size: .8rem; color: var(--muted); margin: -6px 0 14px; padding-left: 10px; border-left: 3px solid var(--line-strong); }
+@media print { .modeline { color: #000; border-left-color: #000; } }
+/* The Easy Read block on the published questions page. Set apart with a rule
+   and a tint rather than only with indentation, because a reader comparing two
+   wordings of the same question needs to see instantly which one they are
+   reading. Reference-page styling only: nothing here touches the assessment. */
+.qeasyblock { margin: 10px 0 4px; padding: 10px 12px; border-left: 3px solid var(--cyan); background: var(--card-bg); border-radius: 0 8px 8px 0; }
+.qeasy__h { font-size: .8rem; font-weight: 600; color: var(--fg); margin: 0 0 6px; }
+.qeasy { font-size: .88rem; color: var(--muted); margin: 0 0 6px; line-height: 1.55; }
+.qeasy--parity { font-size: .8rem; font-style: italic; margin-bottom: 0; }
+
+/* ---------- Easy Read: "Say it simpler" (v0.72.0) ----------
+   ONE control, drawn as a small pill rather than as a link, because it is a
+   TOGGLE and a link that stays pressed is a link that looks broken. The
+   pressed state is carried by aria-pressed and by colour together, never by
+   colour alone (the same rule the colour-vision mode is built on): the label
+   does not change, the box fills in, and the border thickens.
+
+   .noprint on the row, because the printed page keeps whichever wording was on
+   screen and a paper copy has nothing to press. */
+.easyreadrow { margin: 0 0 12px; }
+.easyreadbtn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 14px; min-height: 44px;
+  border: 2px solid var(--line-strong); border-radius: 999px;
+  background: var(--bg); color: var(--fg);
+  font-size: .9rem; text-decoration: none; cursor: pointer;
+}
+.easyreadbtn::before {
+  content: ""; width: 0.875rem; height: 0.875rem; flex-shrink: 0;
+  border: 2px solid var(--line-strong); border-radius: 4px; background: transparent;
+}
+.easyreadbtn[aria-pressed="true"] { border-color: var(--cyan); color: var(--fg); }
+.easyreadbtn[aria-pressed="true"]::before { border-color: var(--cyan); background: var(--cyan); }
+/* ONE IDEA PER LINE. The breaks come from the instrument (see linedParagraph
+   in app.ts); this is only what makes each idea occupy its own line and gives
+   the block the extra leading that short lines need to read as a list rather
+   than as a broken paragraph. */
+.easylines { margin-top: 8px; }
+.easylines .easyline { display: block; line-height: 1.65; }
+.easylines .easyline + .easyline { margin-top: 2px; }
+
+/* Button that reads as a link (inline quick-exit affordance on safety items). */
+.linkbtn { background: none; border: none; padding: 4px 0; margin: 0; font: inherit; color: inherit; text-align: left; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.radios { display: grid; gap: 10px; margin: 14px 0 4px; }
+.radio { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 8px 14px; border: 2px solid var(--line-strong); border-radius: 10px; cursor: pointer; background: var(--bg); }
+/* Custom-drawn radio: identical in every browser and OS/theme combination.
+   Unselected = empty ring; selected = filled dot. Never ambiguous. */
+.radio input {
+  appearance: none; -webkit-appearance: none;
+  width: 1.625rem; height: 1.625rem; flex-shrink: 0; margin: 0; cursor: pointer;
+  border: 2.5px solid var(--line-strong); border-radius: 50%;
+  background: var(--card-bg);
+}
+.radio input:checked {
+  border-color: var(--cyan);
+  background: radial-gradient(circle, var(--cyan) 0 42%, transparent 48%);
+}
+/* Checkbox rows (multi-select items) reuse the row shell above and change
+   only the control: a SQUARE that fills with a square, so "choose as many as
+   fit" can never be mistaken for "choose one". Drawn with a background
+   gradient rather than a pseudo-element, because ::after on an input is not
+   reliable across browsers, and in theme variables rather than a fixed white
+   tick, so it holds in light, dark and colorblind mode. */
+.radio--check input { border-radius: 6px; }
+.radio--check input:checked {
+  border-color: var(--cyan);
+  background: linear-gradient(var(--cyan), var(--cyan)) center / 58% 58% no-repeat, var(--card-bg);
+}
+.radio__icon { flex-shrink: 0; display: inline-flex; color: var(--muted); }
+.radio__icon svg { width: 22px; height: 22px; }
+.radio:has(input:checked) .radio__icon { color: var(--accent-ink); }
+.radio span { font-size: 1rem; }
+.radio:has(input:checked) { border-color: var(--cyan); border-width: 3px; padding: 7px 13px; background: var(--card-bg); }
+.radio:hover { border-color: var(--cyan); }
+.ordivider { color: var(--muted); font-size: 0.9rem; padding-left: 4px; font-weight: 700; }
+.numrow { display: flex; gap: 12px; margin: 14px 0 4px; }
+.numgroup { display: flex; flex-direction: column; gap: 4px; }
+.numgroup label { font-size: 0.9rem; color: var(--muted); }
+.textinput { padding: 12px; font: inherit; font-size: 1.05rem; border-radius: 8px; border: 2px solid var(--line-strong); background: var(--bg); color: var(--fg); min-height: 52px; }
+.textinput.w4 { width: 7ch; } .textinput.w2 { width: 5ch; } .textinput.w6 { width: 10ch; }
+.textinput[aria-invalid="true"] { border-color: var(--err); }
+.errorsummary { border: 4px solid var(--err); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+.errorsummary h2 { color: var(--err); margin-bottom: 6px; }
+.errorsummary a { color: var(--err); font-weight: 650; }
+.fielderror { color: var(--err); font-weight: 650; font-size: 0.95rem; margin: 8px 0 0; border-left: 4px solid var(--err); padding-left: 10px; }
+/* Phase label on the check-your-answers screen. It reuses the SBAR band
+   heading (the site's existing "label inside a card" idiom) and only adds the
+   space above it that a group heading needs. */
+.sumgroup { margin-top: 20px; }
+.sumgroup:first-of-type { margin-top: 10px; }
+.sumrow { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.sumrow dt { font-size: 0.9rem; color: var(--muted); }
+.sumrow dd { font-size: 0.98rem; margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sumrow__a { min-width: 0; }
+.sumrow .change { flex: 0 0 auto; background: none; border: none; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; font-size: 0.92rem; min-height: 44px; min-width: 60px; }
+
+/* ---------- results ---------- */
+/* ---------------------------------------------------------------------------
+   THE PILL, AND WHAT IS NOT ONE (v0.81.0).
+
+   A pill is GEAR'S OWN OUTPUT: a determination it reached, or a state of the
+   record it is tracking. A value the person GAVE is not an output and is not a
+   pill; it is .dval below, plain and one step quieter, because dressing
+   somebody's answer as a determination is how a tool that decides nothing ends
+   up looking like a tool that decided seven things. docs/DESIGN_SYSTEM.md
+   section 4f is the rule and tools/encoding-check.mjs holds it.
+
+   ONE PILL, ONE MARK. A pill whose colour says WHICH KIND, or says nothing at
+   all, carries its output's own sprite mark and .chip--mk drops the generic
+   dot, because two glyphs in one pill is not a layer, it is clutter. A pill
+   whose colour says WHAT STATE keeps the state glyph its family already owns:
+   the tick, the bang, the triangle, the ring. Every family's glyph is a
+   different SHAPE, which is what keeps them apart with the colour removed.
+--------------------------------------------------------------------------- */
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; font-size: 0.95rem; font-weight: 650; margin-bottom: 10px; border: 2px solid var(--line-strong); max-width: 100%; overflow-wrap: anywhere; }
+.chip::before { font-weight: 800; }
+.chip.ok { color: var(--ok); border-color: var(--ok); } .chip.ok::before { content: "✓"; }
+.chip.info { color: var(--accent-ink); border-color: var(--accent-ink); } .chip.info::before { content: "●"; }
+/* Urgency is filled and the calm value is a plain outline, so "an immediate
+   action was identified" and "none was" differ in WEIGHT as well as in hue and
+   in glyph. The one thing this must never become is a green all-clear: that
+   was the v0.55 mistake (a green tick reading "No immediate emergency
+   identified" on somebody in month 13 outside), and it is why the calm value
+   is the quietest pill on the page rather than the loudest. */
+.chip.alert { color: var(--err); border-color: var(--err); background: color-mix(in srgb, var(--err) 10%, transparent); } .chip.alert::before { content: "!"; }
+.chip.neutral { color: var(--muted); } .chip.neutral::before { content: "○"; }
+.chip.chip--mk::before { content: none; }
+.chip--mk .uicon { width: 1rem; height: 1rem; margin-right: 0; color: currentColor; }
+
+/* A VALUE THE PERSON GAVE. No border, no dot, no pill: one weight below the
+   determination beside it, so a reader can see which lines GEAR is answerable
+   for before reading a word. It is not muted to the point of being secondary
+   text, because it is the answer and it has to stay readable at 4.5:1. */
+.dval { display: inline-flex; align-items: center; gap: 8px; font-weight: 400; color: var(--fg); font-size: 0.95rem; min-width: 0; overflow-wrap: anywhere; }
+.opt { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; }
+details summary { cursor: pointer; color: var(--accent-ink); font-size: 0.92rem; margin-bottom: 8px; min-height: 44px; display: flex; align-items: center; }
+
+/* ---------- client card (chart header) ---------- */
+.samplebanner { border: 2px dashed var(--line-strong); }
+/* The persona's own mark, the same one on its switcher pill, replaces the
+   generic ◉ that used to prefix every sample heading. */
+.samplebanner h1 { display: flex; align-items: center; flex-wrap: wrap; min-width: 0; }
+.samplebanner h1 .hicon { width: 1.625rem; height: 1.625rem; color: var(--accent-ink); }
+/* One alignment story, on the screens that had two. The banner's heading and
+   its two paragraphs used to hug the left edge of a 1120px card while the
+   button and the back link sat centred, so the card read as two compositions
+   stacked. From 700px up everything joins one centred group; the paragraph
+   keeps its own measure so a centred line is never long. A phone is
+   deliberately excluded: there the card is already the width of the text,
+   centring would only make five lines of body copy ragged on both edges, and
+   nothing is out of balance to begin with. */
+@media (min-width: 700px) {
+  .samplebanner { text-align: center; }
+  .samplebanner h1 { justify-content: center; }
+  .samplebanner p { max-width: 66ch; margin-left: auto; margin-right: auto; }
+}
+/* Below that breakpoint the card is a left-flowing card like any other, so its
+   .cgroup (the call to action plus the back link) drops back into the left rail
+   with the copy above it rather than centring against it. */
+@media (max-width: 699px) {
+  .samplebanner .cgroup { text-align: left; }
+  .samplebanner .cgroup > * { margin-left: 0; margin-right: 0; }
+}
+.cardhead { border-top: 4px solid var(--cyan); }
+.cardhead__top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.cardhead__top h1 { margin-bottom: 4px; }
+.cardhead__meta { display: flex; gap: 6px 10px; align-items: center; flex-wrap: wrap; color: var(--muted); font-size: 0.85rem; }
+.modechip { border: 1px solid var(--line-strong); border-radius: 999px; padding: 3px 10px; font-weight: 650; color: var(--fg); }
+.sbar { margin: 14px 0; }
+.sbar__h { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; border-bottom: 1px solid var(--line); padding-bottom: 4px; margin-bottom: 8px; }
+/* The SBAR band marks (2026-08-07). Small, because the label is small: these
+   are landmarks on a long record, not headlines. */
+.sbar__h .hicon { width: 0.875rem; height: 0.875rem; margin-right: 6px; vertical-align: -2px; }
+.sbar__lede { font-size: 1.12rem; font-weight: 650; line-height: 1.45; }
+.iaband { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; border-radius: 10px; padding: 12px 14px; margin: 14px 0; border: 2px solid; }
+/* There is deliberately NO --ok band. The status band is exception-only (see
+   buildClientCard): green never appears beside a housing crisis, so a green
+   all-clear rule sitting unused in this sheet was a loaded gun. Removed
+   2026-08-28 with the consistency sweep, along with an unused --neutral. */
+.iaband--alert { border-color: var(--err); color: var(--err); background: color-mix(in srgb, var(--err) 10%, transparent); }
+.iaband--alert::before { content: "!"; font-weight: 800; }
+.iaband__label { font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.iaband strong { font-size: 1.02rem; }
+.arow { margin-bottom: 12px; }
+.arow__head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 2px; }
+.arow__name { font-weight: 650; font-size: 0.95rem; }
+.arow .chip { margin-bottom: 0; font-size: 0.88rem; padding: 4px 10px; }
+.arow .catline--chip { font-size: 0.88rem; }
+.steps { padding-left: 22px; }
+.steps li { font-size: 0.95rem; margin-bottom: 8px; }
+.confnote { border-top: 1px dashed var(--line); padding-top: 8px; margin-top: 4px; }
+.flagchips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.flagchip { border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px 12px; font-size: 0.85rem; color: var(--fg); background: var(--bg); }
+
+/* ---------- contextual + floating flags ---------- */
+.flagline { margin-top: 16px; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.raterow { display: inline-flex; align-items: center; gap: 6px; }
+.ratebtn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.ratebtn:hover { color: var(--accent-ink); border-color: var(--accent-ink); }
+.ratebtn svg { width: 1.25rem; height: 1.25rem; }
+.primary .radio__icon, .secondary .radio__icon { margin-right: 8px; vertical-align: -3px; }
+.primary .radio__icon { color: inherit; }
+.primary .radio__icon svg, .secondary .radio__icon svg { width: 18px; height: 18px; }
+.gd-flag-trigger { min-height: 44px; display: inline-flex; align-items: center; }
+/* STD-48: Feedback (bottom left) and back to top (bottom right) are ONE
+   system, on GEAR and on every other Gaither site. Both 48px tall, 24px from
+   the bottom and from their side (16px at 480px wide or less) plus the
+   iPhone home-bar inset; the same fill, 2px ring, icon colour and shadow. On
+   a phone the Feedback pill becomes a 48px circle, so the two centres sit on
+   one line; its word stays in the accessible name. Both step aside while the
+   feedback form is open, and neither prints. The numbers are the network
+   kit's. GEAR draws its own pair
+   because it runs its own flag widget, so the kit never mounts one here.
+   The hover ring and icon move to --accent-ink rather than darkening the
+   fill: --cyan on a white card is 3.3:1, and any darker fill under it drops
+   below the 3:1 a glyph needs (WCAG 1.4.11). */
+.flagfab, .backtop {
+  --gd-fab-inset: 24px;
+  --gd-fab-bg: var(--card-bg); --gd-fab-ring: var(--cyan); --gd-fab-fg: var(--fg);
+  --gd-fab-bg-hover: var(--bg); --gd-fab-ring-hover: var(--accent-ink);
+  position: fixed; bottom: calc(var(--gd-fab-inset) + env(safe-area-inset-bottom, 0px));
+  height: 48px; box-sizing: border-box; border-radius: 999px; cursor: pointer;
+  background: var(--gd-fab-bg); border: 2px solid var(--gd-fab-ring);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.flagfab {
+  left: var(--gd-fab-inset); z-index: 900;
+  display: inline-flex; align-items: center; gap: 8px; padding: 0 18px;
+  color: var(--gd-fab-fg); white-space: nowrap;
+  font-size: 0.9rem; font-weight: 650;
+  text-decoration: none;
+}
+.flagfab .picon { width: 1.0625rem; height: 1.0625rem; color: var(--gd-fab-ring); }
+.flagfab:hover, .backtop:hover, .backtop:focus-visible {
+  background: var(--gd-fab-bg-hover); border-color: var(--gd-fab-ring-hover);
+}
+.flagfab:hover .picon, .backtop:hover, .backtop:focus-visible { color: var(--gd-fab-ring-hover); }
+/* The site focus ring is a yellow outline on a dark halo drawn as a
+   box-shadow; the pair's own shadow would otherwise replace the halo. */
+.flagfab:focus-visible, .backtop:focus-visible { box-shadow: 0 0 0 6px #0b0c0c, 0 8px 24px rgba(0, 0, 0, 0.35); }
+html.gd-flag-open .flagfab, html.gd-flag-open .backtop { display: none; }
+@media (max-width: 480px) {
+  .flagfab, .backtop { --gd-fab-inset: 16px; }
+  /* The circle: the word is drawn at zero size, not removed, so it stays in
+     the button's text and its name ("Send feedback or flag a problem"). */
+  .flagfab { width: 48px; padding: 0; gap: 0; justify-content: center; font-size: 0; }
+}
+
+/* ---------- participant card + zones ---------- */
+.youcard { border-top: 4px solid var(--ok); }
+/* The participant card's own headings. It leads the client view, so its title
+   is the page's h1 and its four sections are h2 (2026-08-07: the client view
+   had no h1 at all, which left focusHeading() with nothing to move focus to
+   after a view switch and the page with no top-level heading). */
+.youcard h2 { margin-top: 12px; }
+.zones { display: grid; gap: 8px; margin-top: 14px; }
+.zone { border-left: 5px solid; border-radius: 6px; padding: 8px 12px; font-size: 0.93rem; background: var(--bg); }
+.zone__glyph { margin-right: 8px; font-weight: 800; }
+/* The zone mark takes the zone's own color, not the section-icon cyan. */
+.zone__glyph .hicon { width: 1.0625rem; height: 1.0625rem; margin-right: 0; color: inherit; vertical-align: -3px; }
+.zone--green { border-color: var(--ok); } .zone--green .zone__glyph { color: var(--ok); }
+.zone--yellow { border-color: var(--warn-line); } .zone--yellow .zone__glyph { color: var(--warn-line); }
+.zone--red { border-color: var(--err); } .zone--red .zone__glyph { color: var(--err); }
+
+/* ---------- tooltips: ONE system for the whole site ----------
+   Owner ruling 2026-08-28: one tooltip, "modern like [the owner's news site]". Two
+   kinds of trigger, one panel, one style, one dismissal model:
+     button.gloss   a term wrapped automatically in prose by glossary.js
+     [data-tip]     anything else that carries an explanation (see that file's
+                    header for the three title= attributes this replaced)
+   Colours come from the theme tokens, so the panel is correct in light, dark
+   and both colourblind variants without a single per-theme override. */
+button.gloss,
+[data-tip]:not(button):not(a) {
+  display: inline; padding: 0; margin: 0; border: none; background: none;
+  font: inherit; color: inherit; cursor: help;
+  border-bottom: 1.5px dotted var(--accent-ink);
+  border-radius: 0;
+}
+button.gloss:hover, button.gloss:focus-visible,
+[data-tip]:not(button):not(a):hover,
+[data-tip]:not(button):not(a):focus-visible {
+  border-bottom-style: solid; color: var(--accent-ink);
+}
+/* A trigger that keeps its own action (the quick-exit button, the sample
+   switcher) is left entirely alone: it keeps its own look and its own
+   pointer cursor, because it is still a button first and the panel is the
+   thing it says about itself, not the thing it does. */
+
+/* FIXED, not absolute: the panel is placed against the viewport by
+   glossary.js, which is what lets one clamp keep it inside the gutters at
+   390px and at 1440px without a second code path. */
+.heattip {
+  position: fixed; z-index: 950; max-width: 340px;
+  background: var(--card-bg); color: var(--fg);
+  border: 1px solid var(--line-strong); border-left: 4px solid var(--cyan);
+  border-radius: 10px; padding: 10px 14px;
+  font-size: 0.88rem; line-height: 1.5;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  opacity: 0; transform: translateY(2px);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+.heattip.is-open { opacity: 1; transform: none; }
+/* The caret is a rotated square wearing the panel's own border, with the two
+   sides that face into the panel removed. glossary.js sets its left offset so
+   it keeps pointing at the trigger after the panel has been clamped, and
+   hides it when the clamp moved the panel too far for it to mean anything. */
+.heattip__caret {
+  position: absolute; width: 10px; height: 10px; margin-left: -5px;
+  background: var(--card-bg); border: 1px solid var(--line-strong);
+  transform: rotate(45deg);
+}
+.heattip[data-place="below"] .heattip__caret { top: -6px; border-right: 0; border-bottom: 0; }
+.heattip[data-place="above"] .heattip__caret { bottom: -6px; border-left: 0; border-top: 0; }
+/* Source line inside a tooltip: the primary document behind the definition.
+   Same link treatment as everywhere else; its own line so the definition
+   stays a plain sentence. */
+/* The definition itself. glossary.js has always put the sentence in its own
+   div so the source link below it can be a block; the class on that div had no
+   rule, so a long definition ran to the panel's own edge treatment rather than
+   its own (v0.91.0). Nothing dramatic and nothing anybody reported, which is
+   the point: a class that resolves to nothing is invisible from the inside. */
+.heattip__d { margin: 0; overflow-wrap: anywhere; }
+.heattip__src { display: block; margin-top: 8px; font-size: 0.82rem; }
+@media (prefers-reduced-motion: reduce) { .heattip { transition: none; } }
+@media print {
+  button.gloss, [data-tip] { border-bottom: none; }
+  .heattip { display: none; }
+}
+
+/* ---------- questions review page ----------
+   A question is a self-contained unit (wording, proxy wording, help, answer
+   choices), so it is a card, not a row in a stack. Cards deal into two columns
+   from 1000px up, which is what turns a 60-screen scroll of hairlines into a
+   page that reads as designed for the width. Module headings are the only
+   full-width members of the grid, so a module always starts a fresh row.
+   Cards STRETCH to their row's height. align-items:start was the earlier
+   choice and it is what put a hole under every short card: two questions side
+   by side, one three lines and one eight, left five lines of nothing under the
+   short one and a visibly broken row. Equal-height cards in a row is what a
+   card grid means. */
+.qgrid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 1000px) { .qgrid { grid-template-columns: repeat(2, 1fr); } }
+/* A grid track's default minimum is its content's min-content width, so one
+   long unbreakable string would widen the column past the viewport. */
+.qgrid > *, .evdgrid > * { min-width: 0; }
+.qgrid__head, .evdgrid__head { grid-column: 1 / -1; margin: 16px 0 0; padding-top: 18px; border-top: 1px solid var(--line); font-size: 1.1rem; }
+.qgrid__head:first-child, .evdgrid__head:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+/* How many questions are in this group, set as data rather than as part of the
+   sentence: a reader scanning for "the short one" finds the number without
+   reading the heading. */
+.qgrid__count { font-weight: 400; font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.qgrid__count::before { content: "· "; }
+/* Who is asked this group and why. It spans the grid with its heading, so the
+   note is read before the cards rather than beside the first one, and it keeps
+   the page measure so it ends on the same right edge as every other paragraph
+   on the site. */
+.qgrid__note { grid-column: 1 / -1; margin: 6px 0 2px; max-width: var(--measure); color: var(--muted); font-size: 0.92rem; }
+/* Equal-height cards leave slack inside the shorter one. The answer choices
+   take it: they are the one row in the card that is a control rather than
+   prose, so they sit on the card's floor and line up with the answers of the
+   card beside them. A short card then reads as composed rather than as a card
+   with a hole under it. */
+.qitem { background: var(--card-bg); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; }
+.qitem h3 { margin: 0 0 4px; font-size: 1rem; }
+.qitem .qhelp { color: var(--muted); font-size: 0.88rem; margin-bottom: 6px; }
+.qopts { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; }
+.qitem .qopts { margin-top: auto; padding-top: 8px; }
+.qopt { border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: 0.85rem; color: var(--muted); }
+.qmeta { font-size: 0.8rem; color: var(--muted); }
+.qproxy { font-size: 0.88rem; color: var(--muted); font-style: italic; }
+/* THE PHASE (v0.74.0). Which part of the conversation the question belongs to,
+   read from the instrument rather than from the page. It is the label a person
+   actually sees above the question on the assessment screen, so it belongs on
+   the page that publishes what they see. Small, uppercase, muted: a filing
+   label, never a heading competing with the question itself. */
+.qphase { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+/* THE ITEM-TO-ITEM LINK (v0.74.0). One question, two pages: /questions says
+   what is asked, /evidence says why. The link sits on the card's floor, under
+   the answers, because it is what a reader wants AFTER reading the question,
+   not instead of it. On the register the same link points the other way and
+   sits under the question line, which is where the reader is when they want
+   the wording. */
+.qitem .qwhy { margin: 10px 0 0; padding-top: 8px; font-size: 0.85rem; }
+.evd .qwhy { font-size: 0.85rem; }
+/* The pointer between the two pages, at the top of each. It replaced a nav
+   slot: two adjacent nav items for two views of one list asked a reader to
+   choose between them before knowing what either was. */
+.qtoevidence { font-size: 0.95rem; margin-bottom: 10px; }
+.qtoevidence a { font-weight: 700; }
+
+/* ---------- questions page: jump menu ----------
+   Eight groups and thirty-four cards is more than anyone should scroll blind,
+   so the page carries its own table of contents under the introduction. It is
+   a block on the page's single left rail like every other block (see ONE
+   ALIGNMENT PER CONTAINER), and the links wear the same pill shape as the
+   answer choices in the cards below, so the menu reads as part of the
+   instrument rather than as a second navigation bar competing with the site
+   nav in the header. */
+.qjump { margin: 20px 0 4px; padding: 14px 16px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 12px; }
+.qjump__h { margin: 0 0 10px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+.qjump__list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.qjump__list li { margin: 0; }
+.qjump__list a {
+  display: inline-flex; align-items: center; gap: 7px;
+  border: 1px solid var(--line); border-radius: 999px; padding: 5px 13px;
+  font-size: 0.9rem; text-decoration: none; color: var(--fg);
+}
+/* The pill wears the same mark as the heading it jumps to (2026-08-07), at
+   pill size: 15px, the size the nav icons run at, with the margin dropped
+   because the flex gap already spaces it. */
+.qjump__list a .hicon { width: 0.9375rem; height: 0.9375rem; margin-right: 0; vertical-align: 0; }
+.qjump__list a:hover .hicon, .qjump__list a:focus-visible .hicon { color: currentColor; }
+.qjump__list a:hover, .qjump__list a:focus-visible { border-color: var(--cyan); color: var(--accent-ink); }
+.qjump__n { color: var(--muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.qjump__list a:hover .qjump__n, .qjump__list a:focus-visible .qjump__n { color: inherit; }
+
+/* ---------- evidence register ----------
+   Each entry is long (evidence, reason kept, alternatives, risks, what it
+   changes, review status), so entries are cards and the cards deal into two
+   columns from 1100px up: one column of 60 hairline-separated blocks was the
+   shape that read as a narrow site stretched wide. Entries stretch to their
+   row's height for the same reason the question cards do: a short entry beside
+   a long one used to leave a hole the size of the difference. */
+.evdgrid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+/* GROUP HEADINGS (v0.71.0). The register lists the same items in the same
+   order as /questions, which has had group headings since 2026-08-07, and the
+   plain-words ruling asks for one summary per group. So the two pages now use
+   the same heading shape, the same marks and the same count chip. */
+@media (min-width: 1100px) { .evdgrid { grid-template-columns: repeat(2, 1fr); } }
+.evd { background: var(--card-bg); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+/* Entry titles are machine ids (chronic_institution_stays), which have no break
+   opportunity: an auto-sized grid track would widen to fit one and push the
+   page sideways at 320px. The id may break; the layout may not. */
+.evd h3 { font-size: 1.05rem; margin-bottom: 8px; overflow-wrap: anywhere; }
+/* Sensitivity mark (2026-08-07): a level, so it is drawn as a level. Colour is
+   a second cue only, never the cue: the bar count carries it, which is what
+   keeps it readable in colorblind mode and in print. */
+.evd h3 > .hicon { width: 1.125rem; height: 1.125rem; margin-right: 7px; vertical-align: -3px; }
+.evd h3 > .evd__sens--low { color: var(--muted); }
+.evd h3 > .evd__sens--moderate { color: var(--warn-line); }
+.evd h3 > .evd__sens--high { color: var(--err); }
+.evd p { margin-bottom: 8px; }
+.evd p:last-child { margin-bottom: 0; }
+
+/* ---------- footer ---------- */
+footer.site { border-top: 1px solid var(--line); padding: 22px 0 30px; margin-top: 26px; font-size: 0.85rem; color: var(--muted); }
+/* The attribution line. It replaced a five-link list of the other sites in the
+   network on 2026-09-04 (v0.69.2): GEAR is a housing triage tool a person may
+   be reading during the worst week of their life, and a row of links out to
+   unrelated properties is the footer of a marketing site, not of this one.
+   What a reader can reasonably want from here is who made it and where the
+   method is written up, so that is what is left. */
+.attrib { margin: 0 0 6px; max-width: var(--measure); }
+/* WCAG 2.2 2.5.8 Target Size (Minimum). These were 21px tall. The 24px floor
+   is kept even though the one remaining link now sits inside a sentence and
+   could claim the inline exception: it costs nothing here, and the exception
+   is a licence to be smaller rather than a reason to be. inline-flex keeps
+   the underline and the wrap behaviour exactly as they were. */
+footer.site a { display: inline-flex; align-items: center; min-height: 24px; }
+.ver { font-variant-numeric: tabular-nums; }
+/* The HUD non-endorsement statement, on every page. Same colour and size
+   as the rest of the footer: it is a standing fact about the product, not
+   an alert, and dressing it as an alert on eight pages would teach readers
+   to stop seeing it. It sits above the copyright line because a reader who
+   reaches the footer at all reads downward from the link list. */
+.hudnote { margin: 0 0 6px; max-width: var(--measure); }
+/* The pointer to the as-is notice (v0.101.0). One link, on every page, to the
+   notice's one home at /governance#as-is. Quiet like the line above it, for
+   the same reason, and no mark: the footer is the quietest thing on the page
+   (docs/DESIGN_SYSTEM.md 4b, "four places that were considered"). */
+.asisnote { margin: 0 0 6px; max-width: var(--measure); }
+
+/* ---------- landing extras ---------- */
+/* The headline is display type, so it is allowed the whole container; the lede
+   is running text, so it takes the same measure and the same right edge as
+   every other paragraph on the site. It used to stop at 760px, which is where
+   the hero read as a narrow site inside a wide one. */
+.hero { padding: 46px 0 20px; }
+.hero h1 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); max-width: none; }
+.hero h1 em { color: var(--cyan); font-style: normal; }
+/* The hero h1 carries the page's own mark, like every other h1 on the site
+   (v0.75.0: the landing page was the one page whose title had none, which is
+   a small part of why it read as a different site). It scales with the
+   headline rather than sitting at the 20px every other h1 uses, because a
+   20px glyph beside a 38px line reads as something left behind. */
+.hero h1 .hicon { width: 1em; height: 1em; margin-right: 12px; vertical-align: -0.09em; }
+.hero .lede { margin-top: 14px; max-width: var(--measure); color: var(--muted); font-size: 1.05rem; }
+/* On a wide window the hero owns the whole first screen with nothing beside
+   it, so the lede takes a step up in size rather than sitting as small text in
+   a large space. The measure is fixed, so the line count drops instead. */
+@media (min-width: 1100px) { .hero .lede { font-size: 1.06em; } }
+/* The hero's two trailing rows. Inline margin-top until v0.75.0, which is how
+   the landing page carried six one-off spacing values nobody could audit. */
+.herocta { margin-top: 22px; }
+.heronote { margin-top: 10px; }
+.badge { display: inline-block; margin-top: 18px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.85rem; color: var(--muted); background: var(--card-bg); }
+.badge b { color: var(--accent-ink); font-weight: 650; }
+/* One quiet line under the beta badge, in the badge row: the name change notice (configs/rename.json). Text, not a container: no edge, no fill. */
+.badgenote { margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+/* .cardgrid, .twocol/.tside/.tlist, .plist--four, .morelist, .exline and
+   .roadline were removed in v0.78.0 with the four landing sections they
+   drew. Every one of them existed for one block on one page, which is what
+   made the front page four different shapes saying the same four things.
+   The landing is .col, .sect, .card, .plain and .scard now, like every other
+   page. docs/CONTENT_MAP.md is the map of what moved where. */
+/* Point lists FLOW down two columns instead of dealing into a two-column grid.
+   A grid puts each pair of bullets in a row as tall as the taller of the two,
+   so a two-line point beside a five-line point left three blank lines under
+   the short one and the column lost its rhythm: the gaps between bullets in
+   one column were 10px, 60px, 20px, which reads as broken spacing rather than
+   as a list. Flowing gives every bullet the same 12px below it, whatever sits
+   in the other column. Reading order becomes down-then-across, which is what a
+   column of independent claims wants anyway. */
+.plist { list-style: none; padding: 0; }
+@media (min-width: 900px) {
+  .plist { columns: 2; column-gap: 34px; }
+  /* Never split one point across the fold. */
+  .plist li { break-inside: avoid; }
+  /* A list of one is not a column of one: any single-item list
+     entry would otherwise stack a long dot-separated run down half the width
+     with the other half empty. */
+  .plist:has(li:only-child) { columns: 1; }
+}
+/* Inside a two-column list the cell is already the measure; the prose cap
+   would only re-introduce a ragged right edge cell by cell. */
+.plist li { font-size: 0.95rem; padding-left: 20px; position: relative; max-width: none; margin-bottom: 12px; }
+.plist li::before { content: "◆"; color: var(--cyan); position: absolute; left: 0; font-size: 0.7rem; top: 5px; }
+/* Two claims that answer each other ("how it is built" / "on bias") read as a
+   pair, so on a wide screen they sit as a pair instead of one under the other
+   with half the row empty. Same two-column rhythm as .plist, same breakpoint. */
+.gstate { display: grid; grid-template-columns: 1fr; gap: 10px 34px; align-items: start; }
+@media (min-width: 900px) { .gstate { grid-template-columns: repeat(2, 1fr); } }
+.gstate p { max-width: none; margin-bottom: 0; }
+/* A phase row is a label and a sentence, so the sentence obeys the same
+   measure as every other sentence: the row ends where the paragraphs above it
+   end rather than running the full container. */
+.phaserow { display: flex; gap: 12px; align-items: baseline; font-size: 0.95rem; margin-bottom: 10px; max-width: var(--measure); }
+.phase { flex-shrink: 0; width: 5.25rem; font-weight: 650; color: var(--accent-ink); font-size: 0.85rem; }
+
+/* ---------- THE PAGE SECTION: one class, every page (v0.75.0) ----------
+   Every section on the front page used to carry the same inline
+   style="padding: 26px 0; border-top: 1px solid var(--line);", copied six
+   times, which is how the spacing drifted: two of them had a different
+   padding and nobody could see it in the markup. One class, one rule. The
+   hairline is the only divider the page uses; sections are told apart by
+   what is inside them, not by boxes around them.
+
+   That fix landed on the landing page in 2026-08-27 and stopped there, which
+   is exactly how a site becomes parts bolted together: by v0.74.0 the same
+   idea was written FOUR ways, one per page, and each of the four had a
+   different rhythm. Governance carried the inline style at 22px, the
+   changelog carried it at 18px with the semicolons in a different place, and
+   the register had invented .rg-sec at 18px with no rule above it at all, so
+   its sections ran together while every other page's were separated. Nobody
+   reading one page at a time could see any of it.
+
+   There is one class now, and one documented modifier for the case that is
+   genuinely different: a page whose sections are RECORDS in a list (the
+   changelog's releases) rather than parts of an argument. Those sit tighter,
+   because ninety of them at the full rhythm is a page of air.
+   tools/coherence-check.mjs check 9 fails the build on any <section> in a
+   <main> that is not one of these, and on any inline style= inside a <main>.
+   See docs/DESIGN_SYSTEM.md. */
+.sect { padding: 30px 0; border-top: 1px solid var(--line); }
+.sect--entry { padding: 18px 0; }
+/* The lead-in bold that opens a paragraph and names what the paragraph is
+   about. It was written seventeen times as <b style="color:var(--fg)">,
+   because .help paragraphs are muted and a bold inside one inherits the mute.
+   One class instead of seventeen copies of one declaration. */
+.lead { color: var(--fg); }
+/* The one spacing utility the reference pages are allowed. Everything else is
+   structural. It exists so that "this paragraph needs air above it" has one
+   answer instead of the five inline margin-top values it had. */
+.spaced { margin-top: 14px; }
+/* The strip under the hero belongs to the hero, so it does not get a rule of
+   its own above it: it is the evidence for the sentence directly above. */
+.factstrip { padding: 10px 0 4px; }
+
+/* THE SIGNATURE LINE. It was the h1 for months, which cost the page its one
+   chance to say what the product IS above the fold. Demoted to a line and
+   promoted to a mark: it is the promise the whole page is arguing for, so it
+   is set larger than body text and carries the brand rule beside it. The
+   border sits inside the box, so the element's left edge is still the page
+   rail (see tools/alignment-audit.mjs). */
+.signature {
+  margin-top: 18px; padding-left: 15px; border-left: 3px solid var(--cyan);
+  font-size: clamp(1.05rem, 2vw, 1.3rem); font-weight: 650; line-height: 1.4;
+  color: var(--fg); max-width: var(--measure);
+}
+
+/* FACTS ROW. Numbers are tabular so the row lines up as a row, and each one
+   sits directly above the words that say what it counts: a number with its
+   label beside it reads as a sentence fragment, a number with its label under
+   it reads as a fact. Four across on a desktop window, two across on a
+   tablet, stacked on a phone. */
+.facts { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px 26px; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 900px) { .facts { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 460px) { .facts { grid-template-columns: 1fr; gap: 14px; } }
+.fact { margin: 0; max-width: none; padding-top: 12px; border-top: 2px solid var(--line-strong); }
+.fact__n { display: block; font-size: clamp(1.6rem, 3.4vw, 2.1rem); font-weight: 700; line-height: 1.1; color: var(--cyan); font-variant-numeric: tabular-nums; }
+.fact__l { display: block; margin-top: 5px; color: var(--muted); font-size: 0.88rem; line-height: 1.4; }
+/* The caption is a footnote to the strip, not a fifth cell: on a phone the
+   whole strip is one column and without this it ran straight on from the last
+   label as if it belonged to it. */
+.factstrip > .help { margin-top: 16px; }
+
+/* THE SAMPLE RESULT CARD. A quotation of the real output, so it is styled
+   like the real output: the cyan top rule the results page uses for its own
+   header card, the same label-then-value rows, the same chips. It is a
+   snapshot in the HTML and the engine owns its values; landing.test.ts fails
+   if the two ever disagree, which is the only reason a static copy of a
+   computed thing is allowed to exist here. */
+.scard { background: var(--card-bg); border: 1px solid var(--line); border-top: 4px solid var(--cyan); border-radius: 12px; padding: 18px 20px; }
+.scard__top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.scard__tag { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; color: var(--accent-ink); }
+.scard__meta { color: var(--muted); font-size: 0.8rem; }
+.scard__lede { font-size: 1.08rem; font-weight: 650; line-height: 1.45; margin-bottom: 14px; max-width: none; }
+.srows { margin: 0; }
+.srow { display: grid; grid-template-columns: 1fr; gap: 2px; padding: 10px 0; border-top: 1px solid var(--line); }
+@media (min-width: 760px) { .srow { grid-template-columns: 220px 1fr; gap: 4px 20px; align-items: baseline; } }
+.srow dt { color: var(--muted); font-size: 0.86rem; }
+.srow dd { margin: 0; font-size: 0.98rem; font-weight: 650; min-width: 0; overflow-wrap: anywhere; }
+/* The sentence beside a value is not the value. Same rule as .dval: a pill is
+   the output and prose next to it is one weight quieter, or the row reads as
+   two findings (v0.81.0). */
+.srow__note { font-weight: 400; color: var(--muted); margin-left: 8px; }
+.schips { display: flex; flex-wrap: wrap; gap: 6px; font-weight: 400; }
+.schip { border: 1px solid var(--line-strong); border-radius: 999px; padding: 3px 11px; font-size: 0.85rem; color: var(--fg); background: var(--bg); overflow-wrap: anywhere; max-width: 100%; }
+/* glossary.js wraps defined terms in a <button>, and a button is an atomic
+   inline-block whatever its display is set to, with a break opportunity on
+   each side. Inside a chip on a phone that put "(PSH" at the end of one line
+   and "): discuss first" at the start of the next, because the abbreviation
+   is a glossary term and the brackets around it are not. The abbreviation and
+   its brackets are marked as one unbreakable run in the markup instead. */
+.nb { white-space: nowrap; }
+.scard__why { margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--line); color: var(--muted); font-size: 0.9rem; max-width: none; }
+.scard__go { margin: 0; }
+
+/* One concrete line per output card, set apart from the description above it
+   so a reader can tell the claim from the example without reading both. */
+
+/* The participant card is the one block on the page addressed to the person
+   answering the questions rather than to the people running the assessment,
+   so it is quieter: the safe-green top rule the results page gives their own
+   copy of the record, and no cyan anywhere. */
+.calmcard { border-top: 4px solid var(--ok); margin: 22px 0 0; }
+.calmcard h2 { margin-top: 0; }
+/* ---------- media ---------- */
+@media (prefers-contrast: more) {
+  .card, .radio, .textinput, .seg, .cbtoggle, .tszbtn { border-width: 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+.printonly { display: none; }
+@media print {
+  /* ---------- PAPER IS ALWAYS LIGHT (2026-08-07) ----------
+     Every colour on this site comes from html[data-theme], and printing did
+     not change it: a record printed from dark mode carried the dark palette
+     onto the page. Body text was forced to #000 while the cards under it kept
+     background: var(--card-bg), so the participant card's three zones printed
+     black on near-black, the beta notice printed the same way, and every
+     determination chip (var(--accent-ink), #4fd6ff in dark) came out at about
+     1.6:1 on white once the browser dropped backgrounds, which it does by
+     default. The handed-over page is the product, so the light palette is
+     forced here for every theme and every colour-vision setting. The selector
+     carries two attributes so it outranks html[data-vision][data-theme] above.
+     Values are the light theme's, with paper-grade ink: white card, darker
+     muted text and lines, because toner is not a screen. */
+  html, html[data-theme][data-vision] {
+    /* Native controls follow color-scheme, so the order-sheet checkboxes
+       printed as solid dark squares (nothing to tick with a pen) whenever the
+       reader was in dark mode. */
+    color-scheme: light;
+    --cyan: #0099CC;
+    --accent-ink: #006487;
+    --fg: #1a1a1a; --muted: #3f3f3f; --bg: #ffffff; --card-bg: #ffffff;
+    --line: #999999; --line-strong: #555555;
+    --err: #a4123c; --ok: #16643a;
+    --warn-bg: #ffffff; --warn-line: #7a6420; --warn-ink: #6b5510;
+    --btn-ink: #06222c;
+  }
+  .noprint, header.site, .topbanner, footer.site, .prefs, .flagline, .flagfab { display: none !important; }
+  /* The inverse of .noprint: a line that exists for paper only. Used once, on
+     the person's page, for how to ask for a review (v0.99.0); on screen the
+     disagreement card above it already says the same thing with controls. */
+  .printonly { display: block !important; }
+  body { background: #fff; color: #000; padding-bottom: 0; }
+  .card { border: 1px solid #999; }
+  /* A checkable order, a zone or a determination row split across a page break
+     is a line a worker has to reassemble by hand. Cards are deliberately NOT
+     in this list: the audit trail is longer than a page and must be allowed to
+     break. */
+  .orders li, .zone, .arow, .opt, .sbar__h, .iaband { break-inside: avoid; }
+  .sbar__h, .ordergroup { break-after: avoid; }
+  /* A citation on paper is only a citation if the address is on the paper. */
+  .steps a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.82em; word-break: break-all; color: #000;
+  }
+}
+
+/* Quick exit (safety affordance) */
+.quickexit {
+  position: fixed; right: 16px; bottom: 16px; z-index: 60;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 16px; min-height: 44px;
+  background: var(--card-bg); color: var(--fg);
+  border: 1px solid var(--line-strong, var(--line)); border-radius: 8px;
+  font: inherit; font-weight: 600; cursor: pointer;
+}
+/* The door-and-arrow mark carries the same weight as the words: this button
+   is found under pressure, so it must be recognisable before it is read. */
+.quickexit .radio__icon { color: inherit; }
+.quickexit .radio__icon svg { width: 17px; height: 17px; }
+.quickexit:hover, .quickexit:focus-visible { border-color: var(--cyan); }
+
+/* Brand mark + section icons + back-to-top (2026 polish pass) */
+.brandmark { display: inline-flex; align-items: center; gap: 8px; }
+.brandmark .mark { width: 24px; height: 24px; color: var(--cyan); flex: none; }
+.hicon { width: 1.25rem; height: 1.25rem; color: var(--cyan); vertical-align: -4px; margin-right: 8px; flex: none; }
+h2 > .hicon { width: 1.375rem; height: 1.375rem; }
+.card h3 .hicon { margin-right: 6px; }
+
+/* ---------------------------------------------------------------------------
+   THE ICON SPRITE (v0.77.0). One set, defined once in tools/sprite.mjs and
+   injected into every page by tools/build-sprite.mjs; see the icon rule in
+   docs/DESIGN_SYSTEM.md for which mark means what and where each may appear.
+
+   .sprite is the definitions block itself. It is not display:none, because a
+   <symbol> renders nothing anyway and a display:none ancestor has historically
+   broken <use> in some engines; it is a zero-sized clipped box, which is the
+   technique that has always worked.
+
+   .uicon is one instance. It carries width and height as ATTRIBUTES in the
+   markup as well, so a late or blocked stylesheet cannot let it expand to fill
+   its container (the register callout did exactly that, at 1040px square, and
+   the comment on it in index.html is the record of it).
+--------------------------------------------------------------------------- */
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.uicon { width: 1.125rem; height: 1.125rem; flex: none; color: var(--cyan); vertical-align: -3px; margin-right: 8px; }
+
+/* Slot sizes. Quiet where the row is a record (a setting, a note), accented
+   where the mark is naming one of the six determinations. */
+.badge .uicon { width: 0.9375rem; height: 0.9375rem; margin-right: 7px; vertical-align: -2px; color: var(--accent-ink); }
+.pri .uicon { width: 1.0625rem; height: 1.0625rem; margin-right: 8px; vertical-align: -3px; }
+.srow__k .uicon { width: 0.9375rem; height: 0.9375rem; margin-right: 7px; vertical-align: -2px; }
+.cardh .uicon { width: 1.25rem; height: 1.25rem; margin-right: 6px; vertical-align: -4px; }
+.cset .uicon, .recnote .uicon { width: 0.9375rem; height: 0.9375rem; margin-right: 7px; vertical-align: -2px; color: var(--muted); }
+
+/* THE PRINCIPLES LIST. A .plist with the diamond bullet replaced by the
+   principle's own mark, which is the one place on the site where a list marker
+   carries a shape: ten identical diamonds beside ten different promises said
+   less than nothing. Same two-column rhythm and same breakpoint as every other
+   .plist, so it sits on the page's one left rail. */
+.plist--pri li { padding-left: 0; }
+.plist--pri li::before { content: none; }
+/* A row that carries its own mark does not also carry the list's diamond. Two
+   markers on one line is the clutter the owner asked to avoid, and it is what
+   the first draft of the community settings looked like. */
+.plist li.cset { padding-left: 0; }
+.plist li.cset::before { content: none; }
+.pri__n { font-weight: 650; color: var(--fg); }
+.pri__m { display: block; margin-top: 5px; color: var(--muted); font-size: 0.9rem; }
+/* Back to top: the right half of the STD-48 pair (geometry, fill, ring and
+   shadow are on the shared .flagfab, .backtop rule above). */
+.backtop {
+  right: var(--gd-fab-inset); z-index: 55;
+  width: 48px; padding: 0;
+  display: none; align-items: center; justify-content: center;
+  color: var(--gd-fab-ring);
+}
+/* Only the assessment has the "Leave quickly" button; lift back-to-top above
+   it there. Everywhere else it sits even with the Feedback button (flag #69). */
+body:has(.quickexit) .backtop { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+.backtop.show { display: inline-flex; }
+@media print { .backtop { display: none !important; } }
+
+/* Results view toggle + upgraded client card */
+.viewseg { padding: 14px 16px; }
+.viewseg__row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.viewbtn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 16px; min-height: 44px; font: inherit; font-weight: 600;
+  background: transparent; color: var(--muted);
+  border: 1px solid var(--line-strong, var(--line)); border-radius: 999px; cursor: pointer;
+}
+.viewbtn .hicon { width: 1.125rem; height: 1.125rem; margin-right: 0; color: currentColor; vertical-align: -3px; }
+.viewbtn.active { color: var(--fg); border-color: var(--cyan); background: color-mix(in srgb, var(--cyan) 12%, transparent); }
+.viewbtn:hover { border-color: var(--cyan); }
+.youcard { border-left: 4px solid var(--cyan); }
+.youcard > h1 { font-size: 1.35rem; }
+.youcard h2 { display: flex; align-items: center; margin-top: 18px; }
+.youcard h2 .hicon { width: 1.1875rem; height: 1.1875rem; }
+.card > h2 { display: flex; align-items: center; }
+
+/* Status band tiers (green all-clear reserved for people not in a housing crisis) */
+.iaband--crisis { border-color: var(--err); color: var(--err); background: color-mix(in srgb, var(--err) 9%, transparent); }
+.iaband--crisis::before { content: "!"; font-weight: 800; }
+.iaband--caution { border-color: var(--warn-line); color: var(--fg); background: var(--warn-bg); }
+.iaband--caution::before { content: "▲"; color: var(--warn-line); font-weight: 800; }
+.iaband__sub { flex-basis: 100%; margin: 4px 0 0; font-size: 0.88rem; color: var(--muted); }
+
+/* Exception-only emergency card */
+.alertcard { border-color: var(--err) !important; border-width: 2px; }
+.alertcard > h2 { color: var(--err); }
+.alertcard > h2 .hicon { color: var(--err); }
+
+/* Collapsible record drawers + iconed flag pills (consolidation pass) */
+.dcard { padding: 0; }
+.dcard > summary {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 14px 16px; cursor: pointer; list-style: none;
+}
+.dcard > summary::-webkit-details-marker { display: none; }
+/* The chevron belongs to the title row. It is the last child of a wrapping
+   flex row whose hint takes a full line, so without an explicit order it fell
+   through to the hint's line and floated alone in the middle of the card. */
+.dcard > summary::after {
+  content: ""; margin-left: auto; width: 0.5625rem; height: 0.5625rem; flex: none;
+  border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg); transition: transform .15s;
+  order: 1; align-self: center;
+}
+.dcard > summary .dhint { order: 2; }
+.dcard[open] > summary::after { transform: rotate(225deg); }
+.dcard > summary h2 { margin: 0; font-size: 1.02rem; display: flex; align-items: center; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.dcard > summary:hover h2 { color: var(--accent-ink); }
+.dcard__body { padding: 0 16px 14px; }
+/* Evidence-quality line under a drawer verdict. Quiet by design: it qualifies
+   the record, never competes with it, and never reads as doubt about anyone. */
+.confline { margin: 0 0 10px; padding-left: 9px; border-left: 2px solid var(--line); font-size: 0.86rem; }
+.flagchip { display: inline-flex; align-items: center; gap: 6px; }
+.flagchip .hicon { width: 0.9375rem; height: 0.9375rem; margin-right: 0; color: currentColor; vertical-align: -2px; }
+.flagchip--info { border-color: var(--cyan); color: var(--accent-ink); }
+.flagchip--warnc { border-color: var(--warn-line); color: var(--fg); background: var(--warn-bg); }
+.flagchip--warnc .hicon { color: var(--warn-line); }
+@media print { .dcard { display: block; } .dcard:not([open]) > .dcard__body { display: block; } .dcard > summary::after { display: none; } }
+/* THE RULE ABOVE NEVER OPENED A CLOSED DRAWER (v0.96.0). A closed <details>
+   hides its body in the browser's own slot, not in a style this sheet can
+   reach, so display:block on the body changed nothing in Chromium, WebKit or
+   Firefox: printed with the drawers shut, the worker record came out at half
+   its length (5,533 characters against 11,570) and "print includes the full
+   reasoning" held only because app.ts opens every drawer on beforeprint. The
+   slot has a name now, ::details-content, and opening it here makes the
+   promise true on paper even when that event never arrives. It is a rule of
+   its own because a browser that does not know the name drops the whole rule
+   it sits in. */
+@media print { details::details-content { content-visibility: visible; display: contents; } }
+/* A drawer's title at the foot of one page with its body on the next reads as
+   a heading with nothing under it. Keep a title with what follows it. */
+@media print { .dcard > summary, #app h2, #app h3 { break-after: avoid; page-break-after: avoid; } }
+
+/* Action-plan order sheet, documentation card and open questions used to
+   carry three hand-placed left accents in three different colours. They now
+   take them from the ONE wayfinding family system at the foot of this file
+   (.wf--plan / .wf--doc / .wf--data), so the colours are declared together
+   and a section cannot quietly acquire a fifth one. */
+.openq ul { margin: 6px 0 0; padding-left: 20px; }
+.openq li { margin: 3px 0; }
+/* The one answer away (0.28.0-pilot). Set off from the open-questions list
+   above it because it is a different kind of item: not a blocker to record,
+   but the single answer that would close a determination. */
+.gapblock { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.gapline { margin: 12px 0; padding: 2px 0 2px 12px; border-left: 3px solid var(--cyan); }
+.gapline p { margin: 6px 0; }
+.orders { list-style: none; padding: 0; margin: 8px 0 4px; }
+/* The row rule separates rows, so it spans the card; the order text inside it
+   keeps the reading measure. Capping the row itself stopped every dashed rule
+   140px short of the card edge for no reason a reader could see. */
+.orders li { margin: 0; border-bottom: 1px dashed var(--line); max-width: none; }
+.orders li:last-child { border-bottom: 0; }
+.orders label { display: flex; gap: 10px; align-items: flex-start; padding: 9px 2px; cursor: pointer; line-height: 1.45; max-width: var(--measure); }
+.orders input[type="checkbox"] { width: 1.125rem; height: 1.125rem; margin-top: 2px; flex: none; accent-color: var(--cyan); }
+.orders input[type="checkbox"]:checked + * , .orders label:has(input:checked) { color: var(--muted); }
+.orders label:has(input:checked) { text-decoration: line-through; text-decoration-color: var(--line-strong, var(--line)); }
+/* The one citation an order may carry (v0.78.0, folded in with the retired
+   "Next steps" list). It sits OUTSIDE the label, because a link inside a
+   label is a control inside a control, and is indented to the order text's
+   own left edge: 18px checkbox plus the 10px flex gap plus the label's 2px. */
+.ordersrc { display: inline-block; margin: 0 0 9px 30px; font-size: 0.9rem; }
+
+/* THE DOWNLOAD OPT-IN. One checkbox in its own card, left flow like every
+   other card that carries prose. The row is 24px tall so the control meets the
+   target-size minimum (WCAG 2.5.8) without the checkbox itself growing. */
+.dlopt { display: flex; gap: 10px; align-items: flex-start; padding: 6px 2px; min-height: 24px; cursor: pointer; line-height: 1.45; max-width: var(--measure); }
+.dlopt input[type="checkbox"] { width: 1.125rem; height: 1.125rem; margin-top: 3px; flex: none; accent-color: var(--cyan); }
+
+/* Safety STOP interstitial */
+.stopcard { text-align: left; }
+.stopcard h1 { color: var(--err); margin-top: 0; }
+.stopbig { font-size: 1.15rem; font-weight: 600; line-height: 1.5; }
+a.stopcall, .stopcall { display: block; text-align: center; background: var(--err); border-color: var(--err); color: #fff; margin: 14px 0 10px; font-size: 1.1rem; }
+.stopcall:hover { filter: brightness(1.1); }
+.stopcard .secondary { display: block; width: 100%; margin-top: 8px; }
+.dangerstrip { margin-bottom: 12px; }
+
+/* Stop-after-diversion offer: the same full-screen interrupt as the safety
+   stop, in the brand accent instead of the alert colour. Finding a safe place
+   tonight is good news; it must never look like an emergency. */
+.divertcard { border-color: var(--cyan); border-width: 2px; text-align: left; }
+.divertcard h1 { margin-top: 0; }
+
+/* In-their-own-words note */
+.notebox { width: 100%; font: inherit; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line-strong, var(--line)); background: transparent; color: var(--fg); margin: 6px 0 10px; resize: vertical; }
+.notebox:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+.ownwords { font-style: italic; border-left: 3px solid var(--cyan); padding-left: 12px; }
+/* The two field labels inside the one "add to this page" card (v0.73.0).
+   Visible labels rather than aria-label: two boxes in one card need a name on
+   the page, not only in the accessibility tree. */
+.flabel { display: block; margin: 12px 0 0; font-size: 0.9rem; font-weight: 700; color: var(--fg); }
+.flabel:first-of-type { margin-top: 4px; }
+
+/* Assessor judgment: the case-conference escalation marker. A plain checkbox
+   row, deliberately unlike the radio rows above it, because it is a separate
+   decision and not a sixth reason. */
+.jflag { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; margin: 2px 0 8px; }
+.jflag input { width: 1.25rem; height: 1.25rem; flex: none; accent-color: var(--cyan); }
+
+/* THE TWO ACTIONS INSIDE THE ONE DISAGREEMENT CARD (v0.73.0). Three cards
+   became one, so the two things a reader can DO have to be separable inside
+   it or the merge just makes a longer wall. Each action is its own block with
+   its own heading and a rule between them: one card, one question, two
+   labelled answers. */
+.dact + .dact { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.dact h3 { margin: 0 0 4px; font-size: 1.02rem; }
+.dact h4 { margin: 0; font-size: 0.92rem; font-weight: 700; }
+.dact .radios { margin-top: 8px; }
+
+/* Order groups, fine print */
+.ordergroup { margin: 10px 0 2px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-ink); }
+/* TODAY is the one thing a worker with 17 people waiting must not miss */
+.ordergroup--today { display: inline-block; background: var(--cyan); color: var(--btn-ink); padding: 2px 10px; border-radius: 999px; }
+/* Browsers drop backgrounds when printing: keep the chip legible on paper */
+@media print { .ordergroup--today { background: transparent; color: #000; border: 1px solid #000; } }
+.fine { font-size: 0.75rem; color: var(--muted); margin-top: 6px; }
+.arow__name { display: inline-flex; align-items: center; }
+.arow__name .hicon { width: 1.0625rem; height: 1.0625rem; }
+
+/* Drawer hints */
+.dhint { flex-basis: 100%; font-size: 0.84rem; color: var(--muted); font-weight: 400; }
+
+/* "Want more detail?" divider between working mode and the collapsed depth */
+.morehead { margin: 26px 0 4px; padding-top: 18px; border-top: 1px solid var(--line); }
+.morehead h2 { margin: 0 0 4px; font-size: 1.05rem; }
+.morehead .help { margin: 0; }
+
+/* Sample switcher: the four personas as one row of pills above the result,
+   reusing the view-toggle pill buttons. It is the only way between the four,
+   so it leads the page and never scrolls out of reach. */
+/* Smaller than the view toggle, but never below the 44px touch target */
+.sampleswitch .viewbtn { padding: 8px 14px; font-size: 0.9rem; }
+.sampleswitch .help { margin: 0 0 4px; }
+.sampleswitch .viewbtn .hicon { width: 1.0625rem; height: 1.0625rem; }
+
+/* ---------- wide-screen results layout ----------
+   Results run in the full 1080px container. Two things went wrong there:
+   anything with a width cap sat hard against the left edge of a 1120px card
+   with a river of dead space beside it, and the Assessment section read as
+   stacked paragraphs when it is really three or four separate determinations.
+   Rules below fix exactly those two things. Running prose is never centered:
+   a centered paragraph has a ragged left edge and is harder to read, so the
+   Situation, Background and Next-steps text keeps its left rail. */
+
+/* ---------- ONE ALIGNMENT PER CONTAINER ----------
+   Within any card or section, every piece of content shares ONE flow, and the
+   default flow is LEFT. Prose, lists, fine print and any button that shares a
+   card with them all start on the same left rail. Buttons keep the 560px cap
+   (a full-bleed button on a 1120px card reads as a banner rather than as a
+   control) but they are NOT centred: a centred button between a left-aligned
+   paragraph and a left-aligned footnote is three alignments in one card, which
+   the eye reads as broken without being able to name why. That is the defect
+   this section removes, and it removes it at the source rather than card by
+   card.
+
+   CENTRED flow exists only where an ENTIRE group centres as a unit, opted into
+   explicitly with .cgroup. Exactly two places qualify: the end-of-page actions
+   card (print / download / start over / feedback, which carries no prose) and
+   the sample banner's call to action with its back link. Adding .cgroup
+   anywhere a paragraph lives re-creates the defect.
+
+   tools/alignment-audit.mjs enforces this mechanically. Run it before any UI
+   release; it fails on any container that mixes centred and left children. */
+.cgroup { text-align: center; }
+/* Children with a width cap centre themselves; full-width children are unmoved. */
+.cgroup > * { margin-left: auto; margin-right: auto; }
+/* The feedback line is a control, not a sentence, so inside a centred group it
+   follows the group and drops the prose measure in order to centre on the card
+   rather than on an invisible left-hand text column. Everywhere else, including
+   every question screen and every card with prose in it, it stays left. */
+.cgroup .flagline { justify-content: center; max-width: none; }
+
+@media screen and (min-width: 1000px) {
+  /* ASSESSMENT: one small card per determination, side by side. 280px is the
+     track floor because it holds three columns at every width from the 1000px
+     breakpoint up (three fills a row; a fourth starts the next row at the same
+     width) and never lets a fourth column open at 1080px. The card is now the
+     measure, so the meaning line drops the prose measure inside it; outside
+     these cards the cap is untouched. */
+  html[data-heat-item="results"] .sbar--assess,
+  html[data-heat-item="sample"] .sbar--assess {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+  }
+  html[data-heat-item="results"] .sbar--assess > .sbar__h,
+  html[data-heat-item="sample"] .sbar--assess > .sbar__h { grid-column: 1 / -1; }
+  html[data-heat-item="results"] .sbar--assess .arow,
+  html[data-heat-item="sample"] .sbar--assess .arow {
+    margin-bottom: 0;
+    border: 1px solid var(--line); border-radius: 10px;
+    padding: 14px; background: var(--bg);
+  }
+  /* The chip drops below the name inside its own card: at a third of the width
+     a name and a chip on one line wrap into an awkward two-line head. */
+  html[data-heat-item="results"] .sbar--assess .arow__head,
+  html[data-heat-item="sample"] .sbar--assess .arow__head {
+    flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 6px;
+  }
+  html[data-heat-item="results"] .sbar--assess .arow .help,
+  html[data-heat-item="sample"] .sbar--assess .arow .help { max-width: none; }
+  /* A third of the row is narrower than some value labels, so the pill tightens
+     to keep the common ones on one line. The longest still wrap to two lines,
+     which is why the chip sits on its own row rather than beside the name. */
+  html[data-heat-item="results"] .sbar--assess .arow .chip,
+  html[data-heat-item="sample"] .sbar--assess .arow .chip,
+  html[data-heat-item="results"] .sbar--assess .arow .catline--chip,
+  html[data-heat-item="sample"] .sbar--assess .arow .catline--chip { font-size: 0.83rem; padding: 4px 11px; }
+
+  /* CLIENT VIEW: green / yellow / red read as three parallel states, so they
+     sit as three columns rather than three stacked strips with dead space. */
+  html[data-heat-item="results"] .zones,
+  html[data-heat-item="sample"] .zones { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  html[data-heat-item="results"] .zone,
+  html[data-heat-item="sample"] .zone { max-width: none; }
+}
+/* Print is deliberately excluded above (@media screen): paper is one narrow
+   column, where the stacked original is the right shape. */
+
+/* ---------- STATUS COLOUR: THE STATE OF THE RECORD, NEVER A RANK ----------
+   Owner design, 2026-08-28. Every colour on the worker result describes what
+   condition the RECORD is in, the way a lab report flags a specimen. None of
+   it ranks the person, and none of it may be read as a score.
+
+   THE FOUR FAMILIES, and the one thing each of them says:
+
+     red    (--err)        something is unsafe right now. Act.
+     amber  (--warn-line)  the record needs a second look before it is trusted.
+     green  (--ok)         this is settled, or this is what to DO next.
+     cyan   (--cyan)       this is a stated fact or determination. Read it.
+
+   THE HARD CONSTRAINT. A determination about a person (the HUD homeless
+   category, the chronic-homelessness status, the support-planning band) gets
+   ONE treatment for EVERY one of its values. Not one colour for "meets" and a
+   quieter one for "does not meet": that is a ranking drawn in colour, and a
+   reader learns the ranking long before they read the words. The chip kind for
+   all three families is a single constant in app.ts (DETERMINATION_CHIP), and
+   packages/test-scenarios/src/statusColors.test.ts fails the build if any
+   value-dependent expression ever appears in its place.
+
+   AMBER MAY NEVER TOUCH A DETERMINATION CHIP. Amber means "worker: look
+   closer at this record". Put it on a person's category and it becomes
+   "look closer at this person", which is the whole thing this system exists
+   to prevent. Amber lives on documentation, on conflicting answers, on
+   confidence, and on completeness: states of the paperwork, not of anyone.
+
+   NOTHING HERE IS COLOUR-ONLY. Every state below carries a glyph AND a word.
+   The two marks are the ones this design system already used: the caution
+   triangle from .iaband--caution and the tick from .chip.ok. */
+
+/* THE WAYFINDING ACCENT. One 4px rule down the left edge of a section, in its
+   family's colour, plus the section's own icon in the same colour. It answers
+   "what kind of thing am I looking at" before a word is read, which is the
+   only job it has: it is not decoration and it never carries meaning alone,
+   because the heading beside it says the same thing in words.
+
+   The 4px is taken back out of the card's own left padding, so a section with
+   an accent and a section without one still start their TEXT on the same rail.
+   Without that, the accent quietly created a second left edge on the page,
+   which is the exact defect tools/alignment-audit.mjs exists to catch. */
+.wf { border-left: 4px solid var(--line-strong, var(--line)); padding-left: 16px; }
+.wf.dcard { padding-left: 0; }
+.wf.dcard > summary, .wf.dcard > .dcard__body { padding-left: 12px; }
+.wf--safety { border-left-color: var(--err); }
+.wf--doc,
+.wf--data { border-left-color: var(--warn-line); }
+.wf--plan { border-left-color: var(--ok); }
+.wf--facts { border-left-color: var(--cyan); }
+/* The family travels to the heading through the icon that is already there,
+   rather than through a second rule under the title: one more line per card
+   would turn wayfinding into ornament. Drawers are matched to plain cards. */
+.wf--safety > h2 .hicon, .wf--safety > summary h2 .hicon { color: var(--err); }
+.wf--doc > h2 .hicon, .wf--doc > summary h2 .hicon,
+.wf--data > h2 .hicon, .wf--data > summary h2 .hicon { color: var(--warn-line); }
+.wf--plan > h2 .hicon, .wf--plan > summary h2 .hicon { color: var(--ok); }
+.wf--facts > h2 .hicon, .wf--facts > summary h2 .hicon { color: var(--cyan); }
+
+/* ---------------------------------------------------------------------------
+   PLAIN-WORDS BOX (v0.71.0, owner ruling). The four reference pages keep their
+   precise text, and every section of them now opens with a summary written at
+   a sixth-grade reading level, so the pages are usable by anyone and not only
+   by a reviewer. The precise text stays underneath, unchanged.
+
+   IT IS THE .wf--facts SHAPE, DELIBERATELY. A 4px cyan rule down the left edge
+   and nothing else: no fill, no border box, no radius. Three reasons, and each
+   one is a constraint rather than a taste.
+     - It introduces NO new colour pair. --cyan is already measured as a rule
+       against both --bg and --card-bg by tools/contrast-check.mjs, and the
+       label ink is --accent-ink, which the same tool measures against both as
+       an ink at 4.5:1. A filled panel would have needed a token that does not
+       exist, and inventing one to hold a summary is how a palette drifts.
+     - The box appears BOTH on the page background (governance, the crosswalk,
+       the changelog) and INSIDE a card (every Evidence Register entry). A fill
+       taken from --card-bg is invisible in the second place; a rule is not.
+     - The 4px rule plus the 16px padding put the box's BORDER edge on the
+       page's left rail, so tools/alignment-audit.mjs still measures one rail
+       per page. Never give this box a margin-left.
+
+   Never colour-only: the label carries a glyph and the words "In plain words",
+   so the box announces what it is without reference to the accent. */
+.plain { border-left: 4px solid var(--cyan); padding-left: 16px; margin: 0 0 16px; }
+.plain__label {
+  display: flex; align-items: center; gap: 7px; margin: 0 0 4px;
+  color: var(--accent-ink); font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 0.05em; text-transform: uppercase;
+}
+.plain__label .picon { width: 0.9375rem; height: 0.9375rem; }
+.plain p:last-child { margin-bottom: 0; }
+/* Inside a two-column reference grid the box spans the whole row, exactly as
+   the group heading it sits under does (.qgrid__head, .evdgrid__head). */
+.qgrid > .plain, .evdgrid > .plain { grid-column: 1 / -1; }
+
+/* AMBER CHIP. The completeness state of the record, and nothing else, ever.
+   Text stays --fg: --warn-line is a rule and a glyph colour, not an ink
+   (#d9b96a on white is 1.8:1), which is the same split .iaband--caution and
+   .flagchip--warnc already make. */
+.chip.flagged { color: var(--fg); border-color: var(--warn-line); background: var(--warn-bg); }
+.chip.flagged::before { content: "\25B2"; color: var(--warn-ink); }
+
+/* AMBER NOTE. A quiet flag pinned to a line of the record: conflicting
+   answers, and the confidence line under a drawer verdict when it is anything
+   short of high. Deliberately NOT .fielderror, which is red and belongs to a
+   person's own form input being wrong. Nothing here is anyone's mistake. */
+.dqflag {
+  margin: 0 0 10px; padding: 7px 11px;
+  border-left: 3px solid var(--warn-line); border-radius: 0 6px 6px 0;
+  background: var(--warn-bg); font-size: 0.9rem;
+}
+/* margin, not a space inside content(): a trailing space in generated
+   content collapses at the start of a line and the mark ran into the
+   first word. */
+.dqflag::before { content: "\25B2"; margin-right: 7px; color: var(--warn-ink); font-weight: 800; }
+/* The confidence line keeps its own quiet shape and only changes family, so a
+   drawer that gains a flag does not also gain a box. */
+.confline--flag {
+  border-left-color: var(--warn-line); border-left-width: 3px;
+  background: var(--warn-bg); padding: 6px 10px; border-radius: 0 6px 6px 0;
+}
+.confline--flag::before { content: "\25B2"; margin-right: 7px; color: var(--warn-ink); font-weight: 800; }
+@media print { .dqflag, .confline--flag { border-left-color: #7a6420; } }
+
+/* DOCUMENTATION AS LAB FLAGS. The checklist the engine produces has exactly
+   one state per item: needed. There is no "collected" field on it, no store,
+   and nothing that could honestly report one, so nothing here invents a third
+   state. What DOES exist is the worker's own tick on their own working copy,
+   and that is what the green treatment reports: not "the system has this
+   document" but "I have it in hand". The checkbox stays a real checkbox so the
+   printed sheet is still tickable with a pen.
+
+   Both words live in the markup and CSS shows one of them, so the state is
+   readable with colour off, with CSS images off, and by a screen reader (the
+   inactive word is display:none, which takes it out of the a11y tree too). */
+.doclist .docflag {
+  display: inline-flex; align-items: center; gap: 5px; flex: none;
+  min-width: 6.4em; font-size: 0.74rem; font-weight: 700;
+  letter-spacing: 0.05em; text-transform: uppercase;
+}
+.doclist .docflag--inhand { display: none; }
+.doclist label:has(input:checked) .docflag--needed { display: none; }
+.doclist label:has(input:checked) .docflag--inhand { display: inline-flex; }
+.doclist .docflag--needed { color: var(--fg); }
+.doclist .docflag--needed::before { content: "\25B2"; color: var(--warn-ink); }
+.doclist .docflag--inhand { color: var(--ok); }
+.doclist .docflag--inhand::before { content: "\2713"; }
+/* On a phone the flag and the document were competing for one line and the
+   flag won: a 6.4em status column left the longest checklist item running down
+   a third of the width in nine ragged lines. Below 560px the flag rides ABOVE
+   the text it describes instead, indented to clear the checkbox, so the
+   document keeps the whole column and the status still reads first. */
+@media (max-width: 560px) {
+  .doclist label { flex-wrap: wrap; }
+  .doclist .docflag { min-width: 0; }
+  .doclist .ordertext { flex-basis: 100%; padding-left: 28px; }
+}
+
+/* .orders strikes a whole ticked row through. Left alone that draws a line
+   across "IN HAND", which reads as the opposite of what the words say, so the
+   rule moves off the row and onto the document text, which is the part
+   actually being struck off the list. (An inline-flex box is atomic
+   inline-level and the spec does not propagate decoration into one; Chrome
+   paints through it anyway, so this is done in the cascade, not in a display
+   value.) */
+.doclist label:has(input:checked) { text-decoration: none; }
+.doclist label:has(input:checked) .ordertext {
+  text-decoration: line-through; text-decoration-color: var(--line-strong, var(--line));
+}
+
+/* ---- Public comment register (/register, 2026-08-05) ----------------
+   Proposed changes go up here before anything is decided. Cards carry the
+   vote tally so the page reads as a tally, not a suggestion box. */
+/* WCAG 1.4.10 reflow. A grid item's default min-width is auto, which means it
+   refuses to shrink below the widest unbreakable thing inside it, and one
+   no-wrap vote label was enough to push every register card 34px past a 320px
+   viewport. minmax(0, 1fr) on the track plus min-width: 0 on the card is the
+   pair that actually holds; either one alone does not. Found 2026-09-02 by
+   measuring document scrollWidth against clientWidth at 320px, which is what
+   1.4.10 means by "no horizontal scrolling at 320 CSS pixels". */
+.rg-list { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.rg-card { min-width: 0; overflow-wrap: anywhere; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; background: var(--card-bg, transparent); }
+.rg-card--detail { margin-bottom: 22px; }
+.rg-card-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.rg-chip { display: inline-flex; align-items: center; gap: 5px;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.rg-chip .picon { width: 0.8125rem; height: 0.8125rem; }
+/* var(--ok), not a raw hex: green means "this is settled" everywhere else
+   in the system, and a hand-placed #1f7a4d followed neither the dark theme
+   nor the colour-vision variant. "Adopted" is exactly what settled means. */
+.rg-chip--adopted { color: var(--ok); border-color: var(--ok); }
+.rg-chip--declined { color: var(--muted); border-style: dashed; }
+/* THE THIRD STATE (v0.88.0). Amber, which on this site means "look here: the
+   record is waiting on something" (/governance, the colour vocabulary), and
+   what a reopened proposal is waiting on is a reader. It is deliberately not
+   the adopted green, not the declined grey and not a hue of its own: this is
+   workflow state, so it may take a status colour, and it may not say anything
+   about whether the idea is good. --warn-ink and --warn-line are the tokens
+   tools/contrast-check.mjs already measures as ink and as a rule on a card,
+   in all four palettes, so the chip is legible where a raw amber would not
+   be. The word and the mark carry the meaning either way. */
+.rg-chip--reopened { color: var(--warn-ink); border-color: var(--warn-line); }
+/* WHICH PILE A PROPOSAL IS IN (v0.93.0). Deliberately NOT a fourth status
+   pill: the chip beside it is workflow state, and this is a different kind of
+   fact (who the proposal is for), so giving it a border and a colour of its
+   own would put two things that look like status in one row and make a
+   reader decide which one is the status. Muted ink, the token already
+   measured on a card in all four palettes by tools/contrast-check.mjs, and
+   the shape and the sentence do the work. */
+.rg-scope { display: inline-flex; align-items: center; gap: 5px;
+  font-size: 0.75rem; font-weight: 600; letter-spacing: .03em; color: var(--muted); }
+.rg-scope .picon { width: 0.8125rem; height: 0.8125rem; flex: none; }
+/* A permalink to a proposal that belongs to another community's site. */
+.rg-card--elsewhere .rg-elsewhere-do { margin: 14px 0 10px; }
+.rg-ref { font-size: 0.75rem; color: var(--muted); }
+.rg-title { font-size: 1.1875rem; line-height: 1.3; margin: 0 0 6px; }
+.rg-title a { text-decoration: none; }
+.rg-title a:hover, .rg-title a:focus-visible { text-decoration: underline; }
+.rg-body { margin: 0 0 10px; }
+/* NOW IT SAYS / IT WOULD SAY (v0.94.0). Replaced .rg-current, which held one
+   quotation labelled "Today it asks". A reader comparing two wordings should
+   see them stacked and labelled, not one of them here and the other buried in
+   a paragraph. The second row carries the cyan rule, because it is the thing
+   being proposed; the first is the state of the world and takes the hairline. */
+.rg-wording { margin: 0 0 12px; }
+.rg-word { margin: 0 0 6px; padding: 8px 12px; border-left: 3px solid var(--line);
+  background: rgba(127,127,127,.06); }
+.rg-word:last-child { margin-bottom: 0; }
+.rg-word--new { border-left-color: var(--cyan); }
+.rg-word-l { display: block; font-size: 0.6875rem; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.rg-word-t { display: block; }
+
+/* ONE REASON EACH WAY (v0.94.0). Same two hues the long panel already uses
+   for its two lists, so the short form and the long form agree about which
+   side is which; the hue is on the LABEL, never on the sentence, because the
+   sentence is body text a reader has to be able to read. */
+.rg-case { margin: 0 0 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+@media (min-width: 720px) { .rg-case { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.rg-case-p { min-width: 0; margin: 0; padding: 10px 12px; border: 1px solid var(--line);
+  border-radius: 10px; }
+.rg-case-l { display: flex; align-items: center; gap: 5px; margin-bottom: 4px;
+  font-size: 0.6875rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.rg-case-l .picon { width: 0.8125rem; height: 0.8125rem; flex: none; }
+.rg-case--for .rg-case-l { color: var(--ok); }
+.rg-case--against .rg-case-l { color: var(--err); }
+
+/* WHAT HAPPENED, AND WHAT YOUR VOTE DOES (v0.94.1). Owner, on the card
+   v0.94.0 shipped: "I like how simple the language is, but maybe a little
+   more context to help the person know what to do or what they are trying to
+   decide...without being more complex." Two paragraphs, no new container
+   type, no box and no rule: the card already has three bordered shapes on it
+   and a fourth would be the complexity the ruling forbids. They borrow the
+   label of the wording pair they sit beside, so the card front has ONE label
+   voice. The vote line is the last thing above the buttons on purpose, so the
+   sentence saying what a yes does is the sentence a reader finishes on. */
+.rg-context { margin: 0 0 10px; }
+.rg-vote-says { margin: 0 0 8px; }
+.rg-context-l, .rg-vote-says-l { display: block; font-size: 0.6875rem; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+
+/* REOPENED, THE ONE VISIBLE SENTENCE (v0.94.0). Amber, the same token the
+   chip uses, because amber is this site's word for "waiting on something".
+   It says nothing about whether the idea is good. */
+.rg-reopen { display: flex; align-items: center; gap: 6px; margin: 0 0 10px;
+  font-weight: 600; color: var(--warn-ink); }
+.rg-reopen .picon { width: 0.8125rem; height: 0.8125rem; flex: none; }
+
+/* The verdict and the change-control class, which were chips on the summary
+   row until v0.94.0 and are now sentences inside the drawer. */
+.rg-an-line { margin: 0 0 8px; }
+.rg-decision { margin: 0 0 10px; }
+.rg-credit { margin: 0 0 10px; color: var(--muted); font-size: 0.875rem; }
+.rg-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.rg-votes { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+/* 44px targets: this is voted on from a phone. */
+.rg-vote { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px;
+  border: 1px solid var(--line); border-radius: 999px; background: none; color: inherit;
+  font: inherit; font-weight: 600; cursor: pointer; text-align: left; }
+.rg-vote svg { width: 1rem; height: 1rem; flex: none; }
+/* The label is the control now (the arrow was a shape a reader had to
+   translate, on a page whose whole subject is wording), so it never wraps to
+   a second line inside a pill.
+
+   Except at 320px, where it must (2026-09-02). "Do not adopt this change" plus
+   its count is 296px of unbreakable text in a 280px content box, so the
+   no-wrap kept the pill intact and pushed the whole page 34px sideways
+   instead. WCAG 1.4.10 asks for no horizontal scrolling at 320 CSS pixels,
+   and a two-line pill on the narrowest phone is a smaller cost than a page
+   that scrolls sideways. */
+.rg-vote-label { white-space: nowrap; }
+@media (max-width: 400px) {
+  .rg-vote-label { white-space: normal; }
+  .rg-vote { padding: 8px 12px; }
+}
+.rg-vote .rg-count { padding-left: 8px; margin-left: 2px; border-left: 1px solid var(--line);
+  color: var(--muted); font-weight: 700; }
+.rg-vote.is-on .rg-count { color: inherit; }
+.rg-vote--yes.is-on { color: var(--ok); }
+.rg-vote--no.is-on { color: var(--err); }
+.rg-vote-hint { font-size: 0.8125rem; color: var(--muted); }
+.rg-vote:hover, .rg-vote:focus-visible { border-color: currentColor; }
+.rg-vote.is-on { border-color: currentColor; box-shadow: inset 0 0 0 1px currentColor; }
+.rg-count { font-variant-numeric: tabular-nums; }
+/* THE INVITATION ON A CARD (v0.87.0). It read "0 comments" until now, which
+   is a count where an offer belongs. 2.5.8: 23px before this rule existed.
+   A standalone link in a card footer, so the whole row is the target. */
+.rg-open { text-decoration: none; font-weight: 600; gap: 8px;
+  display: inline-flex; align-items: center; min-height: 44px; }
+.rg-open__go { font-size: 1.125rem; line-height: 1; }
+/* The arrow on a call to action that moves DOWN THIS PAGE rather than to
+   another one (v0.87.0). Two identical-looking buttons side by side, one of
+   which navigates and one of which scrolls, is a change of page state with
+   nothing on the screen saying which happened. */
+.cta__down { margin-left: 8px; font-size: 1.125rem; line-height: 1; }
+.rg-back { margin: 16px 0 4px; }
+/* The register's own section headings, rendered by register.js rather than
+   served, so they carry the site's h2 treatment from here. */
+.rg-h2 { margin: 26px 0 8px; font-size: 1.1875rem; display: flex; align-items: center; }
+.rg-h2:first-child { margin-top: 10px; }
+/* One item's own page. The eyebrow says which page this is before the title
+   says which item, because a shared link can land a reader here cold. */
+.rg-eyebrow { margin: 0 0 6px; font-size: 0.75rem; text-transform: uppercase;
+  letter-spacing: .06em; color: var(--muted); font-weight: 700; }
+.rg-single #rgIntro, .rg-single #rgAbout { display: none; }
+/* While the proposals load, the placeholder holds a screen of room (2026-10-15).
+   The list arrives from the API and was drawn into a one-line placeholder, so
+   "How this works" and the footer sat on screen and then jumped about 1,800px
+   down: layout shift 0.6 to 0.98 on every desktop visit to the pilot's
+   register (good is under 0.1). Below the fold, the jump does not count. */
+#registerLoading { min-height: 100vh; }
+/* The confirmation after a comment posts. It replaces focus as well as the
+   silence: the re-render used to wipe the "Posted." message it was confirming. */
+.rg-posted { margin: 18px 0 0; padding: 12px 14px; border: 1px solid var(--ok);
+  border-left-width: 4px; border-radius: 10px; font-weight: 600; }
+/* HELD IS NOT POSTED, AND IT MAY NOT LOOK POSTED (v0.88.0). Same block, same
+   focus, same announcement, amber edge: the comment is waiting on a person,
+   which is exactly what amber means here. Green would tell somebody their
+   words are on the page when they are not. */
+.rg-posted--held { border-color: var(--warn-line); }
+/* The empty queue. A state, said plainly, with the one thing left to do. */
+.rg-empty { margin: 14px 0 0; padding: 16px 18px; border: 1px solid var(--line);
+  border-radius: 12px; background: var(--card-bg, transparent); }
+.rg-empty p { margin: 0 0 10px; }
+.rg-empty-do { margin: 0 !important; }
+/* A decided proposal is a record, not a ballot: no vote row, no assessment
+   panel, and a quieter card so the queue above it stays the loud thing. */
+.rg-card--decided { padding: 14px 16px; }
+.rg-card--decided .rg-title { font-size: 1.0625rem; }
+.rg-list--decided { margin: 14px 0 0; }
+.rg-more { color: var(--muted); }
+.rg-comments-list { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 10px; }
+.rg-comment { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.rg-comment p { margin: 0; }
+.rg-when { margin-top: 6px !important; font-size: 0.75rem; color: var(--muted); }
+.rg-form { border-top: 1px solid var(--line); padding-top: 16px; }
+.rg-label { display: block; font-weight: 700; margin-bottom: 4px; }
+.rg-label--sm { margin-top: 14px; font-size: 0.875rem; }
+.rg-form textarea, .rg-form input[type=text] { width: 100%; box-sizing: border-box; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: 8px; background: transparent; color: inherit; font: inherit; }
+.rg-actions { display: flex; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+.rg-status { color: var(--muted); font-size: 0.875rem; }
+.rg-consent { margin-top: 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; }
+.rg-check { display: flex; align-items: flex-start; gap: 10px; font-weight: 700; cursor: pointer; }
+/* 20px box, not the 13px default: this is a consent control and it has to be
+   easy to hit and easy to see the state of. */
+.rg-check input { width: 1.25rem; height: 1.25rem; margin: 1px 0 0; flex: 0 0 auto; }
+.rg-consent .help { margin: 8px 0 0; }
+.rg-consent input[type=text][disabled] { opacity: .55; cursor: not-allowed; }
+.rg-callout { display: flex; align-items: center; gap: 16px; padding: 16px 18px;
+  border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: inherit; }
+.rg-callout:hover, .rg-callout:focus-visible { border-color: currentColor; }
+.rg-callout-icon { flex: 0 0 auto; display: inline-flex; }
+.rg-callout-icon svg { width: 26px; height: 26px; }
+.rg-callout-text { display: block; }
+.rg-callout-text strong { display: block; margin-bottom: 2px; }
+.rg-callout-text .help { margin: 0; }
+.rg-callout-go { margin-left: auto; flex: 0 0 auto; font-size: 1.25rem; }
+@media (max-width: 560px) { .rg-callout-go { display: none; } }
+
+/* Assessment block on a register proposal (2026-08-05). Collapsed in the
+   list so the cards stay scannable, open on the detail page where someone
+   has come to actually weigh it up. */
+.rg-analysis, .rg-decided { margin: 0 0 12px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.rg-decided { margin-bottom: 22px; }
+.rg-decided > ul { padding: 0 12px 12px; }
+.rg-analysis > summary, .rg-decided > summary { display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 10px 12px; cursor: pointer; font-weight: 600; list-style: revert; }
+.rg-an-tag { display: inline-flex; align-items: center; gap: 5px; flex: none;
+  font-size: 0.6875rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.rg-an-tag .picon { width: 0.75rem; height: 0.75rem; }
+.rg-an-verdict { font-weight: 700; }
+.rg-an-body { padding: 0 12px 12px; }
+.rg-an-summary { margin: 0 0 12px; }
+.rg-an-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+@media (min-width: 720px) { .rg-an-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.rg-an-h { margin: 0 0 6px; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: .05em; }
+.rg-an-h.is-for { color: var(--ok); }
+.rg-an-h.is-against { color: var(--err); }
+/* One column of the pros-and-cons pair. min-width:0 is the rule a grid child
+   holding a bulleted list of long sentences actually needs: without it the
+   track refuses to shrink below its content and the panel overflows the card
+   on a narrow phone. The class was on the element and defined nowhere. */
+.rg-an-col { min-width: 0; }
+.rg-an-cols ul { margin: 0; padding-left: 18px; }
+.rg-an-cols li { margin-bottom: 6px; }
+.rg-an-note { margin: 14px 0 0; padding: 10px 12px; border-left: 3px solid var(--line);
+  background: rgba(127,127,127,.06); }
+.rg-an-caveat { margin: 12px 0 0; font-size: 0.8125rem; color: var(--muted); }
+/* THE DECISION A REOPENED PROPOSAL IS ASKING TO BE ARGUED WITH (v0.88.0).
+   No new container: it is .rg-an-note's treatment, a left rule and a wash,
+   with the amber of its own chip on the rule so the block is findable from a
+   scroll. Not a drawer. The ruling under challenge may not be the one thing
+   on the card behind a tap while the assessment written before it sits open
+   underneath. */
+.rg-prior { margin: 0 0 12px; padding: 10px 12px; border-left: 3px solid var(--warn-line);
+  background: rgba(127,127,127,.06); }
+.rg-prior-h { display: flex; align-items: center; gap: 5px; margin: 0 0 6px;
+  font-size: 0.6875rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--warn-ink); }
+.rg-prior-h .picon { width: 0.75rem; height: 0.75rem; flex: none; }
+.rg-prior-note { margin: 0; }
+.rg-prior .rg-when { margin-top: 8px !important; }
+/* Change-control class (2026-08-07). Sits with the verdict because the two
+   answer different questions: the verdict is whether the idea is right, the
+   class is how carefully it would have to be made. */
+.rg-an-class { margin-left: auto; font-size: 0.6875rem; font-weight: 700; letter-spacing: .04em;
+  text-transform: uppercase; padding: 2px 8px; border-radius: 999px;
+  border: 1px dashed var(--line); color: var(--muted); }
+.rg-an-classnote { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--line);
+  background: rgba(127,127,127,.06); font-size: 0.875rem; }
+
+/* Register page intro (2026-08-07). The page asked people to vote without ever
+   saying what a vote does, so the explanation is now part of the page rather
+   than something a reader is expected to infer.
+   .rg-sec and .rg-sech were retired in v0.75.0: they were this page's private
+   copy of .sect and of an h2, one release older and 3px smaller, and the only
+   thing they bought was that the register looked like a different site. */
+/* HOW THIS WORKS, FOLDED, BELOW THE PROPOSALS (v0.94.0). It borrows the
+   analysis panel's shell so the page has one disclosure treatment and not
+   two. .rg-steps and its seven numbered steps came out with the introduction
+   they were part of. */
+.rg-how { margin: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.rg-how > summary { display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 10px 12px; cursor: pointer; font-weight: 600; list-style: revert; }
+.rg-how-body { padding: 0 12px 12px; }
+.rg-how-body h3 { margin: 14px 0 4px; font-size: 1rem; }
+.rg-how-body .help { margin: 0 0 8px; }
+
+/* ---------------------------------------------------------------------------
+   THE FOOTER NAV (v0.80.0). Owner: "navigation menu should also be available
+   at bottom of page in footer."
+
+   Same seven slots as the header, same order, same marks, so a reader who has
+   read to the bottom of a long page does not have to travel back up to move.
+   It is chrome, which means it is byte-identical on all eight pages and the
+   coherence gate compares it that way; the only permitted difference is
+   aria-current on the page you are on, exactly as in the header.
+
+   Two landmarks of the same role need distinct names or a screen reader's
+   landmark list reads "navigation, navigation" (axe best-practice), so the
+   header is "Site sections" and this one is "Site sections, footer".
+--------------------------------------------------------------------------- */
+nav.footnav { margin: 0 0 14px; }
+nav.footnav ul {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 2px 4px;
+}
+nav.footnav li { margin: 0; font-size: inherit; }
+nav.footnav a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  padding: 0 10px 0 0; color: var(--accent-ink); text-decoration: underline;
+  text-underline-offset: 2px;
+}
+nav.footnav a .picon { width: 0.875rem; height: 0.875rem; margin-right: 6px; }
+nav.footnav a[aria-current="page"] { color: var(--fg); font-weight: 650; text-decoration: none; }
+nav.footnav a[aria-current="page"] .picon { color: var(--cyan); }
+@media print { nav.footnav { display: none; } }
+
+/* ---------------------------------------------------------------------------
+   THE CATEGORICAL FAMILY (v0.80.0). Owner: "I don't want to look at an
+   assessment or category or info on the site and think, oh, they are both
+   cyan, so they are equal. I want to be able to gauge things by color and
+   icons when it doesn't go against best practice."
+
+   WHAT MAY WEAR ONE OF THESE HUES, and it is a short list on purpose: the
+   four HUD homeless-definition categories, which are four legal routes and
+   not four rungs. The support-planning bands may not, because they are
+   ordinal and colouring a rank is the thing GEAR promises never to do. The
+   full contract, with the palette source and the reason the source's orange
+   is not used, is docs/DESIGN_SYSTEM.md section 4c, and the evidence is
+   docs/VISUAL_ENCODING_RESEARCH.md section 4.
+
+   NOTHING HERE CARRIES MEANING IN COLOUR. Every .catline draws an icon, the
+   category number and the category's full name, in that order, and the hue
+   only confirms what those three already say (WCAG 1.4.1). The greyscale pass
+   in assurance/a11y-local.mjs renders the page with all colour removed and
+   fails if any of the three is missing.
+--------------------------------------------------------------------------- */
+.catline {
+  display: flex; align-items: flex-start; gap: 4px 9px; flex-wrap: wrap;
+  border-left: 4px solid var(--catc, var(--line-strong));
+  padding: 6px 0 6px 12px; margin: 0 0 10px;
+  font-size: 0.95rem;
+}
+.catline .uicon { color: var(--catc, var(--muted)); margin-right: 0; vertical-align: -0.18em; }
+.catline__n { font-weight: 700; color: var(--catc, var(--fg)); overflow-wrap: anywhere; }
+.catline__t { color: var(--fg); flex: 1 1 12rem; min-width: 0; overflow-wrap: anywhere; }
+.catline--1 { --catc: var(--cat1); }
+.catline--2 { --catc: var(--cat2); }
+.catline--3 { --catc: var(--cat3); }
+.catline--4 { --catc: var(--cat4); }
+/* A category GEAR could not place is not a fifth kind, so it takes no hue at
+   all rather than a fifth colour that would read as one. */
+.catline--none { --catc: var(--line-strong); }
+/* THE PILL VARIANT (v0.81.0). Same component, same hue, same three carriers
+   (mark, number, name: the determination label opens with the number). It
+   exists because in v0.80.0 the hue reached only the drawer, so the record
+   card the owner was looking at still drew the category as one more cyan pill
+   among seven. A pill is where a reader meets the category first, so a pill is
+   where the colour has to be. */
+.catline--chip {
+  display: inline-flex; align-items: center; gap: 4px 8px; flex-wrap: wrap;
+  border-left: 0; border: 2px solid var(--catc, var(--line-strong));
+  border-radius: 999px; padding: 4px 14px; margin: 0;
+  font-size: 0.88rem; max-width: 100%;
+}
+.catline--chip .catline__n { font-weight: 650; overflow-wrap: anywhere; }
+.catline--chip .uicon { width: 1rem; height: 1rem; }
+
+/* ---------------------------------------------------------------------------
+   THE ANSWER GLYPH PAIR (v0.80.0). Owner: "Can we differentiate things like
+   Yes No with more than just letters? icon for checkmark or 'x'? Color? I
+   don't want to do this willy nilly, but best practice and readability."
+
+   A CHECK AND A BAR, IN NEUTRAL INK, AND NEVER AN X. GEAR's sixth principle
+   is "Nothing you say can screen you out". A red X beside a person's own
+   answer tells them they failed a question that cannot be failed, and it
+   would be the loudest thing on the screen. Shape alone does the
+   differentiating the owner asked for; valence would undo a promise.
+
+   Both glyphs are the same weight and the same colour, so neither reads as
+   the right answer, and both restate a text label that is still on the
+   screen, which is the condition under which the survey-methodology
+   literature finds no shift in what people answer (Stange 2016, Emde & Fuchs
+   2012, Gummer 2020: see docs/VISUAL_ENCODING_RESEARCH.md section 1).
+--------------------------------------------------------------------------- */
+.ansg { flex: none; width: 1.05rem; height: 1.05rem; color: var(--muted); margin-right: 0; }
+.radio .ansg { margin-right: 10px; }
+.sumrow__a { display: inline-flex; align-items: baseline; gap: 8px; }
+.sumrow .ansg, .arow .ansg, .dval .ansg { align-self: center; margin-right: 0; }
+.radio:has(input:checked) .ansg { color: var(--accent-ink); }
+
+/* ---------------------------------------------------------------------------
+   THE DISCLOSURE (v0.80.0). Owner: "the area with like 3 option, 9 offers,
+   etc., it's hard to tell that those expand/collapse and what's supposed to be
+   happening in those sections."
+
+   He was right, and the research agrees: NN/g's 2020 first-click study
+   (n=136) found that a header with NO icon is significantly more likely to be
+   read as a link to another page than as something that opens in place, and
+   GEAR's drawers were headed by a bare count chip. What a count chip does not
+   say is that anything happens when you press it.
+
+   THE PATTERN, one for the whole site:
+     - a real disclosure control (a native <summary>, which every current
+       browser exposes as a button with an expanded state, and which stays
+       open in print with no script running: see the print rule below, and
+       docs/VISUAL_ENCODING_RESEARCH.md section 3 for why that decided it);
+     - a chevron that points right when closed and down when open;
+     - a label that names the ACTION and the OBJECT, not a bare count:
+       "Show the 3 options to discuss" / "Hide the 3 options to discuss",
+       which is GOV.UK's own fix to the same defect;
+     - a visible focus ring, from the site-wide :focus-visible rule;
+     - a target of at least 44 by 44 CSS pixels (WCAG 2.5.5 Enhanced, which is
+       AAA; the AA line is 24 and this takes the higher one).
+   tools/encoding-check.mjs fails the build if a disclosure loses any of them.
+--------------------------------------------------------------------------- */
+.dtoggle {
+  order: 1; margin-left: auto; flex: none;
+  display: inline-flex; align-items: center; gap: 7px;
+  min-height: 44px; padding: 0 0.45rem;
+  color: var(--accent-ink); font-size: 0.88rem; font-weight: 650;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.dtoggle__c {
+  flex: none; width: 0.8125rem; height: 0.8125rem;
+  border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor;
+  transform: rotate(-45deg); transition: transform .15s;
+}
+details[open] > summary .dtoggle__c { transform: rotate(45deg); }
+.dcard > summary:hover .dtoggle { color: var(--fg); }
+@media (prefers-reduced-motion: reduce) { .dtoggle__c { transition: none; } }
+/* The old chevron was a bare 9px corner with no words beside it. The words
+   are the fix, so the corner is now part of .dtoggle and this suppresses the
+   pseudo-element that used to stand alone. */
+.dcard > summary::after { display: none; }
+/* Every disclosure on the site, not only the result drawers: the ad-hoc folds
+   inside the drawers, and the register's analysis panels. */
+details > summary { min-height: 44px; }
+.dfold > summary, .rg-analysis > summary {
+  display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
+  list-style: none; cursor: pointer;
+}
+.dfold > summary::-webkit-details-marker,
+.rg-analysis > summary::-webkit-details-marker { display: none; }
+.dfold > summary .dtoggle, .rg-analysis > summary .dtoggle,
+.rg-decided > summary .dtoggle { margin-left: auto; }
+@media print { .dtoggle { display: none; } }
+
+/* ---------------------------------------------------------------------------
+   THE TEXT SIZE CONTROL: ONE BUTTON THAT CYCLES (v0.82.0). Owner: "can we
+   combine into one button?" Three steps, 100, 125 and 150 percent, in the same
+   box as the colour-vision toggle beside it, so there is one visual language
+   for "how this page looks" and the reader does not have to learn a second
+   one. The current step is drawn on the button as a percentage and stated in
+   the accessible name; why a cycling control is acceptable for a closed set of
+   three, and would not be for anything wider, is in prefs.js and in
+   docs/DESIGN_SYSTEM.md section 4e.
+--------------------------------------------------------------------------- */
+/* THE CURRENT PERCENTAGE IS DRAWN BY CSS, not by script. All three spans ship
+   in the button and the one that matches data-textsize on the root is the one
+   shown. The root attribute is written pre-paint by theme-init.js, so a reader
+   who chose 150% never sees the button claim 100% for the moment before the
+   deferred script runs, which is the "it did not stick" flicker that
+   theme-init.js exists to prevent. The last rule is the no-JS case: no
+   attribute means nothing has scaled anything, which is 100%. The spans are
+   aria-hidden and the accessible name carries the same value in words. */
+.tszbtn .tsz { display: none; font-variant-numeric: tabular-nums; }
+html[data-textsize="100"] .tszbtn .tsz[data-step="100"],
+html[data-textsize="125"] .tszbtn .tsz[data-step="125"],
+html[data-textsize="150"] .tszbtn .tsz[data-step="150"],
+html:not([data-textsize]) .tszbtn .tsz[data-step="100"] { display: inline; }
+/* A size other than the default reads as in force, in the same treatment the
+   colour-vision toggle uses when it is on: full-strength ink, the card
+   background and the cyan underline. It is NOT a pressed state and carries no
+   aria-pressed (a three-step setting has nothing true to say with a boolean);
+   the percentage on the button is what states the value, and the highlight
+   only says "this is not the default". */
+html[data-textsize="125"] .tszbtn, html[data-textsize="150"] .tszbtn {
+  color: var(--fg); font-weight: 700; background: var(--card-bg); box-shadow: inset 0 -3px 0 var(--cyan);
+}
+html[data-textsize="125"] .tszbtn .picon, html[data-textsize="150"] .tszbtn .picon { color: var(--cyan); }
+/* ONE MARK, AT ONE SIZE (v0.81.1, and now one button, v0.82.0). The control
+   used to draw the same wire letter at 11, 13 and 15px across three radio
+   options, which demonstrated "bigger" and broke the one rule the icon family
+   has: a 24-unit box drawn at a uniform stroke weight. The same 2-unit stroke
+   renders at about 0.9px in an 11px box and 1.25px in a 15px one, so the
+   smallest mark was a lighter drawing than the largest and the control carried
+   three weights of ink. The mark now says "size of the text" once, at the size
+   every other mark in this header is drawn, and the percentage beside it says
+   which size, in words the accessible name also announces. The mark itself is
+   i-ui-textsize in tools/sprite.mjs, so all eight instances on the site (one
+   button, eight pages) are one definition. */
+.dtoggle__t { overflow-wrap: anywhere; }
+/* The label wraps rather than pushing the row wide. A disclosure that
+   introduces horizontal scrolling at 320px has fixed one accessibility defect
+   by creating another (WCAG 1.4.10). */
+.dtoggle { flex-wrap: wrap; max-width: 100%; }
+.dfold { margin: 10px 0; }
+.dfold__t { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+.dfold > summary:hover .dfold__t, .dfold > summary:hover .dtoggle { color: var(--fg); }
+/* An intervention name and its shape. The mark takes the row's own ink rather
+   than the cyan a determination mark carries, because an intervention type is
+   a kind and not a determination. */
+h3.ivrow { display: flex; align-items: center; gap: 8px; }
+h3.ivrow .uicon { color: var(--accent-ink); margin-right: 0; flex: none; }
+.rg-analysis > summary { padding: 6px 0; }
+@media (max-width: 520px) {
+  /* At the narrowest widths, and at the largest text step, the toggle takes
+     its own line rather than squeezing the title to two characters. */
+  .dcard > summary .dtoggle, .dfold > summary .dtoggle, .rg-analysis > summary .dtoggle,
+  .rg-decided > summary .dtoggle {
+    margin-left: 0; order: 3; flex-basis: 100%;
+  }
+  .dcard > summary .dhint { order: 2; }
+}
+
+/* ---------------------------------------------------------------------------
+   THE SPANISH REVIEW PAGE (v0.83.0, /revision).
+
+   Two columns of text at 1440 and one at 390, because the whole job is reading
+   the Spanish against the English and a reviewer on a phone should not have to
+   scroll between the two halves of one comparison. No new container: a chunk is
+   a .sect and a line is a list item inside it, so section 1 of the design
+   system still has five containers. No new colour: the page's only accent is
+   the cyan every other control uses.
+--------------------------------------------------------------------------- */
+.rv-steps { padding-left: 22px; }
+.rv-steps li { margin-bottom: 8px; }
+.rv-bar { display: block; width: 100%; max-width: 34rem; height: 0.75rem; margin: 4px 0 10px; }
+.rv-meta { font-size: 0.95rem; margin: 0 0 14px; }
+.rv-lines { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; }
+.rv-line { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: var(--card-bg); min-width: 0; }
+.rv-where { font-size: 0.8rem; color: var(--muted); margin: 0 0 10px; }
+.rv-where__en { opacity: .8; }
+.rv-where__en::before { content: "· "; }
+.rv-pair { display: grid; gap: 12px; margin-bottom: 12px; }
+.rv-side { min-width: 0; }
+.rv-tag { font-size: 0.72rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin: 0 0 3px; font-weight: 700; }
+.rv-es { margin: 0; font-size: 1.05rem; white-space: pre-line; overflow-wrap: anywhere; }
+.rv-en { margin: 0; color: var(--muted); white-space: pre-line; overflow-wrap: anywhere; }
+.rv-easy { border-left: 3px solid var(--line-strong); padding-left: 12px; margin: 0 0 12px; }
+.rv-rate { border: none; padding: 0; margin: 0 0 10px; min-width: 0; }
+.rv-rate legend { font-weight: 700; font-size: 0.9rem; padding: 0; margin-bottom: 8px; }
+.rv-opt { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 12px; margin-bottom: 6px;
+  border: 1px solid var(--line-strong); border-radius: 10px; cursor: pointer; flex-wrap: wrap; }
+.rv-opt input { width: 1.25rem; height: 1.25rem; flex: 0 0 auto; }
+.rv-opt:hover { border-color: var(--cyan); }
+.rv-opt__en { font-size: 0.78rem; color: var(--muted); }
+.rv-check { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding: 6px 0; cursor: pointer; font-size: 0.9rem; }
+.rv-check input { width: 1.25rem; height: 1.25rem; margin: 2px 0 0; flex: 0 0 auto; }
+.rv-label { display: block; font-weight: 700; margin-bottom: 4px; }
+.rv-label--sm { margin-top: 10px; font-size: 0.85rem; }
+.rv-ta, .rv-input { width: 100%; box-sizing: border-box; padding: 10px 12px; font: inherit;
+  border: 1px solid var(--line-strong); border-radius: 8px; background: transparent; color: inherit; }
+.rv-form { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 16px; }
+.rv-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 12px; }
+.rv-actions .primary { width: auto; margin-top: 0; padding: 13px 22px; }
+.rv-status { color: var(--muted); font-size: 0.9rem; margin: 0; }
+.rv-picks { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+/* The one sentence a reviewer with limited time needs, and the heading over
+   the priority set. Both take the cyan rule the rest of the site uses for
+   "read this first"; neither carries a categorical hue, because a priority is
+   an order and DESIGN_SYSTEM 4c does not let an order wear one. */
+.rv-first { border-left: 3px solid var(--cyan); padding: 2px 0 2px 12px; margin: 0 0 14px; }
+.rv-group { font-size: 0.95rem; margin: 20px 0 6px; }
+.rv-group__en { font-weight: 400; font-size: 0.8rem; color: var(--muted); }
+.rv-group__en::before { content: "· "; }
+.rv-pick__b { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%;
+  min-height: 44px; padding: 10px 14px; text-align: left; background: transparent; color: inherit;
+  border: 1px solid var(--line); }
+.rv-pick__b:hover { border-color: var(--cyan); }
+.rv-pick__t { font-weight: 650; }
+.rv-pick__m { font-size: 0.8rem; color: var(--muted); }
+.rv-pick.is-sent .rv-pick__b { border-style: dashed; }
+.rv-pick.is-here .rv-pick__b { border-color: var(--cyan); border-width: 2px; }
+.rv-thanks p { max-width: 34rem; }
+@media (min-width: 900px) {
+  .rv-pair { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .rv-opt { display: inline-flex; margin-right: 8px; }
+}
+
+/* ---------- services this copy is not connected to (v0.102.0) ----------
+   apps/web/services.js names every outside service a page may use, and puts
+   the names of the EMPTY ones on <html data-services-off="...">. It runs in
+   the head, before the body is painted, so a control that would need a
+   missing service never appears even for a moment.
+     [data-needs-service~="x"]   hidden when service x is off
+     [data-shown-when-off~="x"]  shown only when service x is off (a plain
+                                 sentence saying this copy has none)
+   Every control that opens the feedback panel carries data-gd-flag="open",
+   so the feedback rule names that attribute too: a button added anywhere
+   later is covered without remembering to mark it. With every service
+   connected, as on the published site, none of these rules matches. */
+[data-shown-when-off] { display: none; }
+html[data-services-off~="feedback"] [data-gd-flag="open"],
+html[data-services-off~="feedback"] [data-needs-service~="feedback"],
+html[data-services-off~="counter"] [data-needs-service~="counter"],
+html[data-services-off~="visits"] [data-needs-service~="visits"],
+html[data-services-off~="speed"] [data-needs-service~="speed"],
+html[data-services-off~="register"] [data-needs-service~="register"],
+html[data-services-off~="spanishReview"] [data-needs-service~="spanishReview"],
+html[data-services-off~="errorReporting"] [data-needs-service~="errorReporting"],
+html[data-services-off~="analytics"] [data-needs-service~="analytics"],
+html[data-services-off~="pilotMeeting"] [data-needs-service~="pilotMeeting"] { display: none !important; }
+html[data-services-off~="feedback"] [data-shown-when-off~="feedback"],
+html[data-services-off~="counter"] [data-shown-when-off~="counter"],
+html[data-services-off~="visits"] [data-shown-when-off~="visits"],
+html[data-services-off~="speed"] [data-shown-when-off~="speed"],
+html[data-services-off~="register"] [data-shown-when-off~="register"],
+html[data-services-off~="spanishReview"] [data-shown-when-off~="spanishReview"],
+html[data-services-off~="errorReporting"] [data-shown-when-off~="errorReporting"],
+html[data-services-off~="analytics"] [data-shown-when-off~="analytics"],
+html[data-services-off~="pilotMeeting"] [data-shown-when-off~="pilotMeeting"] { display: block; }
+html[data-services-off~="feedback"] span[data-shown-when-off~="feedback"],
+html[data-services-off~="counter"] span[data-shown-when-off~="counter"],
+html[data-services-off~="visits"] span[data-shown-when-off~="visits"],
+html[data-services-off~="speed"] span[data-shown-when-off~="speed"],
+html[data-services-off~="register"] span[data-shown-when-off~="register"],
+html[data-services-off~="spanishReview"] span[data-shown-when-off~="spanishReview"],
+html[data-services-off~="errorReporting"] span[data-shown-when-off~="errorReporting"],
+html[data-services-off~="analytics"] span[data-shown-when-off~="analytics"],
+html[data-services-off~="pilotMeeting"] span[data-shown-when-off~="pilotMeeting"] { display: inline; }

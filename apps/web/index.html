@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-vision="default">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEAR (formerly HEAT) · Gaither Entry Assessment Record</title>
+<meta name="description" content="GEAR is a structured housing triage assessment for coordinated entry: it documents housing-related needs, identifies interventions to discuss, estimates expected support after housing, and shows its work. Never a score, never a queue position.">
+<link rel="canonical" href="https://housingtriage.org/">
+<meta property="og:title" content="GEAR: Gaither Entry Assessment Record">
+<meta property="og:description" content="A structured housing triage assessment for coordinated entry. Deterministic, transparent, private. Never a score, never a queue position. Public beta in development.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0f1419">
+<meta property="og:site_name" content="GEAR">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://housingtriage.org/og-image.jpg?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The GEAR home page: Housing assessment without the black box.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://housingtriage.org/og-image.jpg?v=3">
+<script src="/theme-init.js?v=b6cc9f29"></script>
+<script src="/services.js"></script>
+<link rel="stylesheet" href="/heat.css?v=3e1a029c">
+<link rel="stylesheet" href="/heat-flag.css?v=6c788e9c">
+<script src="/rum.js?v=01f85bf9" defer></script>
+<script src="/analytics.js?v=05be95f9" defer></script>
+<script src="/sentry.js?v=daae6a28" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<!-- sprite:start --><svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><symbol id="i-out-immediate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18v-6a5 5 0 0 1 10 0v6"/><rect x="4" y="18" width="16" height="3" rx="1"/><path d="M12 2v2M4.9 4.9l1.4 1.4M19.1 4.9l-1.4 1.4"/></symbol><symbol id="i-out-category" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol><symbol id="i-out-chronic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></symbol><symbol id="i-out-docs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h6"/></symbol><symbol id="i-out-support" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol><symbol id="i-out-options" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol><symbol id="i-pr-noscore" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 18.4 18.4 5.6"/></symbol><symbol id="i-pr-person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="2.5"/><path d="M7.6 18.1c.5-2.1 2.2-3.3 4.4-3.3s3.9 1.2 4.4 3.3"/></symbol><symbol id="i-pr-safety" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3 8-10V5l-8-3-8 3v7c0 7 8 10 8 10z"/><path d="M9.2 12.2c0-1.5 1.2-2.6 2.8-1.4 1.6-1.2 2.8-.1 2.8 1.4 0 1.6-2.8 3.4-2.8 3.4s-2.8-1.8-2.8-3.4z"/></symbol><symbol id="i-pr-explain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h12M9 12h12M9 18h12"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></symbol><symbol id="i-pr-doubt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.9.8c0 1.7-2.5 2.3-2.5 2.3"/><path d="M12 16.4h.01"/></symbol><symbol id="i-pr-door" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 20.5H6a1.5 1.5 0 0 1-1.5-1.5v-14A1.5 1.5 0 0 1 6 3.5h8.5"/><path d="M17 8.5 20.5 12 17 15.5M10 12h10.5"/></symbol><symbol id="i-pr-community" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 21h8"/><path d="m5 7 14 0"/><path d="M5 7 3 12a3 3 0 0 0 6 0L7 7M19 7l-2 5a3 3 0 0 0 6 0l-2-5"/></symbol><symbol id="i-pr-hud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="6" height="5" rx="1"/><rect x="15.5" y="4" width="6" height="5" rx="1"/><rect x="2.5" y="15" width="6" height="5" rx="1"/><rect x="15.5" y="15" width="6" height="5" rx="1"/><path d="M8.5 6.5h7M8.5 17.5h7"/></symbol><symbol id="i-pr-plain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M7.5 8.4h9M7.5 12.2h5.5"/></symbol><symbol id="i-pr-private" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M9.6 12.4v-1.6a2.4 2.4 0 0 1 4.8 0v1.6"/><rect x="8.6" y="12.4" width="6.8" height="5" rx="1"/></symbol><symbol id="i-st-beta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3v6.4L4.9 18a1.6 1.6 0 0 0 1.4 2.4h11.4a1.6 1.6 0 0 0 1.4-2.4L14.5 9.4V3"/><path d="M8 3h8M7.4 14.2h9.2"/></symbol><symbol id="i-st-offered" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.6 2.6 5.4-5.6"/></symbol><symbol id="i-st-not-offered" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></symbol><symbol id="i-st-record" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 3H7a1.6 1.6 0 0 0-1.6 1.6v14.8A1.6 1.6 0 0 0 7 21h10a1.6 1.6 0 0 0 1.6-1.6V8.4z"/><path d="M13.2 3v5.4h5.4"/><path d="m9 14.6 2 2 4-4"/></symbol><symbol id="i-ans-yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></symbol><symbol id="i-ans-no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></symbol><symbol id="i-iv-psh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.6V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.6"/><path d="M9.4 21v-5.2a2.6 2.6 0 0 1 5.2 0V21"/></symbol><symbol id="i-iv-rrh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 11 10 4.6 17.5 11"/><path d="M4.3 10.2V19a1 1 0 0 0 1 1h9.4a1 1 0 0 0 1-1v-8.8"/><path d="M18 16.5h4M20.2 14.3 22.4 16.5 20.2 18.7"/></symbol><symbol id="i-iv-th" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.6V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.6"/><path d="M8.5 15.2h7M13.2 12.9l2.3 2.3-2.3 2.3"/></symbol><symbol id="i-iv-shelter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 12.4 12 4.2l9.4 8.2"/><path d="M5.2 11.3V19a1 1 0 0 0 1 1h11.6a1 1 0 0 0 1-1v-7.7"/><path d="M12 20v-4.6"/></symbol><symbol id="i-iv-safehaven" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7.5-3.4 7.5-9.4V5.6L12 2.8 4.5 5.6v6.5c0 6 7.5 9.4 7.5 9.4z"/><path d="M8.8 11.6h6.4M12 8.4v6.4"/></symbol><symbol id="i-iv-prevention" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20.5V6.2A1.6 1.6 0 0 1 5.6 4.6h12.8A1.6 1.6 0 0 1 20 6.2v14.3"/><path d="M4 20.5h16"/><path d="M9 12.6h6M9 16.2h6"/><path d="M9.6 4.6V2.5M14.4 4.6V2.5"/></symbol><symbol id="i-iv-outreach" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c4.2-4.6 6.3-7.9 6.3-10.6a6.3 6.3 0 0 0-12.6 0C5.7 13.1 7.8 16.4 12 21z"/><circle cx="12" cy="10.2" r="2.4"/></symbol><symbol id="i-ui-textsize" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 20 7 3.8 11.6 20"/><path d="M4.1 14.6h5.8"/><circle cx="17.6" cy="16.2" r="3.6"/><path d="M21.2 12.6v7.4"/></symbol></svg><!-- sprite:end -->
+<div class="topbanner" role="region" aria-label="Emergency notice"><div class="wrap">
+  <strong>Not an emergency service.</strong> Danger: 911. Crisis: 988, any hour.
+</div></div>
+
+<header class="site"><div class="wrap headrow">
+  <a class="brandmark" href="/"><svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3.6 21 11"/><path d="M5 9.9V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.9"/><path fill="currentColor" fill-rule="evenodd" stroke-width=".5" d="M11.32 11.38L11.47 10.29L12.53 10.29L12.68 11.38L13.52 11.73L14.40 11.06L15.14 11.80L14.47 12.68L14.82 13.52L15.91 13.67L15.91 14.73L14.82 14.88L14.47 15.72L15.14 16.60L14.40 17.34L13.52 16.67L12.68 17.02L12.53 18.11L11.47 18.11L11.32 17.02L10.48 16.67L9.60 17.34L8.86 16.60L9.53 15.72L9.18 14.88L8.09 14.73L8.09 13.67L9.18 13.52L9.53 12.68L8.86 11.80L9.60 11.06L10.48 11.73ZM13.25 14.20a1.25 1.25 0 1 0 -2.5 0a1.25 1.25 0 1 0 2.5 0Z"/></svg>GEAR</a>
+  <span class="brandname">Gaither Entry Assessment Record</span>
+  <div class="prefs">
+    <fieldset>
+      <legend>Language</legend>
+      <span class="seg" id="langSeg">
+        <label><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.2 9.5h17.6M3.2 14.5h17.6"/><path d="M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg><input type="radio" name="langpref" value="en"><span>EN</span></label>
+        <label lang="es"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.2 9.5h17.6M3.2 14.5h17.6"/><path d="M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg><input type="radio" name="langpref" value="es"><span>ES</span></label>
+      </span>
+    </fieldset>
+    <fieldset>
+      <legend>Color theme</legend>
+      <span class="seg" id="themeSeg">
+        <label><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17v3.5"/></svg><input type="radio" name="themepref" value="system"><span>System</span></label>
+        <label><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.6M12 19.4V22M4.2 4.2 6 6M18 18l1.8 1.8M2 12h2.6M19.4 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg><input type="radio" name="themepref" value="light"><span>Light</span></label>
+        <label><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.5A8 8 0 1 1 10.5 4 6.5 6.5 0 0 0 20 13.5z"/></svg><input type="radio" name="themepref" value="dark"><span>Dark</span></label>
+      </span>
+    </fieldset>
+    <button type="button" class="tszbtn" id="textSizeBtn" aria-label="Text size: 100 percent. Activate for 125 percent. Three steps: 100, 125, 150, then back to 100."><svg class="picon" width="15" height="15" aria-hidden="true"><use href="#i-ui-textsize"/></svg><span class="tsz" data-step="100" aria-hidden="true">100%</span><span class="tsz" data-step="125" aria-hidden="true">125%</span><span class="tsz" data-step="150" aria-hidden="true">150%</span></button>
+    <button type="button" class="cbtoggle" id="cbToggle" aria-pressed="false"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg>Colorblind mode</button>
+  </div>
+</div>
+<nav class="sitenav" aria-label="Site sections"><div class="wrap">
+  <a href="/" aria-current="page"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.4l8.5 7.1"/><path d="M5.8 9.4V20a1 1 0 0 0 1 1h10.4a1 1 0 0 0 1-1V9.4"/></svg>Home</a>
+  <a href="/assessment"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>Assessment</a>
+  <a href="/questions"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9.3 8.4a2.8 2.8 0 0 1 5.4.9c0 1.9-2.7 2.6-2.7 2.6"/><path d="M12 14.4h.01"/></svg>Questions</a>
+  <a href="/governance"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M8 21h8"/><path d="m5 7 14 0"/><path d="M5 7 3 12a3 3 0 0 0 6 0L7 7M19 7l-2 5a3 3 0 0 0 6 0l-2-5"/></svg>Governance</a>
+  <a href="/crosswalk"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="6" height="5" rx="1"/><rect x="15.5" y="4" width="6" height="5" rx="1"/><rect x="2.5" y="15" width="6" height="5" rx="1"/><rect x="15.5" y="15" width="6" height="5" rx="1"/><path d="M8.5 6.5h7M8.5 17.5h7"/></svg>HUD alignment</a>
+  <a href="/register"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h11M8 12h11M8 18h11"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Register</a>
+  <a href="/changelog"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/><path d="M12 7.4V12l3.4 2"/></svg>Changelog</a>
+</div></nav></header>
+
+<main id="main" tabindex="-1">
+  <div class="wrap">
+    <div class="hero col">
+      <h1><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.4l8.5 7.1"/><path d="M5.8 9.4V20a1 1 0 0 0 1 1h10.4a1 1 0 0 0 1-1V9.4"/></svg>Housing assessment without the <em>black box</em>.</h1>
+      <p class="lede">
+        GEAR is the Gaither Entry Assessment Record. It is a structured housing triage assessment
+        for coordinated entry. It writes down housing needs, works out chronic homelessness status,
+        and names options to discuss. It gives no vulnerability score, and it does not decide who
+        gets housing.
+      </p>
+      <p class="signature">Every determination explains itself.</p>
+      <p><span class="badge"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-st-beta"/></svg><b>Public beta in development.</b> Not for production decision making.</span></p>
+    <p class="badgenote">GEAR used to be named HEAT. The name changed on November 30, 2026.</p><!-- rename notice: remove after 2027-01-29 (configs/rename.json noticeUntil; tools/name-check.mjs fails the gate after that date) -->
+      <aside class="plain" lang="en" role="note" aria-label="In plain words">
+        <p class="plain__label"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M7.5 8.4h9M7.5 12.2h5.5"/></svg>In plain words</p>
+        <p>GEAR is a set of questions about your housing. It writes down what you say and explains every answer it gives. It gives you no score. It does not decide who gets housing.</p>
+      </aside>
+      <p class="herocta"><a class="cta" href="/assessment">Try the assessment preview</a> <a class="cta cta--quiet" href="#for-cocs">See how a pilot works<span class="cta__down" aria-hidden="true">&darr;</span></a></p>
+      <p class="help heronote">New here? <a href="/assessment#sample">See four sample results first</a>, no questions asked.</p>
+    </div>
+
+    <!-- FACTS ROW (2026-08-27). Every number in this strip is read from the
+         instrument or computed by running the four published personas through
+         the real engines; landing.test.ts fails the build if any of them stops
+         matching its source. Nothing here is typed by hand, because a typed
+         count is a count that goes stale: the roadmap paragraph this page used
+         to carry still stated a test total three releases after the suite had
+         passed it, and an outside reviewer read it and repeated it back to us.
+         If a number cannot be computed cheaply, it does not go on this page.
+         The test total is one of those, so it is not here. -->
+    <section class="col factstrip">
+      <ul class="facts">
+        <li class="fact">
+          <b class="fact__n" data-fact="core-questions">23</b>
+          <span class="fact__l">questions everyone is asked</span>
+        </li>
+        <li class="fact">
+          <b class="fact__n" data-fact="question-cap">37</b>
+          <span class="fact__l">hard cap, so no one is ever asked more</span>
+        </li>
+        <li class="fact">
+          <b class="fact__n"><span data-fact="sample-asked-min">26</span> to <span data-fact="sample-asked-max">30</span></b>
+          <span class="fact__l">questions the four published samples were asked</span>
+        </li>
+        <li class="fact">
+          <b class="fact__n" data-fact="support-bands">4</b>
+          <span class="fact__l">support planning bands, named and never scored</span>
+        </li>
+      </ul>
+      <p class="help">Every number above is read from instrument <span data-fact="instrument-version">0.43.0-pilot</span>. Some are worked out by running the published samples through the real engines. None are typed by hand.</p>
+    </section>
+
+
+    <!-- WHAT GEAR PRODUCES (2026-08-27). A real output, not a mock-up: these
+         values come from the "chronic" persona in apps/web/src/app.ts run
+         through runAssessment() with the beta-public config, which is exactly
+         what /assessment#sample=chronic renders in the browser. The snapshot is
+         held to the engine by landing.test.ts, so a rule change that moves any
+         determination fails the suite here rather than leaving a plausible
+         wrong answer on the front page. Every data-sample value repeated
+         further down the page is checked against the same source. -->
+    <section class="col sect">
+      <h2><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h6"/></svg>What GEAR produces</h2>
+      <p class="help">One made-up person, put through the same questions and the same engines a real assessment uses. This is the output, not a picture of it.</p>
+      <div class="scard">
+        <div class="scard__top">
+          <span class="scard__tag">Sample result</span>
+          <span class="scard__meta">Long-term homelessness · instrument <span data-fact="instrument-version">0.43.0-pilot</span></span>
+        </div>
+        <p class="scard__lede" data-sample="situation">An adult, sleeping outside as of last night, in month 13 without housing.</p>
+        <dl class="srows">
+          <div class="srow"><dt class="srow__k"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-out-immediate"/></svg>Immediate action</dt><dd><span class="chip neutral" data-sample="immediate-action">No immediate emergency identified</span></dd></div>
+          <div class="srow"><dt class="srow__k"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-out-category"/></svg>HUD homeless definition</dt><dd><span class="catline catline--chip catline--1"><svg class="uicon" width="16" height="16" aria-hidden="true"><use href="#i-out-category"/></svg><span class="catline__n" data-sample="hud-category">Category 1: literally homeless</span></span></dd></div>
+          <div class="srow"><dt class="srow__k"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-out-chronic"/></svg>Chronic homelessness</dt><dd><span class="chip chip--mk info"><svg class="uicon" width="16" height="16" aria-hidden="true"><use href="#i-out-chronic"/></svg><span data-sample="chronicity">Meets the duration test; disabling condition reported, documentation needed</span></span></dd></div>
+          <div class="srow"><dt class="srow__k"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-out-docs"/></svg>Documentation still to collect</dt><dd><span class="chip flagged"><span><span data-sample="documents">2</span> documents still to collect</span></span><span class="srow__note">listed with the counting rules behind them</span></dd></div>
+          <div class="srow"><dt class="srow__k"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-out-support"/></svg>Support planning level</dt><dd><span class="chip chip--mk info"><svg class="uicon" width="16" height="16" aria-hidden="true"><use href="#i-out-support"/></svg><span data-sample="support-band">Intensive stabilization planning</span></span></dd></div>
+          <div class="srow"><dt class="srow__k"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-out-options"/></svg>Interventions to discuss</dt><dd class="schips"><span class="schip chip info" data-sample-opt="psh">Permanent Supportive Housing <span class="nb">(PSH)</span>: discuss first</span><span class="schip chip neutral" data-sample-opt="rrh">Rapid Re-Housing <span class="nb">(RRH)</span>: consider</span><span class="schip chip info" data-sample-opt="emergency_shelter">Emergency shelter: discuss first</span></dd></div>
+        </dl>
+        <p class="scard__why">On the real page every row here opens on the rule that made it. It shows the answers it read, and what is still missing. Nothing on a result is left unexplained.</p>
+        <p class="scard__go"><a href="/assessment#sample=chronic">See the full sample result</a></p>
+      </div>
+    </section>
+
+
+    <!-- WHAT GEAR IS, AND HOW IT IS DIFFERENT (2026-09-07, owner request:
+         "a blurb about what this is and how it is different... do we have 10
+         commandments that we follow"). The ten are not new policy. Every one
+         of them was already true of GEAR and already held by something
+         mechanical; what was missing was the list, so the answer to "how is
+         this different" was assembled fresh in whatever room it was asked in.
+         The names and the sentences below are read out of docs/PRINCIPLES.md
+         by tools/coherence-check.mjs check 12, which fails the build if this
+         page and /governance stop agreeing with the document or with each
+         other. The full version, with the mechanism that keeps each one, is
+         the section this links to.
+
+         v0.78.0: THIS SECTION IS NOW THE ONLY HOME ON THIS PAGE FOR THE FOUR
+         PROMISES. Four sections used to stand beside it saying the same
+         things in different words: a row of four output cards (the same
+         determinations the sample card above already names), a two-column
+         boundary block (principle 7), a four-point list of the things that
+         make GEAR checkable (principles 1, 4, 5 and 10), and a seven-bullet
+         block written to the person being assessed (four of those principles
+         again, in the second person). Privacy, no score, community-decides
+         and explains-itself each appeared three to five times on one page.
+         Each is stated once here now, in the canonical wording, and the
+         claims that lived only in those sections moved to /governance rather
+         than being dropped: determinism and the proprietary-software note to
+         "Two statements we will defend", case conferencing to "The five
+         words", and the roadmap line to "The standing controls". Their
+         retired headings are in RETIRED in tools/coherence-check.mjs,
+         docs/CONTENT_MAP.md is the map of where every concept lives, and
+         check 14 fails the build if a canonical sentence is written twice on
+         one page again. -->
+    <section class="col sect">
+      <h2><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6-5.4-2.9-5.4 2.9 1.1-6L3.2 9.4l6.1-.8z"/></svg>What GEAR is, and how it is different</h2>
+      <p class="help">Many housing assessments end in a number. The number then decides who waits, and no one outside can check how it was made. GEAR does not have one.</p>
+      <p class="help">GEAR asks a published set of questions. It works out what HUD's rules say about the answers. It prints the reasoning beside every result, and it names options to discuss. It never ranks people, and it never picks who gets housing. Principle 7 below says who does.</p>
+      <p class="help">Ten principles hold that line in place. Each one is kept by something you can check. It is a published rule, a test that fails the build, or a page on this site.</p>
+      <ul class="plist plist--pri">
+        <li class="pri"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-pr-noscore"/></svg><b class="pri__n">Placement, not a score.</b> You are never turned into a number. No vulnerability score, no rank, and no queue position exists anywhere in GEAR.</li>
+        <li class="pri"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-pr-person"/></svg><b class="pri__n">Person-centered.</b> You choose what to answer, and you can stop at any time.</li>
+        <li class="pri"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-pr-safety"/></svg><b class="pri__n">Trauma-informed.</b> Safety answers stay off the printed page, and an emergency gets live help first.</li>
+        <li class="pri"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-pr-explain"/></svg><b class="pri__n">Every determination explains itself.</b> Ask why, and the page tells you. Every rule it uses is published.</li>
+        <li class="pri"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-pr-doubt"/></svg><b class="pri__n">Honest about doubt.</b> When the answers cannot settle it, GEAR says so instead of guessing.</li>
+        <li class="pri"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-pr-door"/></svg><b class="pri__n">Nothing you say can screen you out.</b> No answer you give can push you down a list or shut a door.</li>
+        <li class="pri"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-pr-community"/></svg><b class="pri__n">The community decides.</b> GEAR does not pick who comes first. Your community's adopted written standards decide who is prioritized, and in what order.</li>
+        <li class="pri"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-pr-hud"/></svg><b class="pri__n">HUD's rules, named.</b> GEAR follows HUD's rules for these questions, and names them on the page.</li>
+        <li class="pri"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-pr-plain"/></svg><b class="pri__n">Plain words.</b> Every page says what it means in words a person can read.</li>
+        <li class="pri"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-pr-private"/></svg><b class="pri__n">Your answers stay with you.</b> Your answers stay on your device. They are never saved and never sent, and closing the page erases them. <span data-needs-service="counter">GEAR sends two bare counts: one that the assessment page was opened, one that it was finished. No answers are in them.</span> <span data-needs-service="visits">The other pages record that a page was opened, when, and whether anyone read it. None of that says who you are.</span> Anything you print or save is your own copy and outlives the page.</li>
+      </ul>
+      <p class="help"><a href="/governance#principles">Read each principle with the mechanism that keeps it</a>. That page also holds the boundary, the two statements we will defend, and the standing controls.</p>
+
+      <!-- For the person being asked (2026-08-07, retitled 2026-08-27, cut to
+           four lines 2026-09-07). Everything else on this page is written to
+           the people who run coordinated entry, and this card is the one
+           block written to the person answering. It carried seven bullets,
+           and five of them restated a principle three inches above it in the
+           second person. Four remain: the two that are promises only this
+           card makes to that reader (what you get, and that there is nothing
+           to pass) and the two the reader most needs before starting
+           (privacy, and that declining is free). The rest are one line of
+           pointers, which is what the condensing rule allows: nondiscrimination
+           is principle 6, Spanish and "nothing is decided without you" are on
+           /governance#rights, and the sample page shows the artifact. The card
+           is quieter than everything around it on purpose and is held to the
+           tier 1 reading level by readability.test.ts. -->
+      <div class="card calmcard">
+        <h2><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.5 3.1-5.6 7-5.6s7 2.1 7 5.6"/></svg>Are you taking a GEAR assessment?</h2>
+        <ul class="plist">
+          <li><b>Your answers stay with you.</b> Principle 10 above says exactly what that means.</li>
+          <li><b>You can decline any question.</b> Every one takes "I do not know" and "I prefer not to answer". Nothing you decline is counted against you.</li>
+          <li><b>There is nothing to pass.</b> No score, no ranking, and no test. GEAR does not decide who gets housing.</li>
+          <li><b>You get something at the end.</b> It is a page you can print, or hand to a housing help office. It says what to do next, and what is still missing.</li>
+        </ul>
+        <p class="help">The questions and your own page are in Spanish too. <span lang="es">Las preguntas y su propia página están en español.</span> <a href="/governance#rights">Your rights are on the governance page</a>. <a href="/assessment#sample">See what your page looks like</a>, with made-up people.</p>
+      </div>
+    </section>
+
+    <!-- SHADOW PILOT. It is the only thing on this page that asks a CoC to do
+         something, so it follows the argument that earns it. Cut to the four
+         steps and the meeting in v0.78.0: the paragraph restated the question
+         counts the facts strip carries and the standing challenge that
+         /governance holds under "The standing controls".
+         v0.100.0 (owner approved): step 2 used to put both results side by
+         side at case conference, and a result on the table steers the
+         decision it is meant to be compared with. The conference now decides
+         the usual way and writes that down first; once a community adopts
+         GEAR through its written standards, GEAR is used directly. -->
+    <section id="for-cocs" class="col sect">
+      <h2><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19h7a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7h7"/></svg>Do not replace your assessment. Test GEAR against it.</h2>
+      <p class="help">Trying GEAR on made-up households decides nothing. Nobody has to sign off on it. Running it on real households is up to your community. It comes with terms: written standards named, a working appeals contact, written rules for how the data is shared. Adopting GEAR is the governance decision.</p>
+      <div class="phaserow"><span class="phase">Step 1</span><span class="help">Keep your current tool. GEAR runs after it, in shadow.</span></div>
+      <div class="phaserow"><span class="phase">Step 2</span><span class="help">Case conferences decide the usual way and write that down. Only then do they compare GEAR's result.</span></div>
+      <div class="phaserow"><span class="phase">Step 3</span><span class="help">Your community judges decision quality with its own data.</span></div>
+      <div class="phaserow"><span class="phase">Step 4</span><span class="help">Once your written standards adopt it, GEAR is used directly.</span></div>
+    </section>
+
+    <!-- WHERE TO LOOK NEXT. Five reference pages, one line each, replacing a
+         seven-item list in which two items pointed at the same page and one
+         (the changelog) was restated by the roadmap paragraph under it. The
+         register keeps its own callout rather than a list row, because it is
+         the one entry here that asks the reader to do something and it
+         carries the live count of what is open. -->
+    <section class="col sect">
+      <h2><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>Where to look next</h2>
+      <p class="help">Nothing above has to be taken on trust. Each of these is a published page, and each one is regenerated or gated by the build.</p>
+      <ul class="plist">
+        <li><b><a href="/questions">Questions</a>.</b> Every question we ask, in the order they are asked, before you answer any of them.</li>
+        <li><b><a href="/evidence">Evidence register</a>.</b> The evidence behind each one, what it changes, and its known risks. A question with no entry fails the build.</li>
+        <li><b><a href="/governance">Governance</a>.</b> Each principle with the mechanism that keeps it. Where the boundary is drawn. <a href="/governance#rights">Your rights and the rules we hold GEAR to</a>. The standing challenge to find a case GEAR gets wrong.</li>
+        <li><b><a href="/crosswalk">HUD alignment</a>.</b> Every requirement in HUD Notice CPD-17-01, mapped to what GEAR does and where to check it. Our reading, not HUD's ruling.</li>
+        <li><b><a href="/changelog">Changelog</a>.</b> What we changed and why, mistakes included. It is also where this is going, because shipping is what writes it.</li>
+      </ul>
+
+      <!-- Register callout (2026-08-05, moved into this section 2026-08-27).
+           Gaither: "make sure on the front page that we're kind of talking
+           about it or advertising it, and maybe even a little icon or
+           something. How many flags are in consideration so people know how
+           many there are." The count is live from the register API; if the
+           fetch fails the block still reads correctly without a number, so a
+           dead API can never leave a broken sentence on the homepage. It is
+           still on the front page, now beside the four pages it belongs with
+           instead of interrupting the hero. -->
+      <a class="rg-callout" href="/register" data-needs-service="register">
+        <!-- width/height as ATTRIBUTES, not just CSS. A bare svg with only a
+             viewBox expands to fill its container when a stylesheet is late,
+             stale or blocked - this one rendered 1040x1040 on the homepage
+             during build. Attributes make that impossible. -->
+        <span class="rg-callout-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h11M8 12h11M8 18h11"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
+        </span>
+        <span class="rg-callout-text">
+          <strong>Help decide what changes<span id="rgCalloutCount"></span></strong>
+          <span class="help">Proposed changes to these questions are open for public comment before
+            anything is decided. Agree, disagree, or say why the wording would land badly.
+            Anonymous, and no name is ever used without permission.</span>
+        </span>
+        <span class="rg-callout-go" aria-hidden="true">&rarr;</span>
+      </a>
+
+      <!-- The roadmap was a section of its own until 2026-08-27, four phase
+           rows and a status paragraph carrying a test count that had gone
+           three releases stale. It is one line now, and the live answer to
+           "where is this today" is the changelog, which cannot go stale
+           because it is what shipping writes. -->
+    </section>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <nav class="footnav" aria-label="Site sections, footer"><ul>
+      <li><a href="/" aria-current="page"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.4l8.5 7.1"/><path d="M5.8 9.4V20a1 1 0 0 0 1 1h10.4a1 1 0 0 0 1-1V9.4"/></svg>Home</a></li>
+      <li><a href="/assessment"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>Assessment</a></li>
+      <li><a href="/questions"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9.3 8.4a2.8 2.8 0 0 1 5.4.9c0 1.9-2.7 2.6-2.7 2.6"/><path d="M12 14.4h.01"/></svg>Questions</a></li>
+      <li><a href="/governance"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M8 21h8"/><path d="m5 7 14 0"/><path d="M5 7 3 12a3 3 0 0 0 6 0L7 7M19 7l-2 5a3 3 0 0 0 6 0l-2-5"/></svg>Governance</a></li>
+      <li><a href="/crosswalk"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="6" height="5" rx="1"/><rect x="15.5" y="4" width="6" height="5" rx="1"/><rect x="2.5" y="15" width="6" height="5" rx="1"/><rect x="15.5" y="15" width="6" height="5" rx="1"/><path d="M8.5 6.5h7M8.5 17.5h7"/></svg>HUD alignment</a></li>
+      <li><a href="/register"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h11M8 12h11M8 18h11"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Register</a></li>
+      <li><a href="/changelog"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/><path d="M12 7.4V12l3.4 2"/></svg>Changelog</a></li>
+    </ul></nav>
+    <p class="attrib">Created by Gaither Stephens · <a href="https://gaitherresearch.org">GaitherResearch.org</a></p>
+    <p class="hudnote">GEAR is not approved or endorsed by HUD. It is a beta decision-support tool and is not for production decisions.</p>
+    <p class="asisnote"><a href="/governance#as-is">Offered as is: read the limits</a></p>
+    <div>© 2026 Gaither Stephens · <span class="ver">GEAR v0.102.0 · 2026-12-01</span><span class="ver relcand"> · Pilot Candidate 1</span><span class="ver" id="heatCount" data-tip="Bare totals only: each page load and each finished assessment adds one to a count. No answers, no identifiers, nothing about any person is recorded."></span></div>
+  </div>
+</footer>
+
+<button type="button" class="flagfab noprint" data-gd-flag="open" aria-label="Send feedback or flag a problem"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21.5V3.5"/><path d="M5 4.5h13.5l-2.8 4 2.8 4H5z"/></svg>Feedback</button>
+<script id="gd-flag-config" type="application/json">{"site":"housingtriage.org","version":"0.102.0"}</script>
+<script src="/prefs.js?v=d7de7790" defer></script>
+<script src="/heat-flag.js?v=325e959b" defer></script>
+<script src="/glossary.js?v=06ed6214" defer></script>
+<script src="/register-count.js?v=ee48a15a" defer></script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-vision="default">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HMIS study · GEAR (formerly HEAT)</title>
+<meta name="description" content="What GEAR determined when it was run over about 300,000 real HUD HMIS records, where it agreed with HUD's own derivation, where it disagreed, and where it could not answer.">
+<link rel="canonical" href="https://housingtriage.org/study">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0f1419">
+<meta property="og:site_name" content="GEAR">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://housingtriage.org/og-image.jpg?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The GEAR home page: Housing assessment without the black box.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://housingtriage.org/og-image.jpg?v=3">
+<script src="/theme-init.js?v=b6cc9f29"></script>
+<script src="/services.js"></script>
+<link rel="stylesheet" href="/heat.css?v=3e1a029c">
+<link rel="stylesheet" href="/heat-flag.css?v=6c788e9c">
+<script src="/rum.js?v=01f85bf9" defer></script>
+<script src="/analytics.js?v=05be95f9" defer></script>
+<script src="/sentry.js?v=daae6a28" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<!-- sprite:start --><svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><symbol id="i-out-immediate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18v-6a5 5 0 0 1 10 0v6"/><rect x="4" y="18" width="16" height="3" rx="1"/><path d="M12 2v2M4.9 4.9l1.4 1.4M19.1 4.9l-1.4 1.4"/></symbol><symbol id="i-out-category" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol><symbol id="i-out-chronic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></symbol><symbol id="i-out-docs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h6"/></symbol><symbol id="i-out-support" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol><symbol id="i-out-options" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol><symbol id="i-pr-noscore" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 18.4 18.4 5.6"/></symbol><symbol id="i-pr-person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="2.5"/><path d="M7.6 18.1c.5-2.1 2.2-3.3 4.4-3.3s3.9 1.2 4.4 3.3"/></symbol><symbol id="i-pr-safety" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3 8-10V5l-8-3-8 3v7c0 7 8 10 8 10z"/><path d="M9.2 12.2c0-1.5 1.2-2.6 2.8-1.4 1.6-1.2 2.8-.1 2.8 1.4 0 1.6-2.8 3.4-2.8 3.4s-2.8-1.8-2.8-3.4z"/></symbol><symbol id="i-pr-explain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h12M9 12h12M9 18h12"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></symbol><symbol id="i-pr-doubt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.9.8c0 1.7-2.5 2.3-2.5 2.3"/><path d="M12 16.4h.01"/></symbol><symbol id="i-pr-door" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 20.5H6a1.5 1.5 0 0 1-1.5-1.5v-14A1.5 1.5 0 0 1 6 3.5h8.5"/><path d="M17 8.5 20.5 12 17 15.5M10 12h10.5"/></symbol><symbol id="i-pr-community" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 21h8"/><path d="m5 7 14 0"/><path d="M5 7 3 12a3 3 0 0 0 6 0L7 7M19 7l-2 5a3 3 0 0 0 6 0l-2-5"/></symbol><symbol id="i-pr-hud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="6" height="5" rx="1"/><rect x="15.5" y="4" width="6" height="5" rx="1"/><rect x="2.5" y="15" width="6" height="5" rx="1"/><rect x="15.5" y="15" width="6" height="5" rx="1"/><path d="M8.5 6.5h7M8.5 17.5h7"/></symbol><symbol id="i-pr-plain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M7.5 8.4h9M7.5 12.2h5.5"/></symbol><symbol id="i-pr-private" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M9.6 12.4v-1.6a2.4 2.4 0 0 1 4.8 0v1.6"/><rect x="8.6" y="12.4" width="6.8" height="5" rx="1"/></symbol><symbol id="i-st-beta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3v6.4L4.9 18a1.6 1.6 0 0 0 1.4 2.4h11.4a1.6 1.6 0 0 0 1.4-2.4L14.5 9.4V3"/><path d="M8 3h8M7.4 14.2h9.2"/></symbol><symbol id="i-st-offered" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.6 2.6 5.4-5.6"/></symbol><symbol id="i-st-not-offered" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></symbol><symbol id="i-st-record" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 3H7a1.6 1.6 0 0 0-1.6 1.6v14.8A1.6 1.6 0 0 0 7 21h10a1.6 1.6 0 0 0 1.6-1.6V8.4z"/><path d="M13.2 3v5.4h5.4"/><path d="m9 14.6 2 2 4-4"/></symbol><symbol id="i-ans-yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></symbol><symbol id="i-ans-no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></symbol><symbol id="i-iv-psh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.6V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.6"/><path d="M9.4 21v-5.2a2.6 2.6 0 0 1 5.2 0V21"/></symbol><symbol id="i-iv-rrh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 11 10 4.6 17.5 11"/><path d="M4.3 10.2V19a1 1 0 0 0 1 1h9.4a1 1 0 0 0 1-1v-8.8"/><path d="M18 16.5h4M20.2 14.3 22.4 16.5 20.2 18.7"/></symbol><symbol id="i-iv-th" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.6V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.6"/><path d="M8.5 15.2h7M13.2 12.9l2.3 2.3-2.3 2.3"/></symbol><symbol id="i-iv-shelter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 12.4 12 4.2l9.4 8.2"/><path d="M5.2 11.3V19a1 1 0 0 0 1 1h11.6a1 1 0 0 0 1-1v-7.7"/><path d="M12 20v-4.6"/></symbol><symbol id="i-iv-safehaven" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7.5-3.4 7.5-9.4V5.6L12 2.8 4.5 5.6v6.5c0 6 7.5 9.4 7.5 9.4z"/><path d="M8.8 11.6h6.4M12 8.4v6.4"/></symbol><symbol id="i-iv-prevention" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20.5V6.2A1.6 1.6 0 0 1 5.6 4.6h12.8A1.6 1.6 0 0 1 20 6.2v14.3"/><path d="M4 20.5h16"/><path d="M9 12.6h6M9 16.2h6"/><path d="M9.6 4.6V2.5M14.4 4.6V2.5"/></symbol><symbol id="i-iv-outreach" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c4.2-4.6 6.3-7.9 6.3-10.6a6.3 6.3 0 0 0-12.6 0C5.7 13.1 7.8 16.4 12 21z"/><circle cx="12" cy="10.2" r="2.4"/></symbol><symbol id="i-ui-textsize" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 20 7 3.8 11.6 20"/><path d="M4.1 14.6h5.8"/><circle cx="17.6" cy="16.2" r="3.6"/><path d="M21.2 12.6v7.4"/></symbol></svg><!-- sprite:end -->
+<div class="topbanner" role="region" aria-label="Emergency notice"><div class="wrap">
+  <strong>Not an emergency service.</strong> Danger: 911. Crisis: 988, any hour.
+</div></div>
+<header class="site"><div class="wrap headrow">
+  <a class="brandmark" href="/"><svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3.6 21 11"/><path d="M5 9.9V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.9"/><path fill="currentColor" fill-rule="evenodd" stroke-width=".5" d="M11.32 11.38L11.47 10.29L12.53 10.29L12.68 11.38L13.52 11.73L14.40 11.06L15.14 11.80L14.47 12.68L14.82 13.52L15.91 13.67L15.91 14.73L14.82 14.88L14.47 15.72L15.14 16.60L14.40 17.34L13.52 16.67L12.68 17.02L12.53 18.11L11.47 18.11L11.32 17.02L10.48 16.67L9.60 17.34L8.86 16.60L9.53 15.72L9.18 14.88L8.09 14.73L8.09 13.67L9.18 13.52L9.53 12.68L8.86 11.80L9.60 11.06L10.48 11.73ZM13.25 14.20a1.25 1.25 0 1 0 -2.5 0a1.25 1.25 0 1 0 2.5 0Z"/></svg>GEAR</a>
+  <span class="brandname">HMIS study</span>
+  <div class="prefs">
+    <fieldset>
+      <legend>Language</legend>
+      <span class="seg" id="langSeg">
+        <label><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.2 9.5h17.6M3.2 14.5h17.6"/><path d="M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg><input type="radio" name="langpref" value="en"><span>EN</span></label>
+        <label lang="es"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.2 9.5h17.6M3.2 14.5h17.6"/><path d="M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg><input type="radio" name="langpref" value="es"><span>ES</span></label>
+      </span>
+    </fieldset>
+    <fieldset>
+      <legend>Color theme</legend>
+      <span class="seg" id="themeSeg">
+        <label><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17v3.5"/></svg><input type="radio" name="themepref" value="system"><span>System</span></label>
+        <label><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.6M12 19.4V22M4.2 4.2 6 6M18 18l1.8 1.8M2 12h2.6M19.4 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg><input type="radio" name="themepref" value="light"><span>Light</span></label>
+        <label><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.5A8 8 0 1 1 10.5 4 6.5 6.5 0 0 0 20 13.5z"/></svg><input type="radio" name="themepref" value="dark"><span>Dark</span></label>
+      </span>
+    </fieldset>
+    <button type="button" class="tszbtn" id="textSizeBtn" aria-label="Text size: 100 percent. Activate for 125 percent. Three steps: 100, 125, 150, then back to 100."><svg class="picon" width="15" height="15" aria-hidden="true"><use href="#i-ui-textsize"/></svg><span class="tsz" data-step="100" aria-hidden="true">100%</span><span class="tsz" data-step="125" aria-hidden="true">125%</span><span class="tsz" data-step="150" aria-hidden="true">150%</span></button>
+    <button type="button" class="cbtoggle" id="cbToggle" aria-pressed="false"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg>Colorblind mode</button>
+  </div>
+</div>
+<nav class="sitenav" aria-label="Site sections"><div class="wrap">
+  <a href="/"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.4l8.5 7.1"/><path d="M5.8 9.4V20a1 1 0 0 0 1 1h10.4a1 1 0 0 0 1-1V9.4"/></svg>Home</a>
+  <a href="/assessment"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>Assessment</a>
+  <a href="/questions"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9.3 8.4a2.8 2.8 0 0 1 5.4.9c0 1.9-2.7 2.6-2.7 2.6"/><path d="M12 14.4h.01"/></svg>Questions</a>
+  <a href="/governance"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M8 21h8"/><path d="m5 7 14 0"/><path d="M5 7 3 12a3 3 0 0 0 6 0L7 7M19 7l-2 5a3 3 0 0 0 6 0l-2-5"/></svg>Governance</a>
+  <a href="/crosswalk"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="6" height="5" rx="1"/><rect x="15.5" y="4" width="6" height="5" rx="1"/><rect x="2.5" y="15" width="6" height="5" rx="1"/><rect x="15.5" y="15" width="6" height="5" rx="1"/><path d="M8.5 6.5h7M8.5 17.5h7"/></svg>HUD alignment</a>
+  <a href="/register"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h11M8 12h11M8 18h11"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Register</a>
+  <a href="/changelog"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/><path d="M12 7.4V12l3.4 2"/></svg>Changelog</a>
+</div></nav></header>
+<main id="main" tabindex="-1" class="wrap">
+  <div class="col">
+    <h1><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15.5V11M12 15.5V6.5M17 15.5v-6"/></svg>What GEAR said when it was run over about 300,000 real HMIS records</h1>
+    <p class="help">A retrospective study: GEAR was fed facts that real HUD HMIS exports from several communities already held, and its answers were compared against HUD's own derivation from the same fields.</p>
+<p><span class="badge"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-st-beta"/></svg><b>Public beta in development.</b> Not for production decision making.</span></p>
+    <p class="badgenote">GEAR used to be named HEAT. The name changed on November 30, 2026.</p><!-- rename notice: remove after 2027-01-29 (configs/rename.json noticeUntil; tools/name-check.mjs fails the gate after that date) -->
+    <aside class="plain" lang="en" role="note" aria-label="In plain words">
+      <p class="plain__label"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M7.5 8.4h9M7.5 12.2h5.5"/></svg>In plain words</p>
+      <p>We ran GEAR over real records. This page says what it got right. It says what it could not answer. It also says what the study does not prove.</p>
+    </aside>
+    <p class="help">
+      <b class="lead">Read this first, because it changes what every number below means.</b>
+      This is not validation. None of these records carries an independent measure of who
+      needed help, so nothing here shows that GEAR finds the right people. What it shows is
+      narrower and still worth publishing: fed the facts an HMIS record already holds, GEAR
+      computes the chronic homelessness definition the way HUD's own reporting computes it,
+      and where it cannot compute it, it says so instead of guessing.
+    </p>
+    <p class="help">
+      <b class="lead">The 99.4% figure, stated so it cannot be quoted as more than it is.</b>
+      It is agreement between two systems on the about 180,000 records where BOTH of them
+      reached a determination about chronic homelessness. It is not overall accuracy, because
+      neither system is a ground truth and there is no ground truth in this data. It says
+      nothing about the support planning band, which is mostly unreachable from an HMIS export
+      and is reported separately below. It says nothing about housing outcomes. And it is
+      silent on the about 81,000 sessions where GEAR returned "unable to determine", which is
+      the part of this study a community should read most closely.
+    </p>
+    <p class="help">
+      <b class="lead">Every figure is pooled and rounded.</b>
+      The records came from several communities. They are not named, and no figure on this
+      page belongs to any one of them: every number is a total across all of them, rounded so
+      it cannot be matched to a count published anywhere else. Counts are given to two
+      significant figures, counts under 100 print as "fewer than 100", and percentages are
+      whole numbers except the headline agreement rate. No person-level record, date of birth,
+      hash or identifier of any kind was copied out of the source data, and none exists in
+      this repository.
+    </p>
+  </div>
+  <div class="qgrid">
+    <h2 class="qgrid__head" id="what-was-run"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="6" height="5" rx="1"/><rect x="15.5" y="4" width="6" height="5" rx="1"/><rect x="2.5" y="15" width="6" height="5" rx="1"/><rect x="15.5" y="15" width="6" height="5" rx="1"/><path d="M8.5 6.5h7M8.5 17.5h7"/></svg>What was run</h2>
+    <aside class="plain" lang="en" role="note" aria-label="In plain words">
+      <p class="plain__label"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M7.5 8.4h9M7.5 12.2h5.5"/></svg>In plain words</p>
+      <p>We took real records from many places. Each household record became one GEAR session. Then we ran it.</p>
+    </aside>
+    <p class="qgrid__note">Two runs are reported, and each names the software it tested. The first ran on GEAR version 0.74.0, instrument 0.35.0-pilot, chronicity rules r0.5.0, local configuration beta-public-0.3.0. The second, the before-and-after in the last section, ran on GEAR version 0.76.0, instrument 0.36.0-pilot, chronicity rules r0.5.0, local configuration beta-public-0.4.0, over the same records.</p>
+<div class="qitem" id="denominator">
+  <h3>The denominator, pooled and rounded</h3>
+  <p class="qhelp"><b>Enrolment rows read:</b> About 610,000, from HUD HMIS CSV exports declaring CSV specification 2026 v1.0 (FY2026 HMIS Data Standards)</p>
+  <p class="qhelp"><b>In the CoC:</b> About 600,000</p>
+  <p class="qhelp"><b>Assessed:</b> About 300,000. One GEAR session was built per head-of-household enrolment into a project typed emergency shelter (entry-exit or night-by-night), transitional housing, street outreach, safe haven, or coordinated entry. The date used is the project start date, the mode is assessor administered, and every session went through the real engine with the shipped instrument and the shipped configuration</p>
+  <p class="qhelp"><b>In scope and not head of household:</b> About 52,000, excluded</p>
+  <p class="qhelp"><b>Excluded because the relationship to head of household is absent:</b> About 8,800. Reported rather than assumed, because a pre-fill driven from HMIS would meet the same wall</p>
+  <p class="qhelp"><b>What this does not contain:</b> No name, no date of birth, no Social Security Number, no hash, no identifier. The data was read in place and never moved</p>
+</div>
+    <h2 class="qgrid__head" id="chronic"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M8 21h8"/><path d="m5 7 14 0"/><path d="M5 7 3 12a3 3 0 0 0 6 0L7 7M19 7l-2 5a3 3 0 0 0 6 0l-2-5"/></svg>Chronic homelessness, against HUD's own derivation</h2>
+    <aside class="plain" lang="en" role="note" aria-label="In plain words">
+      <p class="plain__label"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M7.5 8.4h9M7.5 12.2h5.5"/></svg>In plain words</p>
+      <p>HUD has its own way to work out chronic homelessness from the same fields. We compared the two answer by answer.</p>
+    </aside>
+    <p class="qgrid__note">The comparator re-implements the HUD HMIS Reporting Glossary chronically homeless decision table, the one the CoC APR, the ESG CAPER and the LSA use, from 24 CFR 578.3 and the FY 2026 Data Dictionary Appendix A. It is three-valued, because HUD's own reporting carries a missing bucket and collapsing that into "no" would inflate the agreement being measured.</p>
+<div class="qitem" id="agreement">
+  <h3>Agreement where both systems reached a determination</h3>
+  <p class="qhelp"><b>Pooled:</b> About 180,000 records, 99.4% agreement: about 39,000 yes in both, about 140,000 no in both, about 1,100 disagreements</p>
+  <p class="qhelp"><b>What it means:</b> The disagreements are less than 1% of the records where both systems decided. On this evidence GEAR implements the definition it claims to implement. It does not follow that either system is right about any particular household</p>
+</div>
+<div class="qitem" id="both-directions">
+  <h3>The disagreements, in both directions</h3>
+  <p class="qhelp"><b>GEAR more inclusive than HUD's derivation:</b> About 590 records. About 450 where GEAR returns "likely meets, documentation incomplete" because the current situation is unconfirmed and HUD's derivation returns no, and about 140 where a GEAR pathway rule fires and HUD's derivation returns no</p>
+  <p class="qhelp"><b>GEAR less inclusive than HUD's derivation:</b> About 510 records, every one of them a GEAR "does not currently appear to meet" against a HUD yes</p>
+  <p class="qhelp"><b>By rule, on the disagreeing side:</b> About 450 CH-R10, likely meets with the situation unconfirmed, against a HUD no. About 340 CH-R8, the current situation on the record is housed or staying with others, against a HUD yes. About 230 CH-R1b, the recall tolerance applied, against a HUD no. About 150 CH-R8b, transitional housing, against a HUD yes. About 140 CH-R4, a pathway met, against a HUD no. Fewer than 100 CH-R9b, a facility stay of 90 days or more, against a HUD yes. A session can carry more than one rule, so these counts sum above the total</p>
+  <p class="qhelp"><b>Three of these are deliberate readings, not errors:</b> CH-R8b: GEAR holds that transitional housing is category 1 literally homeless and that transitional housing time does not count toward chronic homelessness, because 24 CFR 578.3 names only the street, a safe haven and an emergency shelter. CH-R10: GEAR will not print a clean "meets" when the current situation is unconfirmed. CH-R8: where the record's living situation field is a housed situation and the dependent fields nonetheless establish literal homelessness at entry, the two systems read the same three fields differently. That last one is the clearest difference in the study and is open in the register rather than left silent</p>
+</div>
+<div class="qitem" id="unresolved">
+  <h3>The unresolved count, which is the part worth reading closely</h3>
+  <p class="qhelp"><b>GEAR could not determine:</b> About 81,000 sessions, 27%</p>
+  <p class="qhelp"><b>HUD's derivation could not determine:</b> About 81,000 sessions, 27%. The two are close in size and they are not the same people</p>
+  <p class="qhelp"><b>Unresolved in both:</b> About 43,000</p>
+  <p class="qhelp"><b>Unresolved in GEAR while HUD's derivation says yes:</b> About 17,000</p>
+  <p class="qhelp"><b>A clean GEAR "does not meet" where HUD's derivation cannot decide:</b> About 37,000</p>
+  <p class="qhelp"><b>What drives it:</b> About 39,000 sessions where the two timeline answers contradict each other, about 29,000 where the entered information is insufficient, about 8,500 where the duration test is met and the disabling condition is absent, about 4,100 in a facility with the stay length or prior situation absent, about 130 where a tolerance would have produced a definite no</p>
+  <p class="qhelp"><b>The finding inside the finding:</b> About 38,000 of those unable results, 47%, arrive on records where not one of the five relevant HMIS fields is absent. Every field is filled and GEAR still cannot answer</p>
+</div>
+    <h2 class="qgrid__head" id="scope"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9.3 8.4a2.8 2.8 0 0 1 5.4.9c0 1.9-2.7 2.6-2.7 2.6"/><path d="M12 14.4h.01"/></svg>What the study does not cover</h2>
+    <aside class="plain" lang="en" role="note" aria-label="In plain words">
+      <p class="plain__label"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M7.5 8.4h9M7.5 12.2h5.5"/></svg>In plain words</p>
+      <p>The match number covers one thing. It says nothing about support planning. It says nothing about how people ended up.</p>
+    </aside>
+<div class="qitem" id="bands">
+  <h3>Support planning bands are mostly unreachable from an HMIS export</h3>
+  <p class="qhelp"><b>The finding:</b> Eight of the eleven items the support-need rules read have no HMIS counterpart, so about 240,000 sessions (82%) land on "indeterminate" and about 55,000 reach "very high", which is the one band the indeterminate rule may not overwrite. This is the single largest coverage finding in the study</p>
+  <p class="qhelp"><b>What the study reports instead:</b> A floor band: the band the mapped facts alone reached, read off the rules that fired. It is a lower bound on the band a completed session would produce, and never the band itself</p>
+  <p class="qhelp"><b>Why it matters here:</b> The 99.4% agreement figure is about chronic homelessness and nothing else. No part of it transfers to support planning</p>
+</div>
+<div class="qitem" id="category">
+  <h3>HUD homeless category</h3>
+  <p class="qhelp"><b>Pooled:</b> About 190,000 category 1 literally homeless, about 6,400 not HUD homeless, about 100,000 unable to determine</p>
+  <p class="qhelp"><b>Category 2 and category 4 are never returned from this mapping:</b> Neither is a defect in GEAR; both are absences in HMIS. The item behind category 2 corresponds to a field not collected at project start. Category 4 is conjunctive and HMIS answers the first element and neither of the other two: about 5,000 sessions reached the test and returned unable to determine on elements no HMIS field holds</p>
+</div>
+<div class="qitem" id="outcomes">
+  <h3>Housing outcomes</h3>
+  <p class="qhelp"><b>What was run:</b> Descriptive association only: exit to a permanent destination, return within twelve months of a permanent exit, and time to a permanent-housing exit</p>
+  <p class="qhelp"><b>What it establishes:</b> Nothing causal, and nothing about whether GEAR helps. Housing outcomes in this data are driven by what a community had available, which is not a property of an assessment instrument. No number in this study should be read as evidence that GEAR improves an outcome</p>
+</div>
+    <h2 class="qgrid__head" id="equity"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3 8-10V5l-8-3-8 3v7c0 7 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>The equity check, run from the community data because GEAR holds none</h2>
+    <aside class="plain" lang="en" role="note" aria-label="In plain words">
+      <p class="plain__label"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M7.5 8.4h9M7.5 12.2h5.5"/></svg>In plain words</p>
+      <p>GEAR never asks about race or sex. So it cannot check itself. We used the community data to check it.</p>
+    </aside>
+<div class="qitem" id="determinism">
+  <h3>What can be said, and it is stronger than a rate comparison</h3>
+  <p class="qhelp"><b>The test:</b> Every session was stratified by the facts the band's rules can read from an HMIS record. That produced about 1,500 distinct strata, and not one of them contains more than one floor band</p>
+  <p class="qhelp"><b>What follows:</b> The band is a function of those facts alone. No residual difference between demographic groups is possible at fixed facts, so every difference in a marginal rate is a difference in the recorded facts and not in how GEAR treats a person</p>
+  <p class="qhelp"><b>What it does not settle:</b> Whether the recorded facts are themselves evenly distributed. They are not, and that is a finding about housing and about recording practice rather than about this instrument. GEAR collects no race data and therefore cannot monitor this in its own results, which is why the monitoring belongs to the community's HMIS data</p>
+</div>
+    <h2 class="qgrid__head" id="after"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15.5V11M12 15.5V6.5M17 15.5v-6"/></svg>What the study changed</h2>
+    <aside class="plain" lang="en" role="note" aria-label="In plain words">
+      <p class="plain__label"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M7.5 8.4h9M7.5 12.2h5.5"/></svg>In plain words</p>
+      <p>The study found a real bug. A record can hold a range, not one number. GEAR was reading it wrong.</p>
+    </aside>
+<div class="qitem" id="ir46">
+  <h3>Before and after, measured on the same records</h3>
+  <p class="qhelp"><b>The defect:</b> An HMIS record can say "more than 12 months" and nothing finer. That is an interval of 13 to 36 whose bottom is the only figure the record establishes, and the engine was reading it as a point. About 95,000 sessions, 32%, carry one</p>
+  <p class="qhelp"><b>What moved:</b> About 16,000 sessions, 5%, all of them out of "unable to determine": about 11,000 to meets on entered information, about 4,900 to does not currently appear to meet, about 280 to likely meets. Not one determination moved INTO unable to determine, and no session that already had a determination changed to a different one</p>
+  <p class="qhelp"><b>Measured:</b> Unable to determine fell from about 81,000 (27%) to about 66,000 (22%). Sessions carrying a hard conflict fell from about 39,000 to about 23,000</p>
+  <p class="qhelp"><b>What it does not show:</b> It does not show that the people newly recorded as meeting the duration test are chronically homeless. It shows that GEAR stops refusing to answer on records where the refusal was an artefact of how the question was stored. The documentation checklist is unchanged and 24 CFR 578.103 still governs the file</p>
+</div>
+  </div>
+  <div class="col">
+    <h2><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>How this was kept safe</h2>
+    <aside class="plain" lang="en" role="note" aria-label="In plain words">
+      <p class="plain__label"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M7.5 8.4h9M7.5 12.2h5.5"/></svg>In plain words</p>
+      <p>No one person's record left the owner's machine. Every number is a rounded total, so no person and no place can be picked out.</p>
+    </aside>
+    <p class="help">
+      Every figure on this page is an aggregate, pooled across all the records and rounded.
+      No person-level record, hash, date of birth or identifier of any kind was copied into
+      the repository, into an output file or into a log. Counts under 100 print as "fewer
+      than 100". The source data was read in place on the owner's machine and never left it.
+      The communities are not named, and nothing on this page describes any one of them.
+    </p>
+    <h2><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>Where to check this</h2>
+    <p class="help">
+      The mapping between a GEAR answer and an HMIS field, with every place the mapping loses
+      something, is published at <a href="/hmis">GEAR and HMIS</a>. Why each question exists is
+      on the <a href="/evidence">Evidence Register</a>, question by question. How GEAR reads the
+      HUD coordinated entry rules is at <a href="/crosswalk">HUD alignment</a>, and what GEAR
+      claims the authority to do is on <a href="/governance">Governance</a>. Disagree with
+      anything here? Use the Feedback button, bottom left. A study nobody can argue with is a
+      claim, not a check.
+    </p>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav class="footnav" aria-label="Site sections, footer"><ul>
+      <li><a href="/"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.4l8.5 7.1"/><path d="M5.8 9.4V20a1 1 0 0 0 1 1h10.4a1 1 0 0 0 1-1V9.4"/></svg>Home</a></li>
+      <li><a href="/assessment"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>Assessment</a></li>
+      <li><a href="/questions"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9.3 8.4a2.8 2.8 0 0 1 5.4.9c0 1.9-2.7 2.6-2.7 2.6"/><path d="M12 14.4h.01"/></svg>Questions</a></li>
+      <li><a href="/governance"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M8 21h8"/><path d="m5 7 14 0"/><path d="M5 7 3 12a3 3 0 0 0 6 0L7 7M19 7l-2 5a3 3 0 0 0 6 0l-2-5"/></svg>Governance</a></li>
+      <li><a href="/crosswalk"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="6" height="5" rx="1"/><rect x="15.5" y="4" width="6" height="5" rx="1"/><rect x="2.5" y="15" width="6" height="5" rx="1"/><rect x="15.5" y="15" width="6" height="5" rx="1"/><path d="M8.5 6.5h7M8.5 17.5h7"/></svg>HUD alignment</a></li>
+      <li><a href="/register"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h11M8 12h11M8 18h11"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Register</a></li>
+      <li><a href="/changelog"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/><path d="M12 7.4V12l3.4 2"/></svg>Changelog</a></li>
+    </ul></nav>
+    <p class="attrib">Created by Gaither Stephens · <a href="https://gaitherresearch.org">GaitherResearch.org</a></p>
+    <p class="hudnote">GEAR is not approved or endorsed by HUD. It is a beta decision-support tool and is not for production decisions.</p>
+    <p class="asisnote"><a href="/governance#as-is">Offered as is: read the limits</a></p>
+    <div>© 2026 Gaither Stephens · <span class="ver">GEAR v0.102.0</span><span class="ver relcand"> · Pilot Candidate 1</span></div>
+  </div>
+</footer>
+<button type="button" class="flagfab noprint" data-gd-flag="open" aria-label="Send feedback or flag a problem"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21.5V3.5"/><path d="M5 4.5h13.5l-2.8 4 2.8 4H5z"/></svg>Feedback</button>
+<script id="gd-flag-config" type="application/json">{"site":"housingtriage.org","version":"0.102.0"}</script>
+<script src="/prefs.js?v=d7de7790" defer></script>
+<script src="/heat-flag.js?v=325e959b" defer></script>
+<script src="/glossary.js?v=06ed6214" defer></script>
+</body>
+</html>

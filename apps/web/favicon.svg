@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0f1419"/>
+  <g fill="none" stroke="#01CCFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11 30 32 13.5 53 30"/>
+    <path d="M16 27.5V49a2 2 0 0 0 2 2h28a2 2 0 0 0 2-2V27.5"/>
+  </g>
+  <path fill="#01CCFF" fill-rule="evenodd" stroke="#01CCFF" stroke-width="1.2" stroke-linejoin="round" d="M30.30 29.90L30.67 27.09L33.33 27.09L33.70 29.90L35.81 30.78L38.07 29.05L39.95 30.93L38.22 33.19L39.10 35.30L41.91 35.67L41.91 38.33L39.10 38.70L38.22 40.81L39.95 43.07L38.07 44.95L35.81 43.22L33.70 44.10L33.33 46.91L30.67 46.91L30.30 44.10L28.19 43.22L25.93 44.95L24.05 43.07L25.78 40.81L24.90 38.70L22.09 38.33L22.09 35.67L24.90 35.30L25.78 33.19L24.05 30.93L25.93 29.05L28.19 30.78ZM35.20 37.00a3.2 3.2 0 1 0 -6.4 0a3.2 3.2 0 1 0 6.4 0Z"/>
+</svg>

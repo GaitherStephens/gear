@@ -1,0 +1,15 @@
+{
+  "localConfigVersion": "beta-public-0.4.0",
+  "cocName": "Public beta (no CoC configured)",
+  "proxyMode": "preparation",
+  "participantLanguages": ["en", "es"],
+  "interventions": {
+    "psh": { "offered": true },
+    "rrh": { "offered": true },
+    "th": { "offered": true },
+    "emergency_shelter": { "offered": true },
+    "safe_haven": { "offered": true },
+    "prevention_diversion": { "offered": true },
+    "street_outreach": { "offered": true }
+  }
+}

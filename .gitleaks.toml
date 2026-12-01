@@ -1,0 +1,11 @@
+# Secret scanning for this repository (gitleaks).
+# The default rules apply. One file is left out: the release manifest is a list
+# of SHA-256 file fingerprints, which look like keys to a scanner and are not.
+title = "GEAR"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "The release manifest holds SHA-256 file fingerprints, not secrets"
+paths = ['''MANIFEST\.sha256\.json$''']

@@ -1,0 +1,19 @@
+{
+  "about": "The tool's public name, and the time-limited notice that it changed. Read by tools/name-check.mjs (in npm run gate). The notice and the title suffix are for the pilot group who knew the old name; after noticeUntil the gate fails until both are removed from every page, generator, script and string table. The changelog line is permanent. Internal identifiers (file names, storage keys, API paths, package scope, env vars, D1 site keys, Pages project names, the repo name, the instrument's standard field) keep the old name until the public repository is built, and are listed in internalIdentifiers.",
+  "name": "GEAR",
+  "expansion": "Gaither Entry Assessment Record",
+  "formerName": "HEAT",
+  "renamedOn": "2026-11-30",
+  "noticeUntil": "2027-01-29",
+  "notice": {
+    "en": "GEAR used to be named HEAT. The name changed on November 30, 2026.",
+    "es": "El nombre de GEAR antes era HEAT. Cambió el 30 de noviembre de 2026."
+  },
+  "titleSuffix": " (formerly HEAT)",
+  "changelogLine": "This tool was named HEAT until November 30, 2026. Entries from before that date keep the old name.",
+  "internalIdentifiers": [
+    { "text": "standard:\"HEAT\"", "why": "the instrument's standard field (z.literal in packages/instrument-schema), bundled into assessment.js; a machine key, never displayed" },
+    { "text": "standard:m.literal(\"HEAT\")", "why": "the same schema literal, minified into assessment.js" },
+    { "text": "HEAT read (i) and asserted (ii) and (iii)", "why": "an instrument item's purpose field (docs only, never displayed) describing a defect fixed in 0.32.0-pilot, bundled into assessment.js with the instrument" }
+  ]
+}

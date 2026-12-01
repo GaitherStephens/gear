@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-vision="default">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions · GEAR (formerly HEAT)</title>
+<meta name="description" content="The complete list of GEAR assessment questions, published for community review.">
+<link rel="canonical" href="https://housingtriage.org/questions">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0f1419">
+<meta property="og:site_name" content="GEAR">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://housingtriage.org/og-image.jpg?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The GEAR home page: Housing assessment without the black box.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://housingtriage.org/og-image.jpg?v=3">
+<script src="/theme-init.js?v=b6cc9f29"></script>
+<script src="/services.js"></script>
+<link rel="stylesheet" href="/heat.css?v=3e1a029c">
+<link rel="stylesheet" href="/heat-flag.css?v=6c788e9c">
+<script src="/rum.js?v=01f85bf9" defer></script>
+<script src="/analytics.js?v=05be95f9" defer></script>
+<script src="/sentry.js?v=daae6a28" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<!-- sprite:start --><svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><symbol id="i-out-immediate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18v-6a5 5 0 0 1 10 0v6"/><rect x="4" y="18" width="16" height="3" rx="1"/><path d="M12 2v2M4.9 4.9l1.4 1.4M19.1 4.9l-1.4 1.4"/></symbol><symbol id="i-out-category" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol><symbol id="i-out-chronic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></symbol><symbol id="i-out-docs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h6"/></symbol><symbol id="i-out-support" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol><symbol id="i-out-options" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol><symbol id="i-pr-noscore" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 18.4 18.4 5.6"/></symbol><symbol id="i-pr-person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="2.5"/><path d="M7.6 18.1c.5-2.1 2.2-3.3 4.4-3.3s3.9 1.2 4.4 3.3"/></symbol><symbol id="i-pr-safety" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3 8-10V5l-8-3-8 3v7c0 7 8 10 8 10z"/><path d="M9.2 12.2c0-1.5 1.2-2.6 2.8-1.4 1.6-1.2 2.8-.1 2.8 1.4 0 1.6-2.8 3.4-2.8 3.4s-2.8-1.8-2.8-3.4z"/></symbol><symbol id="i-pr-explain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h12M9 12h12M9 18h12"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></symbol><symbol id="i-pr-doubt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.9.8c0 1.7-2.5 2.3-2.5 2.3"/><path d="M12 16.4h.01"/></symbol><symbol id="i-pr-door" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 20.5H6a1.5 1.5 0 0 1-1.5-1.5v-14A1.5 1.5 0 0 1 6 3.5h8.5"/><path d="M17 8.5 20.5 12 17 15.5M10 12h10.5"/></symbol><symbol id="i-pr-community" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 21h8"/><path d="m5 7 14 0"/><path d="M5 7 3 12a3 3 0 0 0 6 0L7 7M19 7l-2 5a3 3 0 0 0 6 0l-2-5"/></symbol><symbol id="i-pr-hud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="6" height="5" rx="1"/><rect x="15.5" y="4" width="6" height="5" rx="1"/><rect x="2.5" y="15" width="6" height="5" rx="1"/><rect x="15.5" y="15" width="6" height="5" rx="1"/><path d="M8.5 6.5h7M8.5 17.5h7"/></symbol><symbol id="i-pr-plain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M7.5 8.4h9M7.5 12.2h5.5"/></symbol><symbol id="i-pr-private" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M9.6 12.4v-1.6a2.4 2.4 0 0 1 4.8 0v1.6"/><rect x="8.6" y="12.4" width="6.8" height="5" rx="1"/></symbol><symbol id="i-st-beta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3v6.4L4.9 18a1.6 1.6 0 0 0 1.4 2.4h11.4a1.6 1.6 0 0 0 1.4-2.4L14.5 9.4V3"/><path d="M8 3h8M7.4 14.2h9.2"/></symbol><symbol id="i-st-offered" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.6 2.6 5.4-5.6"/></symbol><symbol id="i-st-not-offered" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></symbol><symbol id="i-st-record" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 3H7a1.6 1.6 0 0 0-1.6 1.6v14.8A1.6 1.6 0 0 0 7 21h10a1.6 1.6 0 0 0 1.6-1.6V8.4z"/><path d="M13.2 3v5.4h5.4"/><path d="m9 14.6 2 2 4-4"/></symbol><symbol id="i-ans-yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></symbol><symbol id="i-ans-no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></symbol><symbol id="i-iv-psh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.6V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.6"/><path d="M9.4 21v-5.2a2.6 2.6 0 0 1 5.2 0V21"/></symbol><symbol id="i-iv-rrh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 11 10 4.6 17.5 11"/><path d="M4.3 10.2V19a1 1 0 0 0 1 1h9.4a1 1 0 0 0 1-1v-8.8"/><path d="M18 16.5h4M20.2 14.3 22.4 16.5 20.2 18.7"/></symbol><symbol id="i-iv-th" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.6V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.6"/><path d="M8.5 15.2h7M13.2 12.9l2.3 2.3-2.3 2.3"/></symbol><symbol id="i-iv-shelter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 12.4 12 4.2l9.4 8.2"/><path d="M5.2 11.3V19a1 1 0 0 0 1 1h11.6a1 1 0 0 0 1-1v-7.7"/><path d="M12 20v-4.6"/></symbol><symbol id="i-iv-safehaven" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7.5-3.4 7.5-9.4V5.6L12 2.8 4.5 5.6v6.5c0 6 7.5 9.4 7.5 9.4z"/><path d="M8.8 11.6h6.4M12 8.4v6.4"/></symbol><symbol id="i-iv-prevention" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20.5V6.2A1.6 1.6 0 0 1 5.6 4.6h12.8A1.6 1.6 0 0 1 20 6.2v14.3"/><path d="M4 20.5h16"/><path d="M9 12.6h6M9 16.2h6"/><path d="M9.6 4.6V2.5M14.4 4.6V2.5"/></symbol><symbol id="i-iv-outreach" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c4.2-4.6 6.3-7.9 6.3-10.6a6.3 6.3 0 0 0-12.6 0C5.7 13.1 7.8 16.4 12 21z"/><circle cx="12" cy="10.2" r="2.4"/></symbol><symbol id="i-ui-textsize" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 20 7 3.8 11.6 20"/><path d="M4.1 14.6h5.8"/><circle cx="17.6" cy="16.2" r="3.6"/><path d="M21.2 12.6v7.4"/></symbol></svg><!-- sprite:end -->
+<div class="topbanner" role="region" aria-label="Emergency notice"><div class="wrap">
+  <strong>Not an emergency service.</strong> Danger: 911. Crisis: 988, any hour.
+</div></div>
+<header class="site"><div class="wrap headrow">
+  <a class="brandmark" href="/"><svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3.6 21 11"/><path d="M5 9.9V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.9"/><path fill="currentColor" fill-rule="evenodd" stroke-width=".5" d="M11.32 11.38L11.47 10.29L12.53 10.29L12.68 11.38L13.52 11.73L14.40 11.06L15.14 11.80L14.47 12.68L14.82 13.52L15.91 13.67L15.91 14.73L14.82 14.88L14.47 15.72L15.14 16.60L14.40 17.34L13.52 16.67L12.68 17.02L12.53 18.11L11.47 18.11L11.32 17.02L10.48 16.67L9.60 17.34L8.86 16.60L9.53 15.72L9.18 14.88L8.09 14.73L8.09 13.67L9.18 13.52L9.53 12.68L8.86 11.80L9.60 11.06L10.48 11.73ZM13.25 14.20a1.25 1.25 0 1 0 -2.5 0a1.25 1.25 0 1 0 2.5 0Z"/></svg>GEAR</a>
+  <span class="brandname">Questions</span>
+  <div class="prefs">
+    <fieldset>
+      <legend>Language</legend>
+      <span class="seg" id="langSeg">
+        <label><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.2 9.5h17.6M3.2 14.5h17.6"/><path d="M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg><input type="radio" name="langpref" value="en"><span>EN</span></label>
+        <label lang="es"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.2 9.5h17.6M3.2 14.5h17.6"/><path d="M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg><input type="radio" name="langpref" value="es"><span>ES</span></label>
+      </span>
+    </fieldset>
+    <fieldset>
+      <legend>Color theme</legend>
+      <span class="seg" id="themeSeg">
+        <label><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17v3.5"/></svg><input type="radio" name="themepref" value="system"><span>System</span></label>
+        <label><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.6M12 19.4V22M4.2 4.2 6 6M18 18l1.8 1.8M2 12h2.6M19.4 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg><input type="radio" name="themepref" value="light"><span>Light</span></label>
+        <label><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.5A8 8 0 1 1 10.5 4 6.5 6.5 0 0 0 20 13.5z"/></svg><input type="radio" name="themepref" value="dark"><span>Dark</span></label>
+      </span>
+    </fieldset>
+    <button type="button" class="tszbtn" id="textSizeBtn" aria-label="Text size: 100 percent. Activate for 125 percent. Three steps: 100, 125, 150, then back to 100."><svg class="picon" width="15" height="15" aria-hidden="true"><use href="#i-ui-textsize"/></svg><span class="tsz" data-step="100" aria-hidden="true">100%</span><span class="tsz" data-step="125" aria-hidden="true">125%</span><span class="tsz" data-step="150" aria-hidden="true">150%</span></button>
+    <button type="button" class="cbtoggle" id="cbToggle" aria-pressed="false"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg>Colorblind mode</button>
+  </div>
+</div>
+<nav class="sitenav" aria-label="Site sections"><div class="wrap">
+  <a href="/"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.4l8.5 7.1"/><path d="M5.8 9.4V20a1 1 0 0 0 1 1h10.4a1 1 0 0 0 1-1V9.4"/></svg>Home</a>
+  <a href="/assessment"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>Assessment</a>
+  <a href="/questions" aria-current="page"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9.3 8.4a2.8 2.8 0 0 1 5.4.9c0 1.9-2.7 2.6-2.7 2.6"/><path d="M12 14.4h.01"/></svg>Questions</a>
+  <a href="/governance"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M8 21h8"/><path d="m5 7 14 0"/><path d="M5 7 3 12a3 3 0 0 0 6 0L7 7M19 7l-2 5a3 3 0 0 0 6 0l-2-5"/></svg>Governance</a>
+  <a href="/crosswalk"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="6" height="5" rx="1"/><rect x="15.5" y="4" width="6" height="5" rx="1"/><rect x="2.5" y="15" width="6" height="5" rx="1"/><rect x="15.5" y="15" width="6" height="5" rx="1"/><path d="M8.5 6.5h7M8.5 17.5h7"/></svg>HUD alignment</a>
+  <a href="/register"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h11M8 12h11M8 18h11"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Register</a>
+  <a href="/changelog"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/><path d="M12 7.4V12l3.4 2"/></svg>Changelog</a>
+</div></nav></header>
+<!-- Two behaviours, exactly as everywhere else on the site: the introduction is
+     prose and rides the centred column (no card around it, so it never fights
+     the grid below it for a left edge), and the questions themselves are
+     structure, so they are cards in a two-column grid across the full
+     container. A single 860px stack of hairline-separated blocks was the shape
+     the owner called "retreating to narrow"; thirty-six questions want the
+     width. -->
+<main id="main" tabindex="-1" class="wrap">
+  <div class="col">
+    <h1><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9.3 8.4a2.8 2.8 0 0 1 5.4.9c0 1.9-2.7 2.6-2.7 2.6"/><path d="M12 14.4h.01"/></svg>Every question GEAR asks</h1>
+    <p class="help">This page lists every question GEAR asks, in the order it asks them. Read them all before you answer any of them.</p>
+    <p><span class="badge"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-st-beta"/></svg><b>Public beta in development.</b> Not for production decision making.</span></p>
+    <p class="badgenote">GEAR used to be named HEAT. The name changed on November 30, 2026.</p><!-- rename notice: remove after 2027-01-29 (configs/rename.json noticeUntil; tools/name-check.mjs fails the gate after that date) -->
+    <aside class="plain" lang="en" role="note" aria-label="In plain words">
+      <p class="plain__label"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M7.5 8.4h9M7.5 12.2h5.5"/></svg>In plain words</p>
+      <p>Here is every question, word for word. Read them first if you want to. Any question can be answered with "I do not know" or "I prefer not to answer."</p>
+    </aside>
+    <p>Staff, researchers, and people who have lived this are all welcome here. You can read the wording, the choices, and what we leave out on purpose. Instrument version 0.43.0-pilot (placeholder wording, before cognitive testing).</p>
+    <p class="qtoevidence"><a href="/evidence">The evidence behind every question</a>. Why each one exists, what it changes, what was rejected, and what could go wrong. Every question below links straight to its own entry, and every entry links back.</p>
+    <p class="help">GEAR never asks for a diagnosis. It never asks for details of a criminal record, or for anything that could be used against you. It collects no names and nothing that points to one person. <a href="/governance#principles">The ten principles</a> say what GEAR does with the rest, and what it will never do.</p>
+    <p class="help" data-needs-service="feedback">See something confusing, missing, or wrong? Use the Feedback button, bottom left. That is exactly what this page is for.</p>
+    <p class="help">Not everyone answers all of them. 23 questions are asked of everyone. The rest are grouped, and each group below says who is asked it and why. The most anyone is ever asked is 37.</p>
+    <nav class="qjump" aria-label="Jump to a group of questions">
+    <h2 class="qjump__h"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><path d="m18 15 3 3-3 3"/></svg>Jump to a group</h2>
+    <ul class="qjump__list">
+      <li><a href="#s-core"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7.5" r="3.2"/><path d="M3 20c0-3.2 2.7-5 6-5s6 1.8 6 5"/><circle cx="17.5" cy="8.5" r="2.4"/><path d="M15 20c0-2.2 1.6-3.6 3.4-3.6S21.8 17.8 21.8 20"/></svg>Questions everyone gets <span class="qjump__n">24</span></a></li>
+      <li><a href="#s-pets"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="10" r="2"/><circle cx="11" cy="6.5" r="2"/><circle cx="16" cy="7.5" r="2"/><circle cx="19.5" cy="12" r="2"/><path d="M12.4 12.2c2.6 0 4.6 2.4 4.6 4.6 0 2-1.6 3.2-3.4 3.2h-3.6c-1.8 0-3.4-1.2-3.4-3.2 0-2.2 2-4.6 4.6-4.6z"/></svg>About your pets <span class="qjump__n">1</span></a></li>
+      <li><a href="#s-adult_context"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16.5c.6-1.7 1.7-2.5 3-2.5s2.4.8 3 2.5M14.5 10h4M14.5 13.5h4"/></svg>Adult context <span class="qjump__n">2</span></a></li>
+      <li><a href="#s-chronicity_documentation"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>Chronicity documentation <span class="qjump__n">1</span></a></li>
+      <li><a href="#s-institutional_stay"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V6a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v15"/><path d="M15 10h4a1 1 0 0 1 1 1v10"/><path d="M2 21h20"/><path d="M9.5 8v4M7.5 10h4"/></svg>About the facility stay <span class="qjump__n">3</span></a></li>
+      <li><a href="#s-safety_leaving"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3 8-10V5l-8-3-8 3v7c0 7 8 10 8 10z"/><path d="M9.2 12.2c0-1.5 1.2-2.6 2.8-1.4 1.6-1.2 2.8-.1 2.8 1.4 0 1.6-2.8 3.4-2.8 3.4s-2.8-1.8-2.8-3.4z"/></svg>Help leaving <span class="qjump__n">1</span></a></li>
+      <li><a href="#s-safety_routing"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3 8-10V5l-8-3-8 3v7c0 7 8 10 8 10z"/><path d="M9.2 12.2c0-1.5 1.2-2.6 2.8-1.4 1.6-1.2 2.8-.1 2.8 1.4 0 1.6-2.8 3.4-2.8 3.4s-2.8-1.8-2.8-3.4z"/></svg>Support preferences <span class="qjump__n">2</span></a></li>
+      <li><a href="#s-protective_history"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="14" r="4"/><path d="m11 11 8-8 2 2-2 2 2 2-2 2-2-2-2 2z"/></svg>What worked before <span class="qjump__n">2</span></a></li>
+      <li><a href="#s-housing_risk"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.4l8.5 7.1"/><path d="M5.8 9.4V20a1 1 0 0 0 1 1h10.4a1 1 0 0 0 1-1V9.4"/><path d="M12 11.5v3.5M12 17.6h.01"/></svg>About the place you are staying <span class="qjump__n">1</span></a></li>
+      <li><a href="#s-support_kinds"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.6a4.6 4.6 0 0 0-7.9-2.6L12 6.9l-.9-.9a4.6 4.6 0 0 0-6.5 6.5l6.8 6.9a.9.9 0 0 0 1.2 0l6.8-6.9a4.6 4.6 0 0 0 1.4-3.9z"/></svg>What kind of help <span class="qjump__n">1</span></a></li>
+    </ul>
+  </nav>
+  </div>
+  <div class="qgrid">
+    <h2 class="qgrid__head" id="s-core"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7.5" r="3.2"/><path d="M3 20c0-3.2 2.7-5 6-5s6 1.8 6 5"/><circle cx="17.5" cy="8.5" r="2.4"/><path d="M15 20c0-2.2 1.6-3.6 3.4-3.6S21.8 17.8 21.8 20"/></svg>Questions everyone gets <span class="qgrid__count">24 questions</span></h2>
+    <p class="qgrid__note">Everyone is asked these, in the order they appear here. One exception is noted on the question itself: 23 of the 24 are asked of every single person. Safety comes first. Then whether there is somewhere safe you could stay tonight. Then who you are and who is with you. Then where you stayed last night, and how long this has been going on. Last come what has worked before and what would help. In this group, four questions are worded differently for someone who has a place tonight. Those use the past tense. Wording written for a current street or shelter period describes a situation they are not in. Both wordings are printed below. The answers in this group decide whether any of the groups below get asked at all.</p>
+<div class="qitem" id="q-safety_danger_now">
+  <h3>Are you in danger right now, or is someone hurting or threatening you?</h3>
+  <p class="qphase">Part of the conversation: Safety</p>
+  <p class="qhelp">This is about right now, today. A threat about later today counts too. You do not have to say who, or say anything more.</p>
+  
+  <p class="qproxy">When answering for someone not present: “Are they in danger right now, or is someone hurting or threatening them?”</p>
+  <p class="qproxy">This is about right now, today. A threat about later today counts too. There is no need to say who, or to say anything more.</p>
+  
+  
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“Are you in danger right now? Is someone hurting you or threatening you?”</p>
+  <p class="qeasy">When answering for someone not present: “Are they in danger right now? Is someone hurting them or threatening them?”</p>
+  <p class="qeasy">This is about right now, today.<br>A threat about later today counts too.<br>You do not have to say who.<br>You do not have to say more.</p>
+  <p class="qeasy">This is about right now, today.<br>A threat about later today counts too.<br>There is no need to say who.<br>There is no need to say more.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: it is about today; a threat about later today counts; no need to name who.</p></div>
+  
+  <div class="qopts"><span class="qopt">Yes</span><span class="qopt">No</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#safety_danger_now">Why this question exists, and what it changes</a></p>
+</div>
+<div class="qitem" id="q-safety_medical_now">
+  <h3>Do you have a medical emergency right now? This means something that needs care within minutes.</h3>
+  <p class="qphase">Part of the conversation: Safety</p>
+  <p class="qhelp">For example trouble breathing, chest pain, heavy bleeding, or a wound that cannot wait. This means an emergency right now. It does not mean a health problem you can get care for later.</p>
+  
+  <p class="qproxy">When answering for someone not present: “Do they have a medical emergency right now? This means something that needs care within minutes.”</p>
+  <p class="qproxy">For example trouble breathing, chest pain, heavy bleeding, or a wound that cannot wait. This means an emergency right now. It does not mean a health problem they can get care for later.</p>
+  
+  
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“Do you have a medical emergency right now? Do you need care in minutes?”</p>
+  <p class="qeasy">When answering for someone not present: “Do they have a medical emergency right now? Do they need care in minutes?”</p>
+  <p class="qeasy">Here are some examples.<br>Trouble breathing.<br>Chest pain.<br>Heavy bleeding.<br>A wound that cannot wait.<br>This means care in minutes.<br>It is not a health problem that can wait.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: care within minutes; trouble breathing; heavy bleeding; a wound that cannot wait.</p></div>
+  
+  <div class="qopts"><span class="qopt">Yes</span><span class="qopt">No</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#safety_medical_now">Why this question exists, and what it changes</a></p>
+</div>
+<div class="qitem" id="q-safety_fleeing_violence">
+  <h3>Is someone hurting you or scaring you? Or making you do things you do not want to do?</h3>
+  <p class="qphase">Part of the conversation: Safety</p>
+  <p class="qhelp">This includes violence from a partner, a family member, or anyone you stay with, no matter where you are staying. It also includes threats, or being forced or tricked into anything. If you have already left, and it is not safe to go back, that counts too. This is not about program rules or court orders. You never have to give details.</p>
+  
+  <p class="qproxy">When answering for someone not present: “Is someone hurting them or scaring them? Or making them do things they do not want to do?”</p>
+  <p class="qproxy">This includes violence from a partner, a family member, or anyone they stay with, no matter where they are staying. It also includes threats, or being forced or tricked into anything. If they have already left, and it is not safe to go back, that counts too. This is not about program rules or court orders. They never have to give details.</p>
+  
+  
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“Is someone hurting you or scaring you? Do they make you do things you do not want?”</p>
+  <p class="qeasy">When answering for someone not present: “Is someone hurting them or scaring them? Do they have to do things they do not want?”</p>
+  <p class="qeasy">It can be a partner or a family member.<br>It can be anyone you stay with.<br>It counts no matter where you stay.<br>Threats count too.<br>Being forced or tricked counts too.<br>If you already left, that still counts.<br>It counts if it is not safe to go back.<br>This is not about program rules or court orders.<br>You never have to give details.</p>
+  <p class="qeasy">It can be a partner or a family member.<br>It can be anyone they stay with.<br>It counts no matter where they stay.<br>Threats count too.<br>Being forced or tricked counts too.<br>If they already left, that still counts.<br>It counts if it is not safe to go back.<br>This is not about program rules or court orders.<br>They never have to give details.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: a partner counts; a family member counts; anyone the person stays with counts; threats count; being forced or tricked counts; already left and cannot go back counts; program rules and court orders are not this; no details are ever required.</p></div>
+  
+  <div class="qopts"><span class="qopt">Yes</span><span class="qopt">No</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#safety_fleeing_violence">Why this question exists, and what it changes</a></p>
+</div>
+<div class="qitem" id="q-natural_support">
+  <h3>Is there someone you could safely stay with tonight, if you could get there?</h3>
+  <p class="qphase">Part of the conversation: Tonight's options</p>
+  <p class="qhelp">This means a person, not a shelter or a program. It has to be a place the person could get to tonight. The assessor can help figure out what it would take, like a ride or a phone to use. This never closes any other option. This one can be skipped. Skipping is never written down as a no.</p>
+  <p class="qhelp">When nobody is helping: This means a person, not a shelter or a program. It has to be a place you could get to tonight. Getting there can be part of the help, like a ride or a phone to use. This never closes any other option. This one can be skipped. Skipping is never written down as a no.</p>
+  <p class="qproxy">When answering for someone not present: “Is there someone they could safely stay with tonight, if they could get there?”</p>
+  
+  
+  
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“Is there someone you could stay with tonight? It has to be safe. Could you get there?”</p>
+  <p class="qeasy">When answering for someone not present: “Is there someone they could stay with tonight? It has to be safe. Could they get there?”</p>
+  <p class="qeasy">This means a person.<br>It is not a shelter or a program.<br>It has to be a place you can reach tonight.<br>Getting there can be part of the help.<br>A ride or a phone can be part of it.<br>This never closes any other option.<br>This one can be skipped.<br>Skipping is never written down as a no.</p>
+  <p class="qeasy">This means a person.<br>It is not a shelter or a program.<br>It has to be a place they can reach tonight.<br>Getting there can be part of the help.<br>A ride or a phone can be part of it.<br>This never closes any other option.<br>This one can be skipped.<br>Skipping is never written down as a no.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: a person, not a program; not a shelter; not a program; reachable tonight; getting there can be arranged.</p></div>
+  
+  <div class="qopts"><span class="qopt">Yes</span><span class="qopt">No</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#natural_support">Why this question exists, and what it changes</a></p>
+</div>
+<div class="qitem" id="q-age_category">
+  <h3>About you: which age group are you in?</h3>
+  <p class="qphase">Part of the conversation: Who this is about</p>
+  <p class="qhelp">This asks about the age of the person this assessment is about. The right answer is the age right now, not an age coming up soon. The questions after this one count everyone else in the home, children included.</p>
+  
+  <p class="qproxy">When answering for someone not present: “About them: which age group are they in?”</p>
+  
+  
+  
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“How old are you? Pick the group that fits.”</p>
+  <p class="qeasy">When answering for someone not present: “How old are they? Pick the group that fits.”</p>
+  <p class="qeasy">Use the age you are right now.<br>Do not use an age coming up soon.<br>The next questions ask about other people.<br>They ask about children too.</p>
+  <p class="qeasy">Use the age they are right now.<br>Do not use an age coming up soon.<br>The next questions ask about other people.<br>They ask about children too.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: the age right now; later questions count children.</p></div>
+  
+  <div class="qopts"><span class="qopt">Under 18</span><span class="qopt">18 to 24</span><span class="qopt">25 to 34</span><span class="qopt">35 to 44</span><span class="qopt">45 to 54</span><span class="qopt">55 to 59</span><span class="qopt">60 to 61</span><span class="qopt">62 or older</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#age_category">Why this question exists, and what it changes</a></p>
+</div>
+<div class="qitem" id="q-household_adults">
+  <h3>How many adults are in your household right now? Count yourself too.</h3>
+  <p class="qphase">Part of the conversation: Who this is about</p>
+  <p class="qhelp">Adults means anyone 18 or older. Count grown children staying with you. Count anyone else 18 or older who would move with you. Count them even if you are apart right now. Do not count someone you are leaving or getting away from. Your household is the people who will live with you next.</p>
+  
+  <p class="qproxy">When answering for someone not present: “How many adults are in their household right now? Include them in the count.”</p>
+  <p class="qproxy">Adults means anyone 18 or older. Count grown children staying with them. Count anyone else 18 or older who would move with them. Count them even if they are apart right now. Do not count someone they are leaving or getting away from. Their household is the people who will live with them next.</p>
+  <p class="qproxy">When the person is under 18: “How many adults are in your household right now?”</p>
+  <p class="qproxy">When answering for someone under 18 who is not present: “How many adults are in their household right now?”</p>
+  <p class="qproxy">Adults means anyone 18 or older, so you are not counted here. Count anyone 18 or older who is with you now or who would move with you. Do not count someone you are leaving or getting away from. Your household is the people who will live with you next. If you are on your own, 0 is the right answer.</p>
+  <p class="qproxy">Adults means anyone 18 or older, so they are not counted here. Count anyone 18 or older who is with them now or who would move with them. Do not count someone they are leaving or getting away from. Their household is the people who will live with them next. If they are on their own, 0 is the right answer.</p>
+  <p class="qproxy">Under 18, the smallest answer allowed is 0.</p>
+  
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“How many adults live with you right now? Count yourself too.”</p>
+  <p class="qeasy">When answering for someone not present: “How many adults live with them right now? Count them too.”</p>
+  <p class="qeasy">An adult is 18 or older.<br>Count grown children who stay with you.<br>Count anyone 18 or older who would move with you.<br>Count them even if you are apart right now.<br>Do not count someone you are leaving.<br>Do not count someone you are getting away from.<br>Your household is who will live with you next.</p>
+  <p class="qeasy">An adult is 18 or older.<br>Count grown children who stay with them.<br>Count anyone 18 or older who would move with them.<br>Count them even if they are apart right now.<br>Do not count someone they are leaving.<br>Do not count someone they are getting away from.<br>Their household is who will live with them next.</p>
+  <p class="qeasy">Simpler words, under 18: “How many adults live with you right now?”</p>
+  <p class="qeasy">Simpler words, under 18, answering for someone not present: “How many adults live with them right now?”</p>
+  <p class="qeasy">An adult is 18 or older.<br>So you are not counted here.<br>Count anyone 18 or older who is with you.<br>Count anyone who would move with you.<br>Do not count someone you are leaving.<br>Do not count someone you are getting away from.<br>Your household is who will live with you next.<br>If you are on your own, put 0.</p>
+  <p class="qeasy">An adult is 18 or older.<br>So they are not counted here.<br>Count anyone 18 or older who is with them.<br>Count anyone who would move with them.<br>Do not count someone they are leaving.<br>Do not count someone they are getting away from.<br>Their household is who will live with them next.<br>If they are on their own, put 0.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: an adult is 18 or older; count anyone who would move with the household; do not count someone the person is leaving; the household is the people who will live with the person next.</p></div>
+  
+  <div class="qopts"><span class="qopt">A number</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#household_adults">Why this question exists, and what it changes</a></p>
+</div>
+<div class="qitem" id="q-household_children">
+  <h3>How many children under 18 will live with you once you have housing?</h3>
+  <p class="qphase">Part of the conversation: Who this is about</p>
+  <p class="qhelp">Count the children who are with you now. Also count children staying with family, friends, or in foster care right now. Count those children if they would come back to live with you when you have a place.</p>
+  
+  <p class="qproxy">When answering for someone not present: “How many children under 18 will live with them once they have housing?”</p>
+  <p class="qproxy">Count the children who are with them now. Also count children staying with family, friends, or in foster care right now. Count those children if they would come back to live with them when they have a place.</p>
+  <p class="qproxy">Count the children who are with you now. Also count children who are staying with family, friends, or in foster care right now. Count them if they would come back to live with you when you have a place. Some people under 18 are parents. If you are, enter your children here. If you are not, enter 0. Both are ordinary answers, and neither changes anything about your result.</p>
+  <p class="qproxy">Count the children who are with them now. Also count children who are staying with family, friends, or in foster care right now. Count them if they would come back to live with them when they have a place. Some people under 18 are parents. If they are, enter their children here. If they are not, enter 0. Both are ordinary answers, and neither changes anything about their result.</p>
+  
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“Think about when you have housing. How many children will live with you then? Count children under 18.”</p>
+  <p class="qeasy">When answering for someone not present: “Think about when they have housing. How many children will live with them then? Count children under 18.”</p>
+  <p class="qeasy">Count the children who are with you now.<br>Also count children who live somewhere else.<br>They may stay with family or friends.<br>They may be in foster care.<br>Count them if they would come back to you.</p>
+  <p class="qeasy">Count the children who are with them now.<br>Also count children who live somewhere else.<br>They may stay with family or friends.<br>They may be in foster care.<br>Count them if they would come back to them.</p>
+  <p class="qeasy">Count the children who are with you now.<br>Also count children who live somewhere else.<br>They may stay with family or friends.<br>They may be in foster care.<br>Count them if they would come back to you.<br>Some people under 18 are parents.<br>If you are, count your children here.<br>If you are not, put 0.<br>Both are fine, and neither changes your result.</p>
+  <p class="qeasy">Count the children who are with them now.<br>Also count children who live somewhere else.<br>They may stay with family or friends.<br>They may be in foster care.<br>Count them if they would come back to them.<br>Some people under 18 are parents.<br>If they are, count their children here.<br>If they are not, put 0.<br>Both are fine, and neither changes their result.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: children under 18; children staying with family or friends; children in foster care; children who would come back.</p></div>
+  
+  <div class="qopts"><span class="qopt">A number</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#household_children">Why this question exists, and what it changes</a></p>
+</div>
+<div class="qitem" id="q-children_elsewhere">
+  <h3>Do you have children under 18 who are not staying with you right now?</h3>
+  <p class="qphase">Part of the conversation: Who this is about</p>
+  <p class="qhelp">This means any child under 18 who is not staying with you right now. That means children who would come back to live with you once you have housing. It also means children who would not. It is asked only so help with family ties can be offered if you want it. It is never required, and it never affects who gets housing first.</p>
+  
+  <p class="qproxy">When answering for someone not present: “Do they have children under 18 who are not staying with them right now?”</p>
+  <p class="qproxy">This means any child under 18 who is not staying with them right now. That means children who would come back to live with them once they have housing. It also means children who would not. It is asked only so help with family ties can be offered if they want it. It is never required, and it never affects who gets housing first.</p>
+  
+  
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“Do you have children under 18? Are any of them not living with you now?”</p>
+  <p class="qeasy">When answering for someone not present: “Do they have children under 18? Are any of them not living with them now?”</p>
+  <p class="qeasy">This means any child under 18 who is away.<br>It counts if the child would come back to you.<br>It counts if the child would not.<br>Help with family ties can be offered.<br>You never have to take it.<br>This never affects who gets housing first.</p>
+  <p class="qeasy">This means any child under 18 who is away.<br>It counts if the child would come back to them.<br>It counts if the child would not.<br>Help with family ties can be offered.<br>They never have to take it.<br>This never affects who gets housing first.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: children under 18; whether the child would come back or not; the offer is help with family ties; it never affects who gets housing first.</p></div>
+  
+  <div class="qopts"><span class="qopt">Yes</span><span class="qopt">No</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#children_elsewhere">Why this question exists, and what it changes</a></p>
+</div>
+<div class="qitem" id="q-living_situation">
+  <h3>Where did you stay last night?</h3>
+  <p class="qphase">Part of the conversation: Housing history</p>
+  <p class="qhelp">Last night, not tonight. Programs write down where a person really stayed the night before. It is also easier to answer about something that already happened. A place not meant for people to live in means a car, a van, a shed, or a garage. It also means a storage unit, an abandoned building, a park, or a bus or train station. Being awake outside all night, with nowhere to sleep, counts as outside. A safe haven is a low barrier program for people coming from the street. Pick the motel choice only when a program or a charity paid for the room. If the person paid for the room, pick “Somewhere else”.</p>
+  
+  <p class="qproxy">When answering for someone not present: “Where did they stay last night?”</p>
+  
+  
+  
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“Where did you stay last night? Pick the closest one.”</p>
+  <p class="qeasy">When answering for someone not present: “Where did they stay last night? Pick the closest one.”</p>
+  <p class="qeasy">This is about last night, not tonight.<br>A place not made for living counts.<br>That means a car, a van, or a shed.<br>It also means a garage or a storage unit.<br>It also means an empty building or a park.<br>It also means a bus or train station.<br>Being awake outside all night counts as outside.<br>A safe haven is a low barrier program.<br>It is for people coming from the street.<br>Pick the motel choice only if a program paid.<br>A charity paying counts too.<br>If you paid, pick somewhere else.</p>
+  <p class="qeasy">This is about last night, not tonight.<br>A place not made for living counts.<br>That means a car, a van, or a shed.<br>It also means a garage or a storage unit.<br>It also means an empty building or a park.<br>It also means a bus or train station.<br>Being awake outside all night counts as outside.<br>A safe haven is a low barrier program.<br>It is for people coming from the street.<br>Pick the motel choice only if a program paid.<br>A charity paying counts too.<br>If they paid, pick somewhere else.</p>
+  <div class="qopts"><span class="qopt">Outside, in a car, or a place not made for living</span><span class="qopt">A safe haven program for people from the street</span><span class="qopt">A motel or hotel paid for by a program or charity</span><span class="qopt">A hospital, jail, or treatment center</span><span class="qopt">My own place</span></div>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: last night, not tonight; a car is a place not meant for people to live in; a garage is a place not meant for people to live in; a park is a place not meant for people to live in; a safe haven is one of the answers; a motel counts only when a program or charity paid; paying out of pocket is somewhere else.</p></div>
+  <div class="qopts"><span class="qopt">Outside, in a vehicle, or a place not meant for people to live in</span><span class="qopt">An emergency shelter</span><span class="qopt">A safe haven program</span><span class="qopt">A motel or hotel that a program or charity paid for</span><span class="qopt">A transitional housing program</span><span class="qopt">Staying with family or friends</span><span class="qopt">A hospital, jail, or treatment facility</span><span class="qopt">Their own housing</span><span class="qopt">Somewhere else</span></div>
+  <div class="qopts"><span class="qopt">Outside, in a vehicle, or a place not meant for people to live in</span><span class="qopt">An emergency shelter</span><span class="qopt">A safe haven program</span><span class="qopt">A motel or hotel that a program or charity paid for</span><span class="qopt">A transitional housing program</span><span class="qopt">Staying with family or friends</span><span class="qopt">A hospital, jail, or treatment facility</span><span class="qopt">My own housing</span><span class="qopt">Somewhere else</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#living_situation">Why this question exists, and what it changes</a></p>
+</div>
+<div class="qitem" id="q-housing_trajectory">
+  <h3>Where were you staying right before you ended up with no place to live?</h3>
+  <p class="qphase">Part of the conversation: Housing history</p>
+  <p class="qhelp">It can be your own home, a friend's place, a hospital, or a jail. It can also be a shelter or the street, because this can happen more than once. If it has, think about the most recent time. The next plan starts from this answer.</p>
+  
+  <p class="qproxy">When answering for someone not present: “Where were they staying right before they ended up with no place to live?”</p>
+  <p class="qproxy">It can be their own home, a friend's place, a hospital, or a jail. It can also be a shelter or the street, because this can happen more than once. If it has, think about the most recent time. The next plan starts from this answer.</p>
+  
+  <p class="qproxy">When the person has a place tonight (staying with family or friends, or in their own housing): “Where were you staying before you moved to where you are now?”</p>
+  <p class="qproxy">When answering for someone who has a place tonight and is not present: “Where were they staying before they moved to where they are now?”</p>
+  <p class="qproxy">It does not matter how long ago that was. It can be a shelter, a car, or a home of your own that you lost. Your answer helps plan your next steps and your support. If you name a shelter or the street, it is not counted as time with no place to live.</p>
+  <p class="qproxy">It does not matter how long ago that was. It can be a shelter, a car, or a home of their own that they lost. Their answer helps plan their next steps and their support. If they name a shelter or the street, it is not counted as time with no place to live.</p>
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“Where did you stay before you had nowhere to live?”</p>
+  <p class="qeasy">When answering for someone not present: “Where did they stay before they had nowhere to live?”</p>
+  <p class="qeasy">It can be your own home.<br>It can be a friend's place.<br>It can be a hospital or a jail.<br>It can be a shelter or the street too.<br>This can happen more than once.<br>If it has, think about the last time.<br>The next plan starts from this answer.</p>
+  <p class="qeasy">It can be their own home.<br>It can be a friend's place.<br>It can be a hospital or a jail.<br>It can be a shelter or the street too.<br>This can happen more than once.<br>If it has, think about the last time.<br>The next plan starts from this answer.</p>
+  <p class="qeasy">Simpler words, with a place tonight: “Before this place, where did you stay?”</p>
+  <p class="qeasy">Simpler words, with a place tonight, answering for someone not present: “Before this place, where did they stay?”</p>
+  <p class="qeasy">This means the place you left right before this one.<br>It does not matter how long ago that was.<br>It can be a shelter or a car.<br>It can be your own place that you lost.<br>This helps plan your next steps and support.<br>You can name a shelter here.<br>It does not count as having no place to live.</p>
+  <p class="qeasy">This means the place they left right before this one.<br>It does not matter how long ago that was.<br>It can be a shelter or a car.<br>It can be their own place that they lost.<br>This helps plan their next steps and support.<br>They can name a shelter here.<br>It does not count as having no place to live.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: the time with no place to live; an earlier shelter stay can be the answer; the answer feeds the plan.</p></div>
+  <div class="qopts"><span class="qopt">Their own housing, and they lost it</span><span class="qopt">Staying with family or friends</span><span class="qopt">A hospital, jail, treatment program, or foster care</span><span class="qopt">A motel or hotel</span><span class="qopt">An emergency shelter or transitional housing program</span><span class="qopt">A car, tent, or outside</span><span class="qopt">Somewhere else</span></div>
+  <div class="qopts"><span class="qopt">My own housing, and I lost it</span><span class="qopt">Staying with family or friends</span><span class="qopt">A hospital, jail, treatment program, or foster care</span><span class="qopt">A motel or hotel</span><span class="qopt">An emergency shelter or transitional housing program</span><span class="qopt">A car, tent, or outside</span><span class="qopt">Somewhere else</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#housing_trajectory">Why this question exists, and what it changes</a></p>
+</div>
+<div class="qitem" id="q-months_since_permanent_housing">
+  <h3>About how many months has it been since you had a permanent place to stay?</h3>
+  <p class="qphase">Part of the conversation: Housing history</p>
+  <p class="qhelp">Permanent means a place you could stay as long as you wanted, with or without your name on a lease. Any settled place counts, even if it was not your own. A shelter, a jail, or a treatment program is not a permanent place. If you have never had one, there is a choice for that.</p>
+  
+  <p class="qproxy">When answering for someone not present: “About how many months has it been since they had a permanent place to stay?”</p>
+  <p class="qproxy">Permanent means a place they could stay as long as they wanted, with or without their name on a lease. Any settled place counts, even if it was not their own. A shelter, a jail, or a treatment program is not a permanent place. If they have never had one, there is a choice for that.</p>
+  
+  
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“Think about your last permanent place. How many months ago was that?”</p>
+  <p class="qeasy">When answering for someone not present: “Think about their last permanent place. How many months ago was that?”</p>
+  <p class="qeasy">A permanent place is one you can stay in.<br>You can stay as long as you want.<br>Your name does not have to be on a lease.<br>Any settled place counts.<br>It counts even if it was not your own.<br>A shelter is not a permanent place.<br>A jail or a treatment program is not one.<br>There is a choice if you never had one.</p>
+  <p class="qeasy">A permanent place is one they can stay in.<br>They can stay as long as they want.<br>Their name does not have to be on a lease.<br>Any settled place counts.<br>It counts even if it was not their own.<br>A shelter is not a permanent place.<br>A jail or a treatment program is not one.<br>There is a choice if they never had one.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: permanent means stay as long as you want; a lease is not required; a shelter is not permanent; a jail is not permanent; a treatment program is not permanent.</p></div>
+  <div class="qopts"><span class="qopt">They have never had a permanent place</span></div>
+  <div class="qopts"><span class="qopt">I have never had a permanent place</span><span class="qopt">A number</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#months_since_permanent_housing">Why this question exists, and what it changes</a></p>
+</div>
+<div class="qitem" id="q-episode_start">
+  <h3>About when did you start staying outside, in an emergency shelter, or in a place not meant for people to live in? Count from when it started this time.</h3>
+  <p class="qphase">Part of the conversation: Housing history</p>
+  <p class="qhelp">A guess is fine. This is about the most recent time, not the first one. A short stay in a home (under 7 nights) or in a facility (under 90 days) does not start the count over. A place not meant for people to live in means a car, a van, a shed, or a garage. It also means a storage unit, an abandoned building, a park, or a bus or train station. A safe haven counts here. A motel or hotel that a program or a charity paid for counts too. Time in a transitional housing program does not count here.</p>
+  
+  <p class="qproxy">When answering for someone not present: “About when did they start staying outside, in an emergency shelter, or in a place not meant for people to live in? Count from when it started this time.”</p>
+  
+  
+  <p class="qproxy">When the person has a place tonight (staying with family or friends, or in their own housing): “About when did you start staying outside, in an emergency shelter, or in a place not meant for people to live in? Think about the last time it happened.”</p>
+  <p class="qproxy">When answering for someone who has a place tonight and is not present: “About when did they start staying outside, in an emergency shelter, or in a place not meant for people to live in? Think about the last time it happened.”</p>
+  <p class="qproxy">A guess is fine. This is about the most recent of those times, not the first one. A short stay in a home (under 7 nights) or in a facility (under 90 days) did not start the count over. A place not meant for people to live in means a car, a van, a shed, or a garage. It also means a storage unit, an abandoned building, a park, or a bus or train station. The chronic homelessness rule only looks at where someone is staying now. So this answer is history for the plan, not part of that math. A safe haven counts here. A motel or hotel that a program or a charity paid for counts too. Time in a transitional housing program does not count here.</p>
+  <p class="qproxy">Not asked of everyone. Someone who stayed with family or friends last night, or in their own housing, may skip it. That happens when they also report no time on the streets or in a shelter in the past three years. There is no such period to date. A question that cannot apply is skipped rather than answered with a guess. Skipped counts as not asked, never as a missing answer.</p>
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“When did you start staying outside or in a shelter? Count from when it started this time.”</p>
+  <p class="qeasy">When answering for someone not present: “When did they start staying outside or in a shelter? Count from when it started this time.”</p>
+  <p class="qeasy">A guess is fine.<br>This is about the most recent time.<br>It is not about the first time.<br>A short stay in a home does not restart it.<br>That means under 7 nights.<br>A short stay in a facility does not restart it.<br>That means under 90 days.<br>A place not made for living counts.<br>That means a car, a van, or a shed.<br>It also means a garage or a storage unit.<br>It also means an empty building or a park.<br>It also means a bus or train station.<br>A safe haven counts.<br>A motel paid for by a program counts too.<br>A charity paying counts too.<br>Time in transitional housing does not count.</p>
+  <p class="qeasy">Simpler words, with a place tonight: “When did you start staying outside or in a shelter? Think about the last time it happened.”</p>
+  <p class="qeasy">Simpler words, with a place tonight, answering for someone not present: “When did they start staying outside or in a shelter? Think about the last time it happened.”</p>
+  <p class="qeasy">A guess is fine.<br>This is about the most recent of those times.<br>It is not about the first one.<br>A short stay in a home did not restart it.<br>That means under 7 nights.<br>A short stay in a facility did not restart it.<br>That means under 90 days.<br>A place not made for living counts.<br>That means a car, a van, or a shed.<br>It also means a garage or a storage unit.<br>It also means an empty building or a park.<br>It also means a bus or train station.<br>A safe haven counts.<br>A motel paid for by a program counts too.<br>A charity paying counts too.<br>Time in transitional housing does not count.<br>The chronic homelessness rule reads where you stay now.<br>So this answer is history for the plan.<br>It is not part of that math.</p>
+  <p class="qeasy">A guess is fine.<br>This is about the most recent of those times.<br>It is not about the first one.<br>A short stay in a home did not restart it.<br>That means under 7 nights.<br>A short stay in a facility did not restart it.<br>That means under 90 days.<br>A place not made for living counts.<br>That means a car, a van, or a shed.<br>It also means a garage or a storage unit.<br>It also means an empty building or a park.<br>It also means a bus or train station.<br>A safe haven counts.<br>A motel paid for by a program counts too.<br>A charity paying counts too.<br>Time in transitional housing does not count.<br>The chronic homelessness rule reads where they stay now.<br>So this answer is history for the plan.<br>It is not part of that math.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: the most recent period, not the first; under 7 nights housed does not restart it; under 90 days in a facility does not restart it; a safe haven counts; transitional housing does not count; a park is a place not meant for people to live in.</p></div>
+  <div class="qopts"><span class="qopt">They have never stayed in any of those places</span></div>
+  <div class="qopts"><span class="qopt">I have never stayed in any of those places</span><span class="qopt">Month and year (estimate is fine)</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#episode_start">Why this question exists, and what it changes</a></p>
+</div>
+<div class="qitem" id="q-occasions_3yr">
+  <h3>Think about the past three years. How many separate times have you stayed outside, in an emergency shelter, or in a place not meant for people to live in? Count now as one of them.</h3>
+  <p class="qphase">Part of the conversation: Housing history</p>
+  <p class="qhelp">Time staying with family or friends does not count here. Two times are separate if there were 7 or more nights in housing between them. Moving from one shelter or camp to another is still the same time. A place not meant for people to live in means a car, a van, a shed, or a garage. It also means a storage unit, an abandoned building, a park, or a bus or train station. A safe haven counts here. A motel or hotel that a program or a charity paid for counts too. Time in a transitional housing program does not count here. A short stay in jail, a hospital, or a treatment center does not start a new time. That is true if the stay was under 90 days, and the time right before it was outside or in a shelter.</p>
+  
+  <p class="qproxy">When answering for someone not present: “Think about the past three years. How many separate times have they stayed outside, in an emergency shelter, or in a place not meant for people to live in? Count now as one of them.”</p>
+  
+  
+  <p class="qproxy">When the person has a place tonight (staying with family or friends, or in their own housing): “Think about the past three years. How many separate times did you stay outside, in an emergency shelter, or in a place not meant for people to live in, if any? 0 is an ordinary answer.”</p>
+  <p class="qproxy">When answering for someone who has a place tonight and is not present: “Think about the past three years. How many separate times did they stay outside, in an emergency shelter, or in a place not meant for people to live in, if any? 0 is an ordinary answer.”</p>
+  <p class="qproxy">Where you are staying now does not count. Time staying with family or friends, or in your own place, is not counted here. Two times are separate if there were 7 or more nights in housing between them. Moving from one shelter or camp to another is still the same time. A place not meant for people to live in means a car, a van, a shed, or a garage. It also means a storage unit, an abandoned building, a park, or a bus or train station. A safe haven counts here. A motel or hotel that a program or a charity paid for counts too. Time in a transitional housing program does not count here. A short stay in jail, a hospital, or a treatment center does not start a new time. That is true if the stay was under 90 days, and the time right before it was outside or in a shelter.</p>
+  <p class="qproxy">Where they are staying now does not count. Time staying with family or friends, or in their own place, is not counted here. Two times are separate if there were 7 or more nights in housing between them. Moving from one shelter or camp to another is still the same time. A place not meant for people to live in means a car, a van, a shed, or a garage. It also means a storage unit, an abandoned building, a park, or a bus or train station. A safe haven counts here. A motel or hotel that a program or a charity paid for counts too. Time in a transitional housing program does not count here. A short stay in jail, a hospital, or a treatment center does not start a new time. That is true if the stay was under 90 days, and the time right before it was outside or in a shelter.</p>
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“Think about the past 3 years. How many separate times have you stayed outside? A shelter counts too. Count now as one of them.”</p>
+  <p class="qeasy">When answering for someone not present: “Think about the past 3 years. How many separate times have they stayed outside? A shelter counts too. Count now as one of them.”</p>
+  <p class="qeasy">Time with family or friends does not count.<br>Two times are separate if you were housed between them.<br>That means 7 nights or more.<br>Moving from one shelter to another is still one time.<br>A camp counts the same way.<br>A place not made for living counts.<br>That means a car, a van, or a shed.<br>It also means a garage or a storage unit.<br>It also means an empty building or a park.<br>It also means a bus or train station.<br>A safe haven counts.<br>A motel paid for by a program or charity counts.<br>Time in transitional housing does not count.<br>A short jail stay does not start a new time.<br>A hospital or treatment stay is the same.<br>That holds if the stay was under 90 days.<br>It also holds if you were outside just before.</p>
+  <p class="qeasy">Time with family or friends does not count.<br>Two times are separate if they were housed between them.<br>That means 7 nights or more.<br>Moving from one shelter to another is still one time.<br>A camp counts the same way.<br>A place not made for living counts.<br>That means a car, a van, or a shed.<br>It also means a garage or a storage unit.<br>It also means an empty building or a park.<br>It also means a bus or train station.<br>A safe haven counts.<br>A motel paid for by a program or charity counts.<br>Time in transitional housing does not count.<br>A short jail stay does not start a new time.<br>A hospital or treatment stay is the same.<br>That holds if the stay was under 90 days.<br>It also holds if they were outside just before.</p>
+  <p class="qeasy">Simpler words, with a place tonight: “Think about the past 3 years. How many separate times did you stay outside? A shelter counts too. 0 is a real answer.”</p>
+  <p class="qeasy">Simpler words, with a place tonight, answering for someone not present: “Think about the past 3 years. How many separate times did they stay outside? A shelter counts too. 0 is a real answer.”</p>
+  <p class="qeasy">Where you stay now does not count.<br>Time with family or friends does not count.<br>Time in your own place does not count.<br>Two times are separate if you were housed between them.<br>That means 7 nights or more.<br>Moving from one shelter to another is still one time.<br>A camp counts the same way.<br>A place not made for living counts.<br>That means a car, a van, or a shed.<br>It also means a garage or a storage unit.<br>It also means an empty building or a park.<br>It also means a bus or train station.<br>A safe haven counts.<br>A motel paid for by a program or charity counts.<br>Time in transitional housing does not count.<br>A short jail stay does not start a new time.<br>A hospital or treatment stay is the same.<br>That holds if the stay was under 90 days.<br>It also holds if you were outside just before.</p>
+  <p class="qeasy">Where they stay now does not count.<br>Time with family or friends does not count.<br>Time in their own place does not count.<br>Two times are separate if they were housed between them.<br>That means 7 nights or more.<br>Moving from one shelter to another is still one time.<br>A camp counts the same way.<br>A place not made for living counts.<br>That means a car, a van, or a shed.<br>It also means a garage or a storage unit.<br>It also means an empty building or a park.<br>It also means a bus or train station.<br>A safe haven counts.<br>A motel paid for by a program or charity counts.<br>Time in transitional housing does not count.<br>A short jail stay does not start a new time.<br>A hospital or treatment stay is the same.<br>That holds if the stay was under 90 days.<br>It also holds if they were outside just before.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: the past 3 years; separate times; 7 or more nights housed splits two times; a stay under 90 days does not start a new time; a safe haven counts; transitional housing does not count; time with family or friends does not count.</p></div>
+  
+  <div class="qopts"><span class="qopt">A number</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#occasions_3yr">Why this question exists, and what it changes</a></p>
+</div>
+<div class="qitem" id="q-months_homeless_3yr">
+  <h3>Think about the past three years. About how many months in all have you stayed outside, in an emergency shelter, or in a place not meant for people to live in?</h3>
+  <p class="qphase">Part of the conversation: Housing history</p>
+  <p class="qhelp">The three time questions do overlap, and each one is needed. HUD's rule for chronic homelessness (24 CFR 578.3) is math over three things: when the most recent time began, how many separate times there have been, and how many months they add up to. Part of a month counts as a whole month. Time staying with family or friends does not count here. A place not meant for people to live in means a car, a van, a shed, or a garage. It also means a storage unit, an abandoned building, a park, or a bus or train station. A safe haven counts here. A motel or hotel that a program or a charity paid for counts too. Time in a transitional housing program does not count here. A short stay in jail, a hospital, or a treatment center counts too. It counts if the stay was under 90 days, and the time right before it was outside or in a shelter. A stay that is still going on does not need to be counted here. If the exact number is not known, there is a choice for that.</p>
+  
+  <p class="qproxy">When answering for someone not present: “Think about the past three years. About how many months in all have they stayed outside, in an emergency shelter, or in a place not meant for people to live in?”</p>
+  
+  
+  <p class="qproxy">When the person has a place tonight (staying with family or friends, or in their own housing): “Think about the past three years. About how many months in all did you stay outside, in an emergency shelter, or in a place not meant for people to live in? 0 is an ordinary answer.”</p>
+  <p class="qproxy">When answering for someone who has a place tonight and is not present: “Think about the past three years. About how many months in all did they stay outside, in an emergency shelter, or in a place not meant for people to live in? 0 is an ordinary answer.”</p>
+  <p class="qproxy">These questions overlap, and each one is needed. HUD's rule for chronic homelessness (24 CFR 578.3) is math over how many separate times there have been, and how many months they add up to. Part of a month counts as a whole month. Time staying with family or friends, or in your own place, does not count here. A place not meant for people to live in means a car, a van, a shed, or a garage. It also means a storage unit, an abandoned building, a park, or a bus or train station. A safe haven counts here. A motel or hotel that a program or a charity paid for counts too. Time in a transitional housing program does not count here. A short stay in jail, a hospital, or a treatment center counts too. It counts if the stay was under 90 days, and the time right before it was outside or in a shelter. A stay that is still going on does not need to be counted here. If the exact number is not known, there is a choice for that.</p>
+  <p class="qproxy">These questions overlap, and each one is needed. HUD's rule for chronic homelessness (24 CFR 578.3) is math over how many separate times there have been, and how many months they add up to. Part of a month counts as a whole month. Time staying with family or friends, or in their own place, does not count here. A place not meant for people to live in means a car, a van, a shed, or a garage. It also means a storage unit, an abandoned building, a park, or a bus or train station. A safe haven counts here. A motel or hotel that a program or a charity paid for counts too. Time in a transitional housing program does not count here. A short stay in jail, a hospital, or a treatment center counts too. It counts if the stay was under 90 days, and the time right before it was outside or in a shelter. A stay that is still going on does not need to be counted here. If the exact number is not known, there is a choice for that.</p>
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“Think about the past 3 years. Add up all the months you stayed outside. A shelter counts too. About how many months is that?”</p>
+  <p class="qeasy">When answering for someone not present: “Think about the past 3 years. Add up all the months they stayed outside. A shelter counts too. About how many months is that?”</p>
+  <p class="qeasy">The 3 time questions do overlap.<br>Each one is needed.<br>The rule for chronic homelessness is 24 CFR 578.3.<br>It is math over 3 things.<br>When the most recent time began.<br>How many separate times there have been.<br>How many months they add up to.<br>Part of a month counts as a whole month.<br>Time with family or friends does not count.<br>A place not made for living counts.<br>That means a car, a van, or a shed.<br>It also means a garage or a storage unit.<br>It also means an empty building or a park.<br>It also means a bus or train station.<br>A safe haven counts.<br>A motel paid for by a program or charity counts.<br>Time in transitional housing does not count.<br>A short jail stay counts.<br>A hospital or treatment stay counts too.<br>It counts if the stay was under 90 days.<br>It also counts if you were outside just before.<br>A stay that is still going does not need counting.<br>There is a choice if the number is not known.</p>
+  <p class="qeasy">The 3 time questions do overlap.<br>Each one is needed.<br>The rule for chronic homelessness is 24 CFR 578.3.<br>It is math over 3 things.<br>When the most recent time began.<br>How many separate times there have been.<br>How many months they add up to.<br>Part of a month counts as a whole month.<br>Time with family or friends does not count.<br>A place not made for living counts.<br>That means a car, a van, or a shed.<br>It also means a garage or a storage unit.<br>It also means an empty building or a park.<br>It also means a bus or train station.<br>A safe haven counts.<br>A motel paid for by a program or charity counts.<br>Time in transitional housing does not count.<br>A short jail stay counts.<br>A hospital or treatment stay counts too.<br>It counts if the stay was under 90 days.<br>It also counts if they were outside just before.<br>A stay that is still going does not need counting.<br>There is a choice if the number is not known.</p>
+  <p class="qeasy">Simpler words, with a place tonight: “Think about the past 3 years. Add up all the months you stayed outside. A shelter counts too. 0 is a real answer.”</p>
+  <p class="qeasy">Simpler words, with a place tonight, answering for someone not present: “Think about the past 3 years. Add up all the months they stayed outside. A shelter counts too. 0 is a real answer.”</p>
+  <p class="qeasy">These questions overlap.<br>Each one is needed.<br>The rule for chronic homelessness is 24 CFR 578.3.<br>It is math over 2 things.<br>How many separate times there have been.<br>How many months they add up to.<br>Part of a month counts as a whole month.<br>Time with family or friends does not count.<br>Time in your own place does not count.<br>A place not made for living counts.<br>That means a car, a van, or a shed.<br>It also means a garage or a storage unit.<br>It also means an empty building or a park.<br>It also means a bus or train station.<br>A safe haven counts.<br>A motel paid for by a program or charity counts.<br>Time in transitional housing does not count.<br>A short jail stay counts.<br>A hospital or treatment stay counts too.<br>It counts if the stay was under 90 days.<br>It also counts if you were outside just before.<br>A stay that is still going does not need counting.<br>There is a choice if the number is not known.</p>
+  <p class="qeasy">These questions overlap.<br>Each one is needed.<br>The rule for chronic homelessness is 24 CFR 578.3.<br>It is math over 2 things.<br>How many separate times there have been.<br>How many months they add up to.<br>Part of a month counts as a whole month.<br>Time with family or friends does not count.<br>Time in their own place does not count.<br>A place not made for living counts.<br>That means a car, a van, or a shed.<br>It also means a garage or a storage unit.<br>It also means an empty building or a park.<br>It also means a bus or train station.<br>A safe haven counts.<br>A motel paid for by a program or charity counts.<br>Time in transitional housing does not count.<br>A short jail stay counts.<br>A hospital or treatment stay counts too.<br>It counts if the stay was under 90 days.<br>It also counts if they were outside just before.<br>A stay that is still going does not need counting.<br>There is a choice if the number is not known.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: the past 3 years; the rule is 24 CFR 578.3; part of a month counts as a whole month; a facility stay under 90 days counts; a safe haven counts; transitional housing does not count; time with family or friends does not count.</p></div>
+  <div class="qopts"><span class="qopt">More than a year, they are not sure how many months</span></div>
+  <div class="qopts"><span class="qopt">More than a year, I am not sure how many months</span><span class="qopt">A number</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#months_homeless_3yr">Why this question exists, and what it changes</a></p>
+</div>
+<div class="qitem" id="q-income_any">
+  <h3>Do you have any money coming in each month?</h3>
+  <p class="qphase">Part of the conversation: Strengths and resources</p>
+  <p class="qhelp">Any way at all counts: aid, a job, recycling cans, family, or people helping you out. Money that comes some months and not others still counts.</p>
+  
+  <p class="qproxy">When answering for someone not present: “Do they have any money coming in each month?”</p>
+  <p class="qproxy">Any way at all counts: aid, a job, recycling cans, family, or people helping them out. Money that comes some months and not others still counts.</p>
+  
+  
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“Do you get any money each month?”</p>
+  <p class="qeasy">When answering for someone not present: “Do they get any money each month?”</p>
+  <p class="qeasy">Any money counts.<br>It can be aid or a job.<br>It can be from family.<br>It can be from people who help you.<br>Money from recycling cans counts.<br>Money that comes some months counts too.</p>
+  <p class="qeasy">Any money counts.<br>It can be aid or a job.<br>It can be from family.<br>It can be from people who help them.<br>Money from recycling cans counts.<br>Money that comes some months counts too.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: aid counts; a job counts; recycling counts; money from family counts; money in some months only still counts.</p></div>
+  
+  <div class="qopts"><span class="qopt">Yes</span><span class="qopt">No</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#income_any">Why this question exists, and what it changes</a></p>
+</div>
+<div class="qitem" id="q-housing_worked_before">
+  <h3>Have you ever had a place to stay that was stable for six months or longer?</h3>
+  <p class="qphase">Part of the conversation: Strengths and resources</p>
+  <p class="qhelp">Any place counts, even if it was not your own. Growing up in one place counts too. This is about what has worked, not what went wrong. It helps plan support and never affects priority.</p>
+  
+  <p class="qproxy">When answering for someone not present: “Have they ever had a place to stay that was stable for six months or longer?”</p>
+  <p class="qproxy">Any place counts, even if it was not their own. Growing up in one place counts too. This is about what has worked, not what went wrong. It helps plan support and never affects priority.</p>
+  
+  
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“Have you ever had a stable place for 6 months?”</p>
+  <p class="qeasy">When answering for someone not present: “Have they ever had a stable place for 6 months?”</p>
+  <p class="qeasy">Any place counts.<br>It counts even if it was not your own.<br>Growing up in one place counts too.<br>This asks what has worked.<br>It does not ask what went wrong.<br>It helps plan support.<br>It never changes your place in line.</p>
+  <p class="qeasy">Any place counts.<br>It counts even if it was not their own.<br>Growing up in one place counts too.<br>This asks what has worked.<br>It does not ask what went wrong.<br>It helps plan support.<br>It never changes their place in line.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: six months or longer; it counts even if the place was not the person's own; it asks what has worked; it helps plan support.</p></div>
+  
+  <div class="qopts"><span class="qopt">Yes</span><span class="qopt">No</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#housing_worked_before">Why this question exists, and what it changes</a></p>
+</div>
+<div class="qitem" id="q-functional_support_need">
+  <h3>Say you had housing tomorrow. Would you need regular help from another person to keep it?</h3>
+  <p class="qphase">Part of the conversation: Health and safety needs</p>
+  <p class="qhelp">Help with anything at all counts. That could be managing money and bills. It could be medicine, appointments, cleaning, or anything else. This means help from a person. Money from a program does not count, and money from family or friends does not count either.</p>
+  
+  <p class="qproxy">When answering for someone not present: “Say they had housing tomorrow. Would they need regular help from another person to keep it?”</p>
+  
+  
+  
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“Say you had housing tomorrow. Would you need help from another person? Would you need it often?”</p>
+  <p class="qeasy">When answering for someone not present: “Say they had housing tomorrow. Would they need help from another person? Would they need it often?”</p>
+  <p class="qeasy">Any kind of help counts.<br>It can be help keeping track of money and bills.<br>It can be help with medicine.<br>It can be help with appointments.<br>It can be help with cleaning.<br>This means help from a person.<br>Money from a program does not count.<br>Money from family or friends does not count either.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: help with bills; help with medicine; help with appointments; help with cleaning; help from a person; not money from a program; not money from family or friends.</p></div>
+  
+  <div class="qopts"><span class="qopt">Yes</span><span class="qopt">No</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#functional_support_need">Why this question exists, and what it changes</a></p>
+</div>
+<div class="qitem" id="q-crisis_contacts_12mo">
+  <h3>Think about the past 12 months. About how many times have you been to an emergency room?</h3>
+  <p class="qphase">Part of the conversation: Health and safety needs</p>
+  <p class="qhelp">This means a hospital emergency room. Urgent care or a regular clinic does not count. Any reason counts, and an estimate is fine.</p>
+  
+  <p class="qproxy">When answering for someone not present: “Think about the past 12 months. About how many times have they been to an emergency room?”</p>
+  
+  
+  
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“Think about the past 12 months. How many times did you go to the emergency room?”</p>
+  <p class="qeasy">When answering for someone not present: “Think about the past 12 months. How many times did they go to the emergency room?”</p>
+  <p class="qeasy">This means a hospital emergency room.<br>Urgent care does not count.<br>A regular clinic does not count.<br>Any reason counts.<br>A guess is fine.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: the past 12 months; a hospital emergency room; urgent care does not count; a regular clinic does not count.</p></div>
+  
+  <div class="qopts"><span class="qopt">A number</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#crisis_contacts_12mo">Why this question exists, and what it changes</a></p>
+</div>
+<div class="qitem" id="q-health_cold_injury">
+  <h3>Have you ever needed medical care because you could not get warm? Frostbite or hypothermia would count.</h3>
+  <p class="qphase">Part of the conversation: Health and safety needs</p>
+  <p class="qhelp">Getting hurt by the cold is one of the strongest warning signs that a person's life is in danger without housing. It counts even if you could not get to a doctor. Answering helps match the right level of support. If you prefer not to answer, choose “I prefer not to answer.”</p>
+  
+  <p class="qproxy">When answering for someone not present: “Have they ever needed medical care because they could not get warm? Frostbite or hypothermia would count.”</p>
+  <p class="qproxy">Getting hurt by the cold is one of the strongest warning signs that a person's life is in danger without housing. It counts even if they could not get to a doctor. Answering helps match the right level of support. It is always fine to choose “I do not know” or “I prefer not to answer.”</p>
+  
+  
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“Have you ever needed care because you got too cold? Frostbite counts. Hypothermia counts.”</p>
+  <p class="qeasy">When answering for someone not present: “Have they ever needed care because they got too cold? Frostbite counts. Hypothermia counts.”</p>
+  <p class="qeasy">Cold injuries are a strong warning sign.<br>They show that being without housing can be deadly.<br>This is about not being able to get warm.<br>It counts even if you never saw a doctor.<br>Your answer helps match the right support.<br>You can say you do not know.<br>You can say you do not want to answer.</p>
+  <p class="qeasy">Cold injuries are a strong warning sign.<br>They show that being without housing can be deadly.<br>This is about not being able to get warm.<br>It counts even if they never saw a doctor.<br>Their answer helps match the right support.<br>They can say they do not know.<br>They can say they do not want to answer.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: frostbite counts; hypothermia counts; it is about not being able to get warm; it counts without a doctor; the answer only matches support.</p></div>
+  
+  <div class="qopts"><span class="qopt">Yes</span><span class="qopt">No</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#health_cold_injury">Why this question exists, and what it changes</a></p>
+</div>
+<div class="qitem" id="q-health_heat_injury">
+  <h3>Have you ever needed medical care because you could not get out of the heat? Heat stroke, heat exhaustion, or dehydration would count.</h3>
+  <p class="qphase">Part of the conversation: Health and safety needs</p>
+  <p class="qhelp">Getting sick from the heat, like getting hurt by the cold, is a strong warning sign that a person's life is in danger without housing. Heavy smoke, like wildfire smoke, counts too, if it meant you needed medical care. It counts even if you could not get to a doctor. Answering helps match the right level of support. If you prefer not to answer, choose “I prefer not to answer.”</p>
+  
+  <p class="qproxy">When answering for someone not present: “Have they ever needed medical care because they could not get out of the heat? Heat stroke, heat exhaustion, or dehydration would count.”</p>
+  <p class="qproxy">Getting sick from the heat, like getting hurt by the cold, is a strong warning sign that a person's life is in danger without housing. Heavy smoke, like wildfire smoke, counts too, if it meant they needed medical care. It counts even if they could not get to a doctor. Answering helps match the right level of support. It is always fine to choose “I do not know” or “I prefer not to answer.”</p>
+  
+  
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“Have you ever needed care because of the heat? Heat stroke or heat exhaustion counts. Dehydration counts too.”</p>
+  <p class="qeasy">When answering for someone not present: “Have they ever needed care because of the heat? Heat stroke or heat exhaustion counts. Dehydration counts too.”</p>
+  <p class="qeasy">Heat illness is a strong warning sign.<br>It shows that being without housing can be deadly.<br>Cold injury is a warning sign in the same way.<br>This is about not getting out of the heat.<br>Heavy smoke counts too, like wildfire smoke.<br>It counts if the smoke meant you needed care.<br>It counts even if you never saw a doctor.<br>Your answer helps match the right support.<br>You can say you do not know.<br>You can say you do not want to answer.</p>
+  <p class="qeasy">Heat illness is a strong warning sign.<br>It shows that being without housing can be deadly.<br>Cold injury is a warning sign in the same way.<br>This is about not getting out of the heat.<br>Heavy smoke counts too, like wildfire smoke.<br>It counts if the smoke meant they needed care.<br>It counts even if they never saw a doctor.<br>Their answer helps match the right support.<br>They can say they do not know.<br>They can say they do not want to answer.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: heat stroke counts; heat exhaustion counts; dehydration counts; heavy smoke counts; it counts without a doctor; the answer only matches support.</p></div>
+  
+  <div class="qopts"><span class="qopt">Yes</span><span class="qopt">No</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#health_heat_injury">Why this question exists, and what it changes</a></p>
+</div>
+<div class="qitem" id="q-health_overdose_year">
+  <h3>Think about the past 12 months. Have you overdosed? Count it if someone used Narcan on you, or dialed 911 because of your drinking or drug use.</h3>
+  <p class="qphase">Part of the conversation: Health and safety needs</p>
+  <p class="qhelp">This is only about getting the right support. It never blocks any housing option, and treatment is never required. If you prefer not to answer, choose “I prefer not to answer.”</p>
+  
+  <p class="qproxy">When answering for someone not present: “Think about the past 12 months. Have they overdosed? Count it if someone used Narcan on them, or dialed 911 because of their drinking or drug use.”</p>
+  <p class="qproxy">This is only about getting the right support. It never blocks any housing option, and treatment is never required. It is always fine to choose “I do not know” or “I prefer not to answer.”</p>
+  
+  
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“Think about the past 12 months. Did you overdose? Did anyone use Narcan on you? Did anyone dial 911 about your drinking or drug use?”</p>
+  <p class="qeasy">When answering for someone not present: “Think about the past 12 months. Did they overdose? Did anyone use Narcan on them? Did anyone dial 911 about their drinking or drug use?”</p>
+  <p class="qeasy">This is only about getting the right support.<br>It never blocks any housing option.<br>Treatment is never required.<br>You can say you do not know.<br>You can say you do not want to answer.</p>
+  <p class="qeasy">This is only about getting the right support.<br>It never blocks any housing option.<br>Treatment is never required.<br>They can say they do not know.<br>They can say they do not want to answer.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: the past 12 months; an overdose counts; Narcan counts; a 911 call counts; it never blocks a housing option; treatment is never required.</p></div>
+  
+  <div class="qopts"><span class="qopt">Yes</span><span class="qopt">No</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#health_overdose_year">Why this question exists, and what it changes</a></p>
+</div>
+<div class="qitem" id="q-health_suicide_attempt_year">
+  <h3>Have you tried to end your life in the past 12 months?</h3>
+  <p class="qphase">Part of the conversation: Health and safety needs</p>
+  <p class="qhelp">If you are having thoughts like this right now, you can dial or text 988 at any hour. Someone will listen. Your answer helps match support and never counts against you. If you prefer not to answer, choose “I prefer not to answer.”</p>
+  
+  <p class="qproxy">When answering for someone not present: “Think about the past 12 months. As far as you know, have they tried to end their life?”</p>
+  <p class="qproxy">If they are having thoughts like this right now, they can dial or text 988 at any hour. Someone will listen. Their answer helps match support and never counts against them. It is always fine to choose “I do not know” or “I prefer not to answer.”</p>
+  
+  
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“Think about the past 12 months. Have you tried to end your life?”</p>
+  <p class="qeasy">When answering for someone not present: “Think about the past 12 months. Have they tried to end their life? Answer as well as you know.”</p>
+  <p class="qeasy">You can dial or text 988 at any hour.<br>Someone will listen.<br>Your answer helps match support.<br>It never counts against you.<br>You can say you do not want to answer.</p>
+  <p class="qeasy">They can dial or text 988 at any hour.<br>Someone will listen.<br>Their answer helps match support.<br>It never counts against them.<br>They can say they do not want to answer.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: the past 12 months; 988 is there at any hour; it never counts against the person.</p></div>
+  
+  <div class="qopts"><span class="qopt">Yes</span><span class="qopt">No</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#health_suicide_attempt_year">Why this question exists, and what it changes</a></p>
+</div>
+<div class="qitem" id="q-barrier_missing_id">
+  <h3>Do you have your ID and papers that show who you are? If not, could you get them within a few days?</h3>
+  <p class="qphase">Part of the conversation: Practical needs</p>
+  <p class="qhelp">ID means things like a state ID or driver license, a birth certificate, or a Social Security card. Answer no if getting them would mean paying, traveling, or asking an office far away. Having some of them, but not all, is still a no. Help getting papers back can be offered. It is never required.</p>
+  
+  <p class="qproxy">When answering for someone not present: “Do they have their ID and papers that show who they are? If not, could they get them within a few days?”</p>
+  
+  
+  
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“Do you have your ID and papers? If not, could you get them in a few days?”</p>
+  <p class="qeasy">When answering for someone not present: “Do they have their ID and papers? If not, could they get them in a few days?”</p>
+  <p class="qeasy">ID means a state ID or driver license.<br>It also means a birth certificate.<br>It also means a Social Security card.<br>Say no if getting them would cost money.<br>Say no if you would have to travel.<br>Say no if you must ask a far away office.<br>Having some but not all is still a no.<br>Help getting papers back can be offered.<br>It is never required.</p>
+  <p class="qeasy">ID means a state ID or driver license.<br>It also means a birth certificate.<br>It also means a Social Security card.<br>Say no if getting them would cost money.<br>Say no if they would have to travel.<br>Say no if they must ask a far away office.<br>Having some but not all is still a no.<br>Help getting papers back can be offered.<br>It is never required.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: a driver license is ID; a birth certificate is ID; a Social Security card is ID; travel makes it a no; having some but not all is still a no.</p></div>
+  
+  <div class="qopts"><span class="qopt">Yes</span><span class="qopt">No</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#barrier_missing_id">Why this question exists, and what it changes</a></p>
+</div>
+<div class="qitem" id="q-pets_any">
+  <h3>Do you have any pets or other animals that stay with you?</h3>
+  <p class="qphase">Part of the conversation: Practical needs</p>
+  <p class="qhelp">One or more, any kind. A service animal or an emotional support animal counts here. An animal staying with someone else for now counts too. Pets never affect your place in line or any result here. Knowing helps find housing that works for you and your animals.</p>
+  
+  <p class="qproxy">When answering for someone not present: “Do they have any pets or other animals that stay with them?”</p>
+  <p class="qproxy">One or more, any kind. A service animal or an emotional support animal counts here. An animal staying with someone else for now counts too. Pets never affect their place in line or any result here. Knowing helps find housing that works for them and their animals.</p>
+  
+  
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“Do you have pets or animals that stay with you?”</p>
+  <p class="qeasy">When answering for someone not present: “Do they have pets or animals that stay with them?”</p>
+  <p class="qeasy">One animal counts.<br>More than one counts.<br>Any kind counts.<br>A service animal counts.<br>An emotional support animal counts.<br>An animal staying with someone else counts.<br>Pets never change your place in line.<br>Pets never change any result.<br>Knowing helps find housing that works for you.</p>
+  <p class="qeasy">One animal counts.<br>More than one counts.<br>Any kind counts.<br>A service animal counts.<br>An emotional support animal counts.<br>An animal staying with someone else counts.<br>Pets never change their place in line.<br>Pets never change any result.<br>Knowing helps find housing that works for them.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: a service animal counts; an emotional support animal counts; pets never change place in line.</p></div>
+  
+  <div class="qopts"><span class="qopt">Yes</span><span class="qopt">No</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#pets_any">Why this question exists, and what it changes</a></p>
+</div>
+    <h2 class="qgrid__head" id="s-pets"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="10" r="2"/><circle cx="11" cy="6.5" r="2"/><circle cx="16" cy="7.5" r="2"/><circle cx="19.5" cy="12" r="2"/><path d="M12.4 12.2c2.6 0 4.6 2.4 4.6 4.6 0 2-1.6 3.2-3.4 3.2h-3.6c-1.8 0-3.4-1.2-3.4-3.2 0-2.2 2-4.6 4.6-4.6z"/></svg>About your pets <span class="qgrid__count">1 question</span></h2>
+    <p class="qgrid__note">Asked only when the core question about a pet or animal that stays with you was answered yes. A pet changes which options really work. Many programs and shelters cannot take animals, and people turn down help rather than give up a pet. Asking it here means help getting a support-animal letter is offered only where it would be useful. The answer changes no determination.</p>
+<div class="qitem" id="q-pet_paperwork">
+  <h3>Do you have a letter for your animals?</h3>
+  <p class="qphase">Part of the conversation: Practical needs</p>
+  <p class="qhelp">It can be a letter for a service animal, or one for an emotional support animal. Vet records or a license are not the same thing. If there is no letter, help getting one can be offered. It is never required, and there is no wrong answer. A service animal is trained to do a specific task. A service animal does not need a letter, but some people have one. An emotional support animal does not have to be trained. Any licensed health professional who treats you can write that letter. Tell the assessor what kind of animals you have, and how many. That helps with the housing search.</p>
+  <p class="qhelp">When nobody is helping: It can be a letter for a service animal, or one for an emotional support animal. Vet records or a license are not the same thing. If there is no letter, help getting one can be offered. It is never required, and there is no wrong answer. A service animal is trained to do a specific task. A service animal does not need a letter, but some people have one. An emotional support animal does not have to be trained. Any licensed health professional who treats you can write that letter. It is worth saying what kind of animals you have, and how many, at the housing help office. That helps with the search.</p>
+  <p class="qproxy">When answering for someone not present: “Do they have a letter for their animals?”</p>
+  <p class="qproxy">It can be a letter for a service animal, or one for an emotional support animal. Vet records or a license are not the same thing. If there is no letter, help getting one can be offered. It is never required, and there is no wrong answer. A service animal is trained to do a specific task. A service animal does not need a letter, but some people have one. An emotional support animal does not have to be trained. Any licensed health professional who treats them can write that letter. It helps the housing search to know what kind of animals they have, and how many.</p>
+  
+  
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“Is there a letter for your animals? Yes or no is fine.”</p>
+  <p class="qeasy">When answering for someone not present: “Is there a letter for their animals? Yes or no is fine.”</p>
+  <p class="qeasy">It can be a letter for a service animal.<br>It can be a letter for an emotional support animal.<br>Vet records are not the same thing.<br>A license is not the same thing.<br>If there is no letter, help can be offered.<br>It is never required.<br>There is no wrong answer.<br>A service animal is trained to do a task.<br>A service animal does not need a letter.<br>An emotional support animal does not need training.<br>A health worker who treats you can write the letter.<br>Say what kind of animals you have.<br>Say how many.<br>That helps the housing search.</p>
+  <p class="qeasy">It can be a letter for a service animal.<br>It can be a letter for an emotional support animal.<br>Vet records are not the same thing.<br>A license is not the same thing.<br>If there is no letter, help can be offered.<br>It is never required.<br>There is no wrong answer.<br>A service animal is trained to do a task.<br>A service animal does not need a letter.<br>An emotional support animal does not need training.<br>A health worker who treats them can write the letter.<br>It helps to say what kind of animals they have.<br>It helps to say how many.<br>That helps the housing search.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: a service animal letter; an emotional support animal letter; vet records are not the letter; a license is not the letter; a service animal is trained, an emotional support animal need not be; how many animals matters for the search.</p></div>
+  
+  <div class="qopts"><span class="qopt">Yes</span><span class="qopt">No</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#pet_paperwork">Why this question exists, and what it changes</a></p>
+</div>
+<h2 class="qgrid__head" id="s-adult_context"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16.5c.6-1.7 1.7-2.5 3-2.5s2.4.8 3 2.5M14.5 10h4M14.5 13.5h4"/></svg>Adult context <span class="qgrid__count">2 questions</span></h2>
+    <p class="qgrid__note">Asked of adults only. Anyone who gives their age as under 18 skips both of these. They are about military service and about an eviction case in court, and neither one applies to them. HUD's own coordinated entry guidance uses this exact skip as its worked example. A question that is skipped counts as not asked, never as a no. So no one loses a veteran pathway by not being asked about it. Only an answered under 18 skips them. If the age question is skipped, not known, or declined, these two are asked anyway. That was added in instrument 0.29.0-pilot. The old rule did the opposite of what it should. An adult veteran who did not answer the age question was never asked about military service either. The record ended with two gaps where it had one. The veteran pathway was lost to a blank age field. Nobody is worse off for being asked. Neither answer changes any result on the page. They raise a flag and offer help, and nothing else.</p>
+<div class="qitem" id="q-military_service">
+  <h3>Have you, or anyone in your household, ever been in the United States military? Going to boot camp or basic training counts too.</h3>
+  <p class="qphase">Part of the conversation: Who this is about</p>
+  <p class="qhelp">The National Guard and the Reserves count. Any length of service counts, and so does any kind of discharge.</p>
+  
+  <p class="qproxy">When answering for someone not present: “Have they, or anyone in their household, ever been in the United States military? Going to boot camp or basic training counts too.”</p>
+  
+  
+  
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“Have you ever been in the United States military? Has anyone in your home? Boot camp or basic training counts.”</p>
+  <p class="qeasy">When answering for someone not present: “Have they ever been in the United States military? Has anyone in their home? Boot camp or basic training counts.”</p>
+  <p class="qeasy">The National Guard counts.<br>The Reserves count.<br>Any length of service counts.<br>Any kind of discharge counts.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: boot camp counts; basic training counts; the National Guard counts; the Reserves count; any discharge counts.</p></div>
+  
+  <div class="qopts"><span class="qopt">Yes</span><span class="qopt">No</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#military_service">Why this question exists, and what it changes</a></p>
+</div>
+<div class="qitem" id="q-barrier_active_eviction">
+  <h3>Is there an eviction case against you, or has a judge already ruled on one?</h3>
+  <p class="qphase">Part of the conversation: Practical needs</p>
+  <p class="qhelp">This means a case filed in court. A letter or notice from a landlord is not a court case. An old case that ended years ago does not count.</p>
+  
+  <p class="qproxy">When answering for someone not present: “Is there an eviction case against them, or has a judge already ruled on one?”</p>
+  
+  
+  
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“Is there a court case to evict you? Or did a judge already decide one?”</p>
+  <p class="qeasy">When answering for someone not present: “Is there a court case to evict them? Or did a judge already decide one?”</p>
+  <p class="qeasy">This means a case filed in court.<br>A letter from a landlord is not a court case.<br>A notice from a landlord is not one either.<br>An old case from years ago does not count.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: a case filed in court; a landlord letter is not a court case; a case a judge already ruled on counts; an old case from years ago does not count.</p></div>
+  
+  <div class="qopts"><span class="qopt">Yes</span><span class="qopt">No</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#barrier_active_eviction">Why this question exists, and what it changes</a></p>
+</div>
+<h2 class="qgrid__head" id="s-chronicity_documentation"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>Chronicity documentation <span class="qgrid__count">1 question</span></h2>
+    <p class="qgrid__note">Asked when the housing-history answers point to a long or repeated time without housing. It is also asked when one of those answers is missing. Any one of three answers opens it. Twelve months or more in the past three years. Four or more separate times in those three years. Or twelve months or more since the last permanent place. It opens a fourth way as well, and that way is for a missing answer. Say last night was spent outside, in an emergency shelter, in a hospital, jail or treatment facility, or somewhere else. Then say one of those three housing-history answers was skipped, not known, or declined. The question is asked anyway. That fourth way was added in instrument 0.28.0-pilot. The old rule did the opposite of what it should. A person who could not answer one history question was never asked this one either. A record with one gap ended with two. Nobody is worse off for being asked. The answer can still be skipped or declined. In that situation one more fact decides what paperwork a community has to gather. The question is yes or no only. It never asks what the condition is.</p>
+<div class="qitem" id="q-disabling_condition">
+  <h3>Do you have a long-term condition that makes it harder to live on your own? You do not need to say what it is.</h3>
+  <p class="qphase">Part of the conversation: Health and safety needs</p>
+  <p class="qhelp">This can be a physical health problem, a mental health problem, a disability, or a problem with drinking or drugs. It counts if it is expected to last a long time. It counts even if you are getting by right now. You still do not have to say what it is.</p>
+  
+  <p class="qproxy">When answering for someone not present: “Do they have a long-term condition that makes it harder to live on their own? There is no need to say what it is.”</p>
+  <p class="qproxy">This can be a physical health problem, a mental health problem, a disability, or a problem with drinking or drugs. It counts if it is expected to last a long time. It counts even if they are getting by right now. There is still no need to say what it is.</p>
+  
+  
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“Do you have a condition that lasts a long time? Does it make living on your own harder? You do not have to say what it is.”</p>
+  <p class="qeasy">When answering for someone not present: “Do they have a condition that lasts a long time? Does it make living on their own harder? There is no need to say what it is.”</p>
+  <p class="qeasy">It can be a physical health problem.<br>It can be a mental health problem.<br>It can be a disability.<br>It can be a problem with drinking or drugs.<br>It counts if it will last a long time.<br>It counts even if you are getting by now.<br>You still do not have to say what it is.</p>
+  <p class="qeasy">It can be a physical health problem.<br>It can be a mental health problem.<br>It can be a disability.<br>It can be a problem with drinking or drugs.<br>It counts if it will last a long time.<br>It counts even if they are getting by now.<br>There is still no need to say what it is.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: a physical health problem counts; a mental health problem counts; drinking or drugs can count; it has to be expected to last a long time; nobody has to say what it is.</p></div>
+  
+  <div class="qopts"><span class="qopt">Yes</span><span class="qopt">No</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#disabling_condition">Why this question exists, and what it changes</a></p>
+</div>
+<h2 class="qgrid__head" id="s-institutional_stay"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V6a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v15"/><path d="M15 10h4a1 1 0 0 1 1 1v10"/><path d="M2 21h20"/><path d="M9.5 8v4M7.5 10h4"/></svg>About the facility stay <span class="qgrid__count">3 questions</span></h2>
+    <p class="qgrid__note">Asked only of people who answered that last night was spent in a hospital, jail, or treatment facility. Three things change what has to be arranged before the discharge date. How long the stay has run. Where the person was staying just before it. And whether they expect to leave within days. The point is that nobody leaves a facility to the street.</p>
+<div class="qitem" id="q-inst_stay_length">
+  <h3>How long have you been in the facility so far?</h3>
+  <p class="qphase">Part of the conversation: Housing history</p>
+  <p class="qhelp">This is about this stay only. Count from the day you went in this time. An estimate is fine. 90 days is about three months.</p>
+  
+  <p class="qproxy">When answering for someone not present: “How long have they been in the facility so far?”</p>
+  <p class="qproxy">This is about this stay only. Count from the day they went in this time. An estimate is fine. 90 days is about three months.</p>
+  
+  
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“How long have you been in this facility? Count only this stay.”</p>
+  <p class="qeasy">When answering for someone not present: “How long have they been in this facility? Count only this stay.”</p>
+  <p class="qeasy">This is about this stay only.<br>Count from the day you went in.<br>A guess is fine.<br>90 days is about 3 months.</p>
+  <p class="qeasy">This is about this stay only.<br>Count from the day they went in.<br>A guess is fine.<br>90 days is about 3 months.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: this stay only; 90 days is the boundary.</p></div>
+  
+  <div class="qopts"><span class="qopt">Less than one month</span><span class="qopt">About one to two months</span><span class="qopt">About two months, but less than 90 days</span><span class="qopt">90 days or more</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#inst_stay_length">Why this question exists, and what it changes</a></p>
+</div>
+<div class="qitem" id="q-inst_prior_situation">
+  <h3>Just before you went in, were you staying outside or in an emergency shelter? A place not meant for people to live in counts too.</h3>
+  <p class="qphase">Part of the conversation: Housing history</p>
+  <p class="qhelp">This means the night before going in. A place not meant for people to live in means a car, a van, a shed, or a garage. It also means a storage unit, an abandoned building, a park, or a bus or train station.</p>
+  
+  <p class="qproxy">When answering for someone not present: “Just before they went in, were they staying outside or in an emergency shelter? A place not meant for people to live in counts too.”</p>
+  
+  
+  
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“Think about the night before you went in. Were you staying outside or in a shelter?”</p>
+  <p class="qeasy">When answering for someone not present: “Think about the night before they went in. Were they staying outside or in a shelter?”</p>
+  <p class="qeasy">This means the night before going in.<br>A place not made for living counts too.<br>That means a car, a van, or a shed.<br>It also means a garage or a storage unit.<br>It also means an empty building or a park.<br>It also means a bus or train station.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: the night before going in; a car is a place not meant for people to live in; a park is a place not meant for people to live in.</p></div>
+  
+  <div class="qopts"><span class="qopt">Yes</span><span class="qopt">No</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#inst_prior_situation">Why this question exists, and what it changes</a></p>
+</div>
+<div class="qitem" id="q-inst_discharge_soon">
+  <h3>Do you expect to leave this facility within the next few days?</h3>
+  <p class="qphase">Part of the conversation: Housing history</p>
+  <p class="qhelp">If the day to leave is close, planning starts now. That way nobody walks out to the street on the day they leave.</p>
+  
+  <p class="qproxy">When answering for someone not present: “Are they expected to leave the facility within the next few days?”</p>
+  
+  
+  
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“Will you leave this facility in the next few days?”</p>
+  <p class="qeasy">When answering for someone not present: “Will they leave this facility in the next few days?”</p>
+  <p class="qeasy">Planning starts now if the day to leave is close.<br>That way nobody leaves to the street.<br>Nobody should leave with nowhere to go.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: nobody leaves to the street; planning starts now.</p></div>
+  
+  <div class="qopts"><span class="qopt">Yes, within days</span><span class="qopt">No, or not for a while</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#inst_discharge_soon">Why this question exists, and what it changes</a></p>
+</div>
+<h2 class="qgrid__head" id="s-safety_leaving"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3 8-10V5l-8-3-8 3v7c0 7 8 10 8 10z"/><path d="M9.2 12.2c0-1.5 1.2-2.6 2.8-1.4 1.6-1.2 2.8-.1 2.8 1.4 0 1.6-2.8 3.4-2.8 3.4s-2.8-1.8-2.8-3.4z"/></svg>Help leaving <span class="qgrid__count">1 question</span></h2>
+    <p class="qgrid__note">Asked right after the core safety question, and only of people who answered yes to it. That is the one about someone hurting them or scaring them. It also covers being made to do things they do not want to do. The one question here asks what the person wants to happen next. It sits next to the answer it belongs to, rather than at the end. A person who stops part way should still have been asked it. It can be skipped. Skipping is never written down as a no. Every housing option stays open either way.</p>
+<div class="qitem" id="q-safety_leave_help">
+  <h3>Do you want help getting away from the person or place that is not safe?</h3>
+  <p class="qphase">Part of the conversation: Safety</p>
+  <p class="qhelp">There is no wrong answer and nothing is required. Housing help continues either way.</p>
+  
+  <p class="qproxy">When answering for someone not present: “Do they want help getting away from the person or place that is not safe?”</p>
+  
+  
+  
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“Do you want help to get away? This means the person or place that is not safe.”</p>
+  <p class="qeasy">When answering for someone not present: “Do they want help to get away? This means the person or place that is not safe.”</p>
+  <p class="qeasy">There is no wrong answer.<br>Nothing is required.<br>Housing help goes on either way.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: there is no wrong answer; housing help continues either way.</p></div>
+  <div class="qopts"><span class="qopt">Yes</span><span class="qopt">Not right now</span><span class="qopt">They are not sure</span></div>
+  <div class="qopts"><span class="qopt">Yes</span><span class="qopt">Not right now</span><span class="qopt">I am not sure</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#safety_leave_help">Why this question exists, and what it changes</a></p>
+</div>
+<h2 class="qgrid__head" id="s-safety_routing"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3 8-10V5l-8-3-8 3v7c0 7 8 10 8 10z"/><path d="M9.2 12.2c0-1.5 1.2-2.6 2.8-1.4 1.6-1.2 2.8-.1 2.8 1.4 0 1.6-2.8 3.4-2.8 3.4s-2.8-1.8-2.8-3.4z"/></svg>Support preferences <span class="qgrid__count">2 questions</span></h2>
+    <p class="qgrid__note">Asked only of people who answered yes to the core safety question. That is the one about someone hurting them or scaring them. It also covers being made to do things they do not want to do. These two are the planning half, so they wait until the rest of the questions are done. Both are about what the person wants, not about who is eligible. One asks what money or people could get them into another place to live. The other asks whether working with an advocate would feel better. Every housing option stays open either way, and either answer can be changed later.</p>
+<div class="qitem" id="q-safety_other_housing_resources">
+  <h3>Could you get into another safe place to live? It could be with your own money, or with help from people you know.</h3>
+  <p class="qphase">Part of the conversation: Safety</p>
+  <p class="qhelp">This is about a place of your own, for the long run. It is not about tonight. There is no wrong answer, and no answer here is checked. Saying no never counts against you, and saying yes closes no doors. This one can be skipped. Skipping is never written down as a no.</p>
+  
+  <p class="qproxy">When answering for someone not present: “Could they get into another safe place to live? It could be with their own money, or with help from people they know.”</p>
+  <p class="qproxy">This is about a place of their own, for the long run. It is not about tonight. There is no wrong answer, and no answer here is checked. Saying no never counts against them, and saying yes closes no doors. This one can be skipped. Skipping is never written down as a no.</p>
+  
+  
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“Could you get into another place to live? Money or people could help. It has to be safe.”</p>
+  <p class="qeasy">When answering for someone not present: “Could they get into another place to live? Money or people could help. It has to be safe.”</p>
+  <p class="qeasy">This is about a place of your own.<br>It is about the long run.<br>It is not about tonight.<br>There is no wrong answer.<br>No answer here is checked.<br>Saying no never counts against you.<br>Saying yes closes no doors.<br>This one can be skipped.<br>Skipping is never written down as a no.</p>
+  <p class="qeasy">This is about a place of their own.<br>It is about the long run.<br>It is not about tonight.<br>There is no wrong answer.<br>No answer here is checked.<br>Saying no never counts against them.<br>Saying yes closes no doors.<br>This one can be skipped.<br>Skipping is never written down as a no.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: a place for the long run; not about tonight; no answer here is checked; saying yes closes no doors.</p></div>
+  
+  <div class="qopts"><span class="qopt">Yes</span><span class="qopt">No</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#safety_other_housing_resources">Why this question exists, and what it changes</a></p>
+</div>
+<div class="qitem" id="q-dv_provider_pref">
+  <h3>Would you rather work with an advocate? An advocate helps people who are leaving a place that is not safe.</h3>
+  <p class="qphase">Part of the conversation: Safety</p>
+  <p class="qhelp">This choice closes no doors: every housing option in the process stays open either way. It only changes who helps, and you can change your mind at any time.</p>
+  
+  <p class="qproxy">When answering for someone not present: “Would they rather work with an advocate? An advocate helps people who are leaving a place that is not safe.”</p>
+  <p class="qproxy">This choice closes no doors: every housing option in the process stays open either way. It only changes who helps, and they can change their mind at any time.</p>
+  
+  
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“Would you rather work with an advocate? They help people leave places that are not safe.”</p>
+  <p class="qeasy">When answering for someone not present: “Would they rather work with an advocate? They help people leave places that are not safe.”</p>
+  <p class="qeasy">This choice closes no doors.<br>Every housing option stays open.<br>It only changes who helps you.<br>You can change your mind at any time.</p>
+  <p class="qeasy">This choice closes no doors.<br>Every housing option stays open.<br>It only changes who helps them.<br>They can change their mind at any time.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: an advocate; it closes no doors; every housing option stays open; the choice can change.</p></div>
+  
+  <div class="qopts"><span class="qopt">Yes</span><span class="qopt">No, the main housing team is fine</span><span class="qopt">Both, working together</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#dv_provider_pref">Why this question exists, and what it changes</a></p>
+</div>
+<h2 class="qgrid__head" id="s-protective_history"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="14" r="4"/><path d="m11 11 8-8 2 2-2 2 2 2-2 2-2-2-2 2z"/></svg>What worked before <span class="qgrid__count">2 questions</span></h2>
+    <p class="qgrid__note">Asked only of people who answered yes to the core question about a stable place. That is the one about ever having had a stable place for six months or longer. If something worked once, naming it, and roughly when it was, gives the next plan somewhere to start. Anyone without that experience is never asked to produce one. Neither answer changes any determination: both are printed on the result for the people doing the planning. The question about when that stable time was exists so that “ever” can stay open to everyone. A stable place in childhood still counts. A worker can see which kind of stability the plan is being built on.</p>
+<div class="qitem" id="q-housing_worked_factor">
+  <h3>Looking back, what helped you stay housed?</h3>
+  <p class="qphase">Part of the conversation: Strengths and resources</p>
+  <p class="qhelp">Pick the biggest one. There are no wrong answers.</p>
+  
+  <p class="qproxy">When answering for someone not present: “Looking back, what helped them stay housed?”</p>
+  
+  
+  
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“Look back. What helped you stay housed?”</p>
+  <p class="qeasy">When answering for someone not present: “Look back. What helped them stay housed?”</p>
+  <p class="qeasy">Pick the biggest one.<br>There are no wrong answers.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: pick the biggest one; there are no wrong answers.</p></div>
+  
+  <div class="qopts"><span class="qopt">Steady money coming in</span><span class="qopt">A person who gave support</span><span class="qopt">A case manager or services</span><span class="qopt">Health care or medication that worked</span><span class="qopt">A place that felt safe and stable</span><span class="qopt">A routine or steady schedule</span><span class="qopt">Feeling part of a community</span><span class="qopt">Something else</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#housing_worked_factor">Why this question exists, and what it changes</a></p>
+</div>
+<div class="qitem" id="q-housing_worked_when">
+  <h3>About when did you have that stable place?</h3>
+  <p class="qphase">Part of the conversation: Strengths and resources</p>
+  <p class="qhelp">An estimate is fine. If it was when you were a child or teenager, choose that answer, even if it was recent. It is asked so the next plan can build on what actually worked, and no answer here changes any result.</p>
+  
+  <p class="qproxy">When answering for someone not present: “About when did they have that stable place?”</p>
+  <p class="qproxy">An estimate is fine. If it was when they were a child or teenager, choose that answer, even if it was recent. It is asked so the next plan can build on what actually worked, and no answer here changes any result.</p>
+  
+  
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“When did you have that stable place?”</p>
+  <p class="qeasy">When answering for someone not present: “When did they have that stable place?”</p>
+  <p class="qeasy">A guess is fine.<br>Pick the child or teenager answer if that fits.<br>Pick it even if it was recent.<br>The next plan builds on what worked.<br>No answer here changes any result.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: a childhood or teenage answer is allowed; it builds on what worked; it changes no result.</p></div>
+  <div class="qopts"><span class="qopt">In the past 3 years</span><span class="qopt">Longer ago than that</span><span class="qopt">When they were a child or teenager</span></div>
+  <div class="qopts"><span class="qopt">In the past 3 years</span><span class="qopt">Longer ago than that</span><span class="qopt">When I was a child or teenager</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#housing_worked_when">Why this question exists, and what it changes</a></p>
+</div>
+<h2 class="qgrid__head" id="s-housing_risk"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.4l8.5 7.1"/><path d="M5.8 9.4V20a1 1 0 0 0 1 1h10.4a1 1 0 0 0 1-1V9.4"/><path d="M12 11.5v3.5M12 17.6h.01"/></svg>About the place you are staying <span class="qgrid__count">1 question</span></h2>
+    <p class="qgrid__note">Asked only of people who still have a place tonight. That means staying with family or friends, in their own housing, or somewhere else they described. The one question is whether that place is about to end within two weeks. That is what opens a prevention and diversion talk rather than a shelter one. People who answered that they stayed outside, in a shelter, or in a facility are not asked it.</p>
+<div class="qitem" id="q-imminent_housing_loss">
+  <h3>In the next two weeks, will you lose the place where you are staying?</h3>
+  <p class="qphase">Part of the conversation: Housing history</p>
+  <p class="qhelp">This means you have to be out within two weeks. Being asked to leave counts, even if nothing is in writing. This is not about a place you can stay in for longer than that.</p>
+  
+  <p class="qproxy">When answering for someone not present: “In the next two weeks, will they lose the place where they are staying?”</p>
+  <p class="qproxy">This means they have to be out within two weeks. Being asked to leave counts, even if nothing is in writing. This is not about a place they can stay in for longer than that.</p>
+  
+  
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“Will you lose the place you stay in? This means in the next 2 weeks.”</p>
+  <p class="qeasy">When answering for someone not present: “Will they lose the place they stay in? This means in the next 2 weeks.”</p>
+  <p class="qeasy">This means you have to be out in 2 weeks.<br>Being asked to leave counts.<br>It counts even if nothing is in writing.<br>A place you can stay in longer is not this.</p>
+  <p class="qeasy">This means they have to be out in 2 weeks.<br>Being asked to leave counts.<br>It counts even if nothing is in writing.<br>A place they can stay in longer is not this.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: within two weeks; nothing has to be in writing.</p></div>
+  
+  <div class="qopts"><span class="qopt">Yes</span><span class="qopt">No</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#imminent_housing_loss">Why this question exists, and what it changes</a></p>
+</div>
+<h2 class="qgrid__head" id="s-support_kinds"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.6a4.6 4.6 0 0 0-7.9-2.6L12 6.9l-.9-.9a4.6 4.6 0 0 0-6.5 6.5l6.8 6.9a.9.9 0 0 0 1.2 0l6.8-6.9a4.6 4.6 0 0 0 1.4-3.9z"/></svg>What kind of help <span class="qgrid__count">1 question</span></h2>
+    <p class="qgrid__note">Asked only of people who answered yes to the core question about needing regular help. That is help from another person, to keep housing. It comes directly after it. It is the one question in the assessment where more than one answer can be chosen. More than one kind of help is usually the truth. Nothing here is scored: no rule reads it, no result moves, and it is not a disability assessment. It exists so the list of what would really help reaches the person doing the planning. Without it, that list has to be rebuilt later from a yes.</p>
+<div class="qitem" id="q-support_types_needed">
+  <h3>What kinds of help would make it easier to keep housing? Choose as many as fit.</h3>
+  <p class="qphase">Part of the conversation: Health and safety needs</p>
+  <p class="qhelp">Nothing here is scored and nothing on this list is required. It is a starting point for a talk about support. Any of it can change later.</p>
+  
+  <p class="qproxy">When answering for someone not present: “What kinds of help would make it easier for them to keep housing? Choose as many as fit.”</p>
+  
+  
+  
+  <div class="qeasyblock"><p class="qeasy__h">In simpler words (“Say it simpler”, the same question, the same answers, never the scored wording):</p>
+  <p class="qeasy">“What help would make keeping housing easier? Pick as many as fit.”</p>
+  <p class="qeasy">When answering for someone not present: “What help would make keeping housing easier for them? Pick as many as fit.”</p>
+  <p class="qeasy">Nothing here is scored.<br>Nothing on this list is required.<br>It is a starting point for a talk about support.<br>Any of it can change later.</p>
+  <p class="qeasy qeasy--parity">Boundaries the simpler wording must keep: nothing here is scored; nothing is required; it starts a talk about support.</p></div>
+  
+  <div class="qopts"><span class="qopt">Life skills, like cooking, shopping, or keeping a routine</span><span class="qopt">Help with money or benefits</span><span class="qopt">Help finding or keeping work</span><span class="qopt">Rides to appointments</span><span class="qopt">Medical or health support</span><span class="qopt">Help keeping up the home</span><span class="qopt">Something else</span><span class="qopt">Choose as many as fit</span><span class="qopt">I do not know</span><span class="qopt">I prefer not to answer</span></div>
+  <p class="qwhy"><a href="/evidence#support_types_needed">Why this question exists, and what it changes</a></p>
+</div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav class="footnav" aria-label="Site sections, footer"><ul>
+      <li><a href="/"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.4l8.5 7.1"/><path d="M5.8 9.4V20a1 1 0 0 0 1 1h10.4a1 1 0 0 0 1-1V9.4"/></svg>Home</a></li>
+      <li><a href="/assessment"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>Assessment</a></li>
+      <li><a href="/questions" aria-current="page"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9.3 8.4a2.8 2.8 0 0 1 5.4.9c0 1.9-2.7 2.6-2.7 2.6"/><path d="M12 14.4h.01"/></svg>Questions</a></li>
+      <li><a href="/governance"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M8 21h8"/><path d="m5 7 14 0"/><path d="M5 7 3 12a3 3 0 0 0 6 0L7 7M19 7l-2 5a3 3 0 0 0 6 0l-2-5"/></svg>Governance</a></li>
+      <li><a href="/crosswalk"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="6" height="5" rx="1"/><rect x="15.5" y="4" width="6" height="5" rx="1"/><rect x="2.5" y="15" width="6" height="5" rx="1"/><rect x="15.5" y="15" width="6" height="5" rx="1"/><path d="M8.5 6.5h7M8.5 17.5h7"/></svg>HUD alignment</a></li>
+      <li><a href="/register"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h11M8 12h11M8 18h11"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Register</a></li>
+      <li><a href="/changelog"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/><path d="M12 7.4V12l3.4 2"/></svg>Changelog</a></li>
+    </ul></nav>
+    <p class="attrib">Created by Gaither Stephens · <a href="https://gaitherresearch.org">GaitherResearch.org</a></p>
+    <p class="hudnote">GEAR is not approved or endorsed by HUD. It is a beta decision-support tool and is not for production decisions.</p>
+    <p class="asisnote"><a href="/governance#as-is">Offered as is: read the limits</a></p>
+    <div>Instrument 0.43.0-pilot · <a href="/assessment">try the assessment</a></div>
+    <div>© 2026 Gaither Stephens · <span class="ver">GEAR v0.102.0</span><span class="ver relcand"> · Pilot Candidate 1</span></div>
+  </div>
+</footer>
+<button type="button" class="flagfab noprint" data-gd-flag="open" aria-label="Send feedback or flag a problem"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21.5V3.5"/><path d="M5 4.5h13.5l-2.8 4 2.8 4H5z"/></svg>Feedback</button>
+<script id="gd-flag-config" type="application/json">{"site":"housingtriage.org","version":"questions-0.43.0-pilot"}</script>
+<script src="/prefs.js?v=d7de7790" defer></script>
+<script src="/heat-flag.js?v=325e959b" defer></script>
+<script src="/glossary.js?v=06ed6214" defer></script>
+</body>
+</html>

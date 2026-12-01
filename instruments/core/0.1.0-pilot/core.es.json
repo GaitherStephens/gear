@@ -1,0 +1,944 @@
+{
+  "standard": "HEAT",
+  "language": "es",
+  "instrumentVersion": "0.43.0-pilot",
+  "status": "draft",
+  "completeness": "complete",
+  "note": "IR-15 part 2 fills every string a person being assessed reads, in all three voices and in the minor and housed variants. The register is usted for the person answering about themselves and third person about a person who is not here; gender is avoided by construction (\"la persona\", \"quien responde\") rather than by any typographic device a screen reader cannot pronounce. HUD terms of art with no settled Spanish carry the English term in parentheses on first use. This Spanish is published as a DRAFT pending certified review and cognitive testing: an unreviewed translation is still better than no translation, and saying which one it is, is the half usually left out. The feedback tool on the results page is the route for reporting a wording problem.",
+  "items": {
+    "safety_danger_now": {
+      "itemVersion": "0.3.0",
+      "wording": "¿Está usted en peligro ahora mismo? ¿Alguien le hace daño o le amenaza?",
+      "wordingProxy": "¿Está esa persona en peligro ahora mismo? ¿Alguien le hace daño o la amenaza?",
+      "helpText": "Esto es sobre ahora mismo, hoy. Una amenaza para más tarde hoy también cuenta. Usted no tiene que decir quién es, ni decir nada más.",
+      "helpTextProxy": "Esto es sobre ahora mismo, hoy. Una amenaza para más tarde hoy también cuenta. No hace falta decir quién es, ni decir nada más.",
+      "options": {
+        "yes": {
+          "label": "Sí"
+        },
+        "no": {
+          "label": "No"
+        }
+      },
+      "easyRead": {
+        "wording": "¿Está usted en peligro hoy? ¿Hay alguien que le hace daño? ¿Hay alguien que le amenaza?",
+        "wordingProxy": "¿Está esa persona en peligro hoy? ¿Hay alguien que le hace daño? ¿Hay alguien que la amenaza?",
+        "helpText": "Esto es sobre hoy.\nUna amenaza para más tarde hoy cuenta.\nNo tiene que decir quién es.\nNo tiene que decir nada más.",
+        "helpTextProxy": "Esto es sobre hoy.\nUna amenaza para más tarde hoy cuenta.\nNo hace falta decir quién es.\nNo hace falta decir nada más."
+      }
+    },
+    "safety_medical_now": {
+      "itemVersion": "0.6.0",
+      "wording": "¿Tiene usted una emergencia médica ahora mismo? Es algo que hay que atender en minutos.",
+      "wordingProxy": "¿Tiene esa persona una emergencia médica ahora mismo? Es algo que hay que atender en minutos.",
+      "helpText": "Por ejemplo, falta de aire, dolor de pecho, sangrado fuerte o una herida que no puede esperar. Es una emergencia ahora mismo. No es un problema de salud que usted puede atender más adelante.",
+      "helpTextProxy": "Por ejemplo, falta de aire, dolor de pecho, sangrado fuerte o una herida que no puede esperar. Es una emergencia ahora mismo. No es un problema de salud que esa persona puede atender más adelante.",
+      "options": {
+        "yes": {
+          "label": "Sí"
+        },
+        "no": {
+          "label": "No"
+        }
+      },
+      "easyRead": {
+        "wording": "¿Le hace falta un doctor ahora mismo? ¿Es algo que no puede esperar?",
+        "wordingProxy": "¿Le hace falta un doctor a esa persona ahora mismo? ¿Es algo que no puede esperar?",
+        "helpText": "Estos son ejemplos.\nFalta de aire.\nDolor de pecho.\nSangrado fuerte.\nUna herida que no puede esperar.\nEs ayuda en minutos.\nNo es un problema de salud que puede esperar."
+      }
+    },
+    "safety_fleeing_violence": {
+      "itemVersion": "0.7.0",
+      "wording": "¿Alguien le hace daño o le da miedo? ¿O le obliga a hacer cosas que usted no quiere hacer?",
+      "wordingProxy": "¿Alguien le hace daño a esa persona o le da miedo? ¿O la obliga a hacer cosas que no quiere hacer?",
+      "helpText": "Esto incluye la violencia de una pareja, de un familiar o de cualquier persona con quien usted se queda. No importa dónde se esté quedando. También incluye amenazas, o que le fuercen o le engañen para algo. Si usted ya se fue, y no es seguro volver, eso también cuenta. Esto no es sobre reglas de programas ni órdenes de la corte. Nunca tiene que dar detalles.",
+      "helpTextProxy": "Esto incluye la violencia de una pareja, de un familiar o de cualquier persona con quien esa persona se queda. No importa dónde se esté quedando. También incluye amenazas, o que la fuercen o la engañen para algo. Si esa persona ya se fue, y no es seguro volver, eso también cuenta. Esto no es sobre reglas de programas ni órdenes de la corte. Nunca tiene que dar detalles.",
+      "options": {
+        "yes": {
+          "label": "Sí"
+        },
+        "no": {
+          "label": "No"
+        }
+      },
+      "easyRead": {
+        "wording": "¿Alguien le hace daño o le da miedo? ¿Le obliga a hacer cosas que no quiere?",
+        "wordingProxy": "¿Alguien le hace daño a esa persona? ¿Alguien le da miedo? ¿La obliga a hacer cosas que no quiere?",
+        "helpText": "Puede ser una pareja.\nPuede ser un familiar.\nPuede ser alguien con quien usted se queda.\nNo importa dónde se queda.\nLas amenazas cuentan.\nSi alguien le fuerza, cuenta.\nSi alguien le engaña, cuenta.\nSi ya se fue, también cuenta.\nCuenta si no es seguro volver.\nEsto no es sobre las reglas de un programa.\nTampoco es sobre órdenes de la corte.\nNunca tiene que dar detalles.",
+        "helpTextProxy": "Puede ser una pareja.\nPuede ser un familiar.\nPuede ser alguien con quien esa persona se queda.\nNo importa dónde se queda.\nLas amenazas cuentan.\nSi alguien la fuerza, cuenta.\nSi alguien la engaña, cuenta.\nSi ya se fue, también cuenta.\nCuenta si no es seguro volver.\nEsto no es sobre las reglas de un programa.\nTampoco es sobre órdenes de la corte.\nNunca hace falta dar detalles."
+      }
+    },
+    "natural_support": {
+      "itemVersion": "0.7.0",
+      "wording": "¿Hay alguien con quien usted podría quedarse esta noche sin peligro, si pudiera llegar?",
+      "wordingProxy": "¿Hay alguien con quien esa persona podría quedarse esta noche sin peligro, si pudiera llegar?",
+      "helpText": "Esto es una persona, no un albergue ni un programa. Tiene que ser un lugar al que se pueda llegar esta noche. Quien hace la evaluación puede ayudar a ver qué haría falta, como un transporte o una llamada. Esto nunca cierra ninguna otra opción. Se puede saltar esta pregunta. Saltarla nunca se anota como un no.",
+      "helpTextSelf": "Esto es una persona, no un albergue ni un programa. Tiene que ser un lugar al que usted pueda llegar esta noche. Llegar puede ser parte de la ayuda, como un transporte o una llamada. Esto nunca cierra ninguna otra opción. Se puede saltar esta pregunta. Saltarla nunca se anota como un no.",
+      "options": {
+        "yes": {
+          "label": "Sí"
+        },
+        "no": {
+          "label": "No"
+        }
+      },
+      "easyRead": {
+        "wording": "¿Hay alguien con quien usted pueda quedarse esta noche? Tiene que ser un lugar seguro. ¿Podría llegar?",
+        "wordingProxy": "¿Hay alguien con quien esa persona pueda quedarse esta noche? Tiene que ser un lugar seguro. ¿Podría llegar?",
+        "helpText": "Esto es una persona.\nNo es un albergue.\nNo es un programa.\nTiene que ser un lugar cerca.\nUsted tiene que poder llegar esta noche.\nLlegar puede ser parte de la ayuda.\nSe puede buscar un transporte.\nSe puede hacer una llamada.\nEsto nunca cierra otra opción.\nSe puede saltar esta pregunta.\nSaltarla nunca se anota como un no.",
+        "helpTextProxy": "Esto es una persona.\nNo es un albergue.\nNo es un programa.\nTiene que ser un lugar cerca.\nEsa persona tiene que poder llegar esta noche.\nLlegar puede ser parte de la ayuda.\nSe puede buscar un transporte.\nSe puede hacer una llamada.\nEsto nunca cierra otra opción.\nSe puede saltar esta pregunta.\nSaltarla nunca se anota como un no."
+      }
+    },
+    "age_category": {
+      "itemVersion": "0.7.0",
+      "wording": "Sobre usted: ¿en qué grupo de edad está?",
+      "wordingProxy": "Sobre esa persona: ¿en qué grupo de edad está?",
+      "helpText": "Esto pregunta por la edad de la persona de quien trata esta evaluación. La respuesta correcta es la edad de hoy, no una edad que viene pronto. Las preguntas que siguen cuentan a las demás personas de la casa, incluidos los menores de edad.",
+      "options": {
+        "under_18": {
+          "label": "Menos de 18"
+        },
+        "18_24": {
+          "label": "De 18 a 24"
+        },
+        "25_34": {
+          "label": "De 25 a 34"
+        },
+        "35_44": {
+          "label": "De 35 a 44"
+        },
+        "45_54": {
+          "label": "De 45 a 54"
+        },
+        "55_59": {
+          "label": "De 55 a 59"
+        },
+        "60_61": {
+          "label": "De 60 a 61"
+        },
+        "62_plus": {
+          "label": "62 o más"
+        }
+      },
+      "easyRead": {
+        "wording": "¿Qué edad tiene usted? Elija el grupo de su edad.",
+        "wordingProxy": "¿Qué edad tiene esa persona? Elija el grupo de su edad.",
+        "helpText": "Use la edad de hoy.\nEs la edad que usted tiene ahora.\nNo use una edad que viene pronto.\nLas preguntas que siguen cuentan a más personas.\nTambién cuentan a los menores de 18 años.",
+        "helpTextProxy": "Use la edad de hoy.\nEs la edad que esa persona tiene ahora.\nNo use una edad que viene pronto.\nLas preguntas que siguen cuentan a más personas.\nTambién cuentan a los menores de 18 años."
+      }
+    },
+    "household_adults": {
+      "itemVersion": "0.6.0",
+      "wording": "¿Cuántos adultos hay en su hogar ahora mismo? Cuéntese usted también.",
+      "wordingProxy": "¿Cuántos adultos hay en el hogar de esa persona ahora mismo? Cuéntela a ella también.",
+      "helpText": "Adultos son las personas de 18 años o más. Cuente a los hijos adultos que viven con usted. Cuente a cualquier otra persona de 18 años o más que se mudaría con usted. Cuéntela aunque hoy no estén juntos. No cuente a quien usted está dejando o de quien se quiere alejar. Su hogar son las personas que van a vivir con usted después.",
+      "helpTextProxy": "Adultos son las personas de 18 años o más. Cuente a los hijos adultos que viven con esa persona. Cuente a cualquier otra persona de 18 años o más que se mudaría con ella. Cuéntela aunque hoy no estén juntos. No cuente a quien esa persona está dejando o de quien se quiere alejar. Su hogar son las personas que van a vivir con ella después.",
+      "rangeHint": "Cuéntese usted, así que al menos 1",
+      "rangeHintProxy": "Cuente a esa persona, así que al menos 1",
+      "minorVariant": {
+        "wording": "¿Cuántos adultos hay en su hogar ahora mismo?",
+        "wordingProxy": "¿Cuántos adultos hay en el hogar de esa persona ahora mismo?",
+        "helpText": "Adultos son las personas de 18 años o más, así que usted no se cuenta aquí. Cuente a las personas de 18 años o más que están con usted hoy o que se mudarían con usted. No cuente a quien usted está dejando o de quien se quiere alejar. Su hogar son las personas que van a vivir con usted después. Si está por su cuenta, 0 es la respuesta correcta.",
+        "helpTextProxy": "Adultos son las personas de 18 años o más, así que esa persona no se cuenta aquí. Cuente a las personas de 18 años o más que están con ella hoy o que se mudarían con ella. No cuente a quien esa persona está dejando o de quien se quiere alejar. Su hogar son las personas que van a vivir con ella después. Si está por su cuenta, 0 es la respuesta correcta.",
+        "rangeHint": "Esto cuenta solo a personas de 18 años o más"
+      },
+      "easyRead": {
+        "wording": "¿Cuántos adultos viven con usted hoy? No se olvide de contarse usted.",
+        "wordingProxy": "¿Cuántos adultos viven hoy en ese hogar? Hay que contar a esa persona también.",
+        "helpText": "Un adulto tiene 18 años o más.\nCuente a los hijos adultos que viven con usted.\nCuente a quien se mudaría con usted.\nEsa persona tiene que tener 18 años o más.\nCuéntela aunque hoy no estén juntos.\nNo cuente a quien usted está dejando.\nNo cuente a la persona de la que se aleja.\nSu hogar son quienes vivirán con usted después.",
+        "helpTextProxy": "Un adulto tiene 18 años o más.\nCuente a los hijos adultos que viven con esa persona.\nCuente a quien se mudaría con esa persona.\nQuien se cuenta tiene 18 años o más.\nCuéntelos aunque hoy no estén juntos.\nNo cuente a quien esa persona está dejando.\nNo cuente a la persona de la que se aleja.\nSu hogar son quienes vivirán con ella después.",
+        "minorVariant": {
+          "wording": "¿Cuántos adultos viven con usted hoy?",
+          "wordingProxy": "¿Cuántos adultos viven hoy en ese hogar?",
+          "helpText": "Un adulto tiene 18 años o más.\nPor eso usted no se cuenta aquí.\nCuente a quien tiene 18 años o más.\nCuente a quien se mudaría con usted.\nNo cuente a quien usted está dejando.\nNo cuente a la persona de la que se aleja.\nSu hogar son quienes vivirán con usted después.\nSi está por su cuenta, escriba 0.",
+          "helpTextProxy": "Un adulto tiene 18 años o más.\nPor eso esa persona no se cuenta aquí.\nCuente a quien tiene 18 años o más.\nCuente a quien se mudaría con esa persona.\nNo cuente a quien esa persona está dejando.\nNo cuente a la persona de la que se aleja.\nSu hogar son quienes vivirán con ella después.\nSi está por su cuenta, escriba 0."
+        }
+      }
+    },
+    "household_children": {
+      "itemVersion": "0.6.0",
+      "wording": "¿Cuántos menores de 18 años vivirán con usted cuando tenga vivienda?",
+      "wordingProxy": "¿Cuántos menores de 18 años van a vivir con esa persona al tener vivienda?",
+      "helpText": "Cuente a los hijos que están con usted hoy. Cuente también a los que hoy están con familiares, con amigos o en un hogar de crianza. Cuéntelos si volverían a vivir con usted cuando tenga un lugar.",
+      "helpTextProxy": "Cuente a los hijos que están con esa persona hoy. Cuente también a los que hoy están con familiares, con amigos o en un hogar de crianza. Cuéntelos si volverían a vivir con ella cuando tenga un lugar.",
+      "minorVariant": {
+        "helpText": "Cuente a los hijos que están con usted hoy. Cuente también a los que hoy están con familiares, con amigos o en un hogar de crianza. Cuéntelos si volverían a vivir con usted cuando tenga un lugar. Algunas personas menores de 18 años ya son madres o padres. Si usted lo es, escriba aquí a sus hijos. Si no lo es, escriba 0. Las dos son respuestas normales, y ninguna cambia nada en su resultado.",
+        "helpTextProxy": "Cuente a los hijos que están con esa persona hoy. Cuente también a los que hoy están con familiares, con amigos o en un hogar de crianza. Cuéntelos si volverían a vivir con ella cuando tenga un lugar. Algunas personas menores de 18 años ya son madres o padres. Si lo es, escriba aquí a sus hijos. Si no lo es, escriba 0. Las dos son respuestas normales, y ninguna cambia nada en su resultado."
+      },
+      "easyRead": {
+        "wording": "Piense en cuando tenga un lugar donde vivir. ¿Cuántos niños van a vivir con usted? Cuente a los menores de 18 años.",
+        "wordingProxy": "Piense en cuando tenga un lugar donde vivir. ¿Cuántos niños van a vivir con esa persona? Cuente a los menores de 18 años.",
+        "helpText": "Cuente a los hijos que están hoy con usted.\nCuente también a los que viven en otro lugar.\nPueden estar con familiares o con amigos.\nPueden estar en un hogar de crianza.\nCuéntelos si volverían a vivir con usted.",
+        "helpTextProxy": "Cuente a los hijos que están hoy con esa persona.\nCuente también a los que viven en otro lugar.\nPueden estar con familiares o con amigos.\nPueden estar en un hogar de crianza.\nCuéntelos si volverían a vivir con esa persona.",
+        "minorVariant": {
+          "helpText": "Cuente a los hijos que están hoy con usted.\nCuente también a los que viven en otro lugar.\nPueden estar con familiares o con amigos.\nPueden estar en un hogar de crianza.\nCuéntelos si volverían a vivir con usted.\nAlgunos menores de 18 años ya son madres o padres.\nSi usted lo es, escriba aquí a sus hijos.\nSi no lo es, escriba 0.\nLas dos cosas están bien.\nNinguna cambia su resultado.",
+          "helpTextProxy": "Cuente a los hijos que están hoy con esa persona.\nCuente también a los que viven en otro lugar.\nPueden estar con familiares o con amigos.\nPueden estar en un hogar de crianza.\nCuéntelos si volverían a vivir con esa persona.\nAlgunos menores de 18 años ya son madres o padres.\nSi esa persona lo es, escriba aquí a sus hijos.\nSi no lo es, escriba 0.\nLas dos cosas están bien.\nNinguna cambia su resultado."
+        }
+      }
+    },
+    "children_elsewhere": {
+      "itemVersion": "0.8.0",
+      "wording": "¿Tiene usted hijos menores de 18 años que no se están quedando con usted ahora mismo?",
+      "wordingProxy": "¿Tiene esa persona hijos menores de 18 años que no se están quedando con ella ahora mismo?",
+      "helpText": "Esto es sobre cualquier hijo menor de 18 años que no está con usted ahora mismo. Cuenta a los que volverían a vivir con usted cuando tenga vivienda. También cuenta a los que no. Se pregunta solo para poder ofrecer ayuda con el lazo familiar, si usted la quiere. Nunca es obligatorio, y nunca cambia quién recibe vivienda primero.",
+      "helpTextProxy": "Esto es sobre cualquier hijo menor de 18 años que no está con esa persona ahora mismo. Cuenta a los que volverían a vivir con ella cuando tenga vivienda. También cuenta a los que no. Se pregunta solo para poder ofrecer ayuda con el lazo familiar, si ella la quiere. Nunca es obligatorio, y nunca cambia quién recibe vivienda primero.",
+      "options": {
+        "yes": {
+          "label": "Sí"
+        },
+        "no": {
+          "label": "No"
+        }
+      },
+      "easyRead": {
+        "wording": "¿Tiene usted hijos menores de 18 años? ¿Hay alguno que hoy no vive con usted? Puede ser uno o más.",
+        "wordingProxy": "¿Tiene esa persona hijos menores de 18 años? ¿Hay alguno que hoy no vive con ella? Puede ser uno o más.",
+        "helpText": "Esto es sobre los hijos menores de 18 años.\nSon los hijos que hoy no están con usted.\nCuenta si volverían a vivir con usted.\nTambién cuenta si no volverían.\nNo hay respuesta mala.\nSe puede ofrecer ayuda con el lazo familiar.\nNadie tiene que tomarla si no la quiere.\nEsto nunca cambia quién recibe vivienda primero.",
+        "helpTextProxy": "Esto es sobre los hijos menores de 18 años.\nSon los hijos que hoy no están con esa persona.\nCuenta si volverían a vivir con ella.\nTambién cuenta si no volverían.\nNo hay respuesta mala.\nSe puede ofrecer ayuda con el lazo familiar.\nNadie tiene que tomarla si no la quiere.\nEsto nunca cambia quién recibe vivienda primero."
+      }
+    },
+    "living_situation": {
+      "itemVersion": "0.8.0",
+      "wording": "¿Dónde durmió usted anoche?",
+      "wordingProxy": "¿Dónde durmió esa persona anoche?",
+      "helpText": "Anoche, no esta noche. Los programas anotan dónde durmió la persona la noche anterior. También es más fácil responder sobre algo que ya pasó. Un lugar que no está hecho para vivir es un carro, una camioneta, un cobertizo o un garaje. También es una bodega, un edificio abandonado, un parque o una estación de autobús o de tren. Pasar toda la noche afuera, sin un lugar para dormir, cuenta como afuera. Un refugio seguro (safe haven) es un programa de pocos requisitos para quien viene de la calle. Elija la opción del motel solo si un programa o una organización pagó el cuarto. Si la persona pagó el cuarto, elija “En otro lugar”.",
+      "options": {
+        "unsheltered": {
+          "label": "Afuera, en un vehículo o en un lugar que no está hecho para vivir"
+        },
+        "emergency_shelter": {
+          "label": "Un albergue de emergencia"
+        },
+        "safe_haven": {
+          "label": "Un programa de refugio seguro (safe haven)"
+        },
+        "motel_paid": {
+          "label": "Un motel u hotel que pagó un programa o una organización"
+        },
+        "transitional_housing": {
+          "label": "Un programa de vivienda de transición"
+        },
+        "doubled_up": {
+          "label": "Con familiares o amigos"
+        },
+        "institution": {
+          "label": "Un hospital, una cárcel o un centro de tratamiento"
+        },
+        "own_housing": {
+          "label": "Mi propia vivienda",
+          "labelProxy": "Su propia vivienda"
+        },
+        "other": {
+          "label": "En otro lugar"
+        }
+      },
+      "easyRead": {
+        "wording": "¿Dónde durmió usted anoche? Elija la que más se parece a su caso.",
+        "wordingProxy": "¿Dónde durmió anoche esa persona? Elija la que más se parece a su caso.",
+        "helpText": "Esto es sobre anoche, no sobre esta noche.\nUn lugar que no está hecho para vivir cuenta.\nEs un carro o una camioneta.\nTambién es un cobertizo o un garaje.\nTambién es una bodega o un edificio vacío.\nTambién es un parque o una estación de tren.\nTambién es una estación de autobús.\nPasar la noche afuera cuenta como afuera.\nUn refugio seguro es un programa de pocas reglas.\nEs para quien viene de la calle.\nElija el motel solo si lo pagó un programa.\nTambién cuenta si lo pagó un grupo de ayuda.\nSi usted lo pagó, elija otro lugar.",
+        "helpTextProxy": "Esto es sobre anoche, no sobre esta noche.\nUn lugar que no está hecho para vivir cuenta.\nEs un carro o una camioneta.\nTambién es un cobertizo o un garaje.\nTambién es una bodega o un edificio vacío.\nTambién es un parque o una estación de tren.\nTambién es una estación de autobús.\nPasar la noche afuera cuenta como afuera.\nUn refugio seguro es un programa de pocas reglas.\nEs para quien viene de la calle.\nElija el motel solo si lo pagó un programa.\nTambién cuenta si lo pagó un grupo de ayuda.\nSi esa persona lo pagó, elija otro lugar.",
+        "options": {
+          "unsheltered": {
+            "label": "Afuera, en un carro o en un lugar que no es para vivir"
+          },
+          "safe_haven": {
+            "label": "Un refugio seguro para quien viene de la calle"
+          },
+          "motel_paid": {
+            "label": "Un motel u hotel que pagó un programa"
+          },
+          "institution": {
+            "label": "Un hospital, una cárcel o un lugar de tratamiento"
+          },
+          "own_housing": {
+            "label": "Mi propio lugar",
+            "labelProxy": "Su propio lugar"
+          }
+        }
+      }
+    },
+    "housing_trajectory": {
+      "itemVersion": "0.9.0",
+      "wording": "¿Dónde estaba usted justo antes de quedarse sin un lugar donde vivir?",
+      "wordingProxy": "¿Dónde estaba esa persona justo antes de quedarse sin un lugar donde vivir?",
+      "helpText": "Puede ser su propia casa, la casa de un amigo, un hospital o una cárcel. También puede ser un albergue o la calle, porque esto puede pasar más de una vez. Si ha pasado, piense en la vez más reciente. El próximo plan parte de esta respuesta.",
+      "helpTextProxy": "Puede ser la casa de esa persona, la casa de un amigo, un hospital o una cárcel. También puede ser un albergue o la calle, porque esto puede pasar más de una vez. Si ha pasado, piense en la vez más reciente. El próximo plan parte de esta respuesta.",
+      "options": {
+        "own_housing_eviction": {
+          "label": "Mi propia vivienda, y la perdí",
+          "labelProxy": "Su propia vivienda, y la perdió"
+        },
+        "doubled_up": {
+          "label": "Con familiares o amigos"
+        },
+        "institutional_discharge": {
+          "label": "Un hospital, una cárcel, un programa de tratamiento o un hogar de crianza"
+        },
+        "motel_hotel": {
+          "label": "Un motel u hotel"
+        },
+        "shelter_or_transitional": {
+          "label": "Un albergue de emergencia o un programa de vivienda de transición"
+        },
+        "unsheltered": {
+          "label": "Un carro, una tienda de campaña o afuera"
+        },
+        "other": {
+          "label": "En otro lugar"
+        }
+      },
+      "housedVariant": {
+        "wording": "¿Dónde se quedaba usted antes de mudarse al lugar donde está ahora?",
+        "wordingProxy": "¿Dónde se quedaba esa persona antes de mudarse al lugar donde está hoy?",
+        "helpText": "No importa hace cuánto tiempo fue. Puede ser un albergue, un carro o una casa propia que perdió. Su respuesta ayuda a planear sus próximos pasos y su apoyo. Si nombra un albergue o la calle, no se cuenta como tiempo sin un lugar donde vivir.",
+        "helpTextProxy": "No importa hace cuánto tiempo fue. Puede ser un albergue, un carro o una casa propia que esa persona perdió. Su respuesta ayuda a planear sus próximos pasos y su apoyo. Si se nombra un albergue o la calle, no se cuenta como tiempo sin un lugar donde vivir."
+      },
+      "easyRead": {
+        "wording": "Piense en cuando se quedó sin casa. ¿Dónde estaba usted antes?",
+        "wordingProxy": "Piense en cuando esa persona se quedó sin casa. ¿Dónde estaba antes?",
+        "helpText": "Puede ser su propia casa.\nPuede ser la casa de un amigo.\nPuede ser un hospital o una cárcel.\nTambién puede ser un albergue o la calle.\nEsto puede pasar más de una vez.\nSi pasó, piense en la última vez.\nEl próximo plan parte de esta respuesta.",
+        "helpTextProxy": "Puede ser la casa de esa persona.\nPuede ser la casa de un amigo.\nPuede ser un hospital o una cárcel.\nTambién puede ser un albergue o la calle.\nEsto puede pasar más de una vez.\nSi pasó, piense en la última vez.\nEl próximo plan parte de esta respuesta.",
+        "housedVariant": {
+          "wording": "¿Dónde se quedaba usted antes de este lugar?",
+          "wordingProxy": "¿Y antes de este lugar? ¿Dónde se quedaba esa persona?",
+          "helpText": "Es el lugar que usted dejó antes de este.\nNo importa hace cuánto tiempo fue.\nPuede ser un albergue o un carro.\nPuede ser una casa propia que perdió.\nEsto ayuda a armar su plan y su apoyo.\nPuede nombrar aquí un albergue.\nNo cuenta como tiempo sin un lugar donde vivir.",
+          "helpTextProxy": "Es el lugar que esa persona dejó antes de este.\nNo importa hace cuánto tiempo fue.\nPuede ser un albergue o un carro.\nPuede ser una casa propia que perdió.\nEsto ayuda a armar su plan y su apoyo.\nSe puede nombrar aquí un albergue.\nNo cuenta como tiempo sin un lugar donde vivir."
+        }
+      }
+    },
+    "months_since_permanent_housing": {
+      "itemVersion": "0.6.0",
+      "wording": "¿Como cuántos meses han pasado desde que usted tuvo un lugar fijo donde quedarse?",
+      "wordingProxy": "¿Como cuántos meses han pasado desde que esa persona tuvo un lugar fijo donde quedarse?",
+      "helpText": "Permanente es un lugar donde usted podía quedarse todo el tiempo que quisiera, con su nombre en el contrato o sin él. Cuenta cualquier lugar estable, aunque no fuera suyo. Un albergue, una cárcel o un programa de tratamiento no es un lugar permanente. Si nunca ha tenido uno, hay una opción para eso.",
+      "helpTextProxy": "Permanente es un lugar donde esa persona podía quedarse todo el tiempo que quisiera, con su nombre en el contrato o sin él. Cuenta cualquier lugar estable, aunque no fuera suyo. Un albergue, una cárcel o un programa de tratamiento no es un lugar permanente. Si nunca ha tenido uno, hay una opción para eso.",
+      "namedAnswers": {
+        "never": {
+          "label": "Nunca he tenido un lugar fijo donde quedarme",
+          "labelProxy": "Esa persona nunca ha tenido un lugar permanente"
+        }
+      },
+      "easyRead": {
+        "wording": "Piense en el último lugar fijo que usted tuvo. ¿Hace cuántos meses fue eso?",
+        "wordingProxy": "Piense en el último lugar fijo que esa persona tuvo. ¿Hace cuántos meses fue eso?",
+        "helpText": "Un lugar permanente es donde usted puede quedarse.\nSe puede quedar todo el tiempo que quiera.\nSu nombre no tiene que estar en el contrato.\nCuenta cualquier lugar estable.\nCuenta aunque no fuera suyo.\nUn albergue no es un lugar permanente.\nUna cárcel no lo es.\nUn programa de tratamiento no lo es.\nHay una opción si nunca tuvo uno.",
+        "helpTextProxy": "Un lugar permanente es donde esa persona puede quedarse.\nSe puede quedar todo el tiempo que quiera.\nSu nombre no tiene que estar en el contrato.\nCuenta cualquier lugar estable.\nCuenta aunque no fuera de ella.\nUn albergue no es un lugar permanente.\nUna cárcel no lo es.\nUn programa de tratamiento no lo es.\nHay una opción si nunca tuvo uno."
+      }
+    },
+    "episode_start": {
+      "itemVersion": "0.11.0",
+      "wording": "¿Como cuándo empezó usted a quedarse afuera, en un albergue de emergencia o en un lugar que no está hecho para vivir? Cuente desde que empezó esta vez.",
+      "wordingProxy": "¿Como cuándo empezó esa persona a quedarse afuera, en un albergue de emergencia o en un lugar que no está hecho para vivir? Cuente desde que empezó esta vez.",
+      "helpText": "Basta con un cálculo aproximado. Esto es sobre el tiempo más reciente, no el primero. Una estancia corta en una vivienda (menos de 7 noches) o en un centro (menos de 90 días) no hace que la cuenta empiece de nuevo. Un lugar que no está hecho para vivir es un carro, una camioneta, un cobertizo o un garaje. También es una bodega, un edificio abandonado, un parque o una estación de autobús o de tren. Un refugio seguro (safe haven) cuenta aquí. También cuenta un motel u hotel que pagó un programa o una organización. El tiempo en un programa de vivienda de transición no cuenta aquí.",
+      "namedAnswers": {
+        "never": {
+          "label": "Nunca me he quedado en ninguno de esos lugares",
+          "labelProxy": "Esa persona nunca se ha quedado en ninguno de esos lugares"
+        }
+      },
+      "housedVariant": {
+        "wording": "¿Como cuándo empezó usted a quedarse afuera, en un albergue de emergencia o en un lugar que no está hecho para vivir? Piense en la última vez que pasó.",
+        "wordingProxy": "¿Como cuándo empezó esa persona a quedarse afuera, en un albergue de emergencia o en un lugar que no está hecho para vivir? Piense en la última vez que pasó.",
+        "helpText": "Basta con un cálculo aproximado. Esto es sobre el más reciente de esos tiempos, no el primero. Una estancia corta en una vivienda (menos de 7 noches) o en un centro (menos de 90 días) no hizo que la cuenta empezara de nuevo. Un lugar que no está hecho para vivir es un carro, una camioneta, un cobertizo o un garaje. También es una bodega, un edificio abandonado, un parque o una estación de autobús o de tren. La regla de la situación crónica solo mira dónde se queda la persona ahora. Así que esta respuesta es historia para el plan, no parte de esa cuenta. Un refugio seguro (safe haven) cuenta aquí. También cuenta un motel u hotel que pagó un programa o una organización. El tiempo en un programa de vivienda de transición no cuenta aquí."
+      },
+      "easyRead": {
+        "wording": "¿Cuándo empezó usted a quedarse afuera o en un albergue? Piense en esta vez, no en la primera.",
+        "wordingProxy": "Piense en esa persona. ¿Cuándo empezó a quedarse afuera o en un albergue? Es esta vez, no la primera.",
+        "helpText": "Basta con un cálculo.\nEsto es sobre el tiempo más reciente.\nNo es sobre el primero.\nUna estancia corta en vivienda no lo reinicia.\nEso quiere decir menos de 7 noches.\nUna estancia corta en un centro no lo reinicia.\nEso quiere decir menos de 90 días.\nUn lugar que no está hecho para vivir cuenta.\nEs un carro o una camioneta.\nTambién es un cobertizo o un garaje.\nTambién es una bodega o un edificio vacío.\nTambién es un parque o una estación de tren.\nTambién es una estación de autobús.\nUn refugio seguro cuenta.\nUn motel que pagó un programa cuenta.\nTambién cuenta si lo pagó un grupo de ayuda.\nEl tiempo en vivienda de transición no cuenta.",
+        "housedVariant": {
+          "wording": "¿Cuándo empezó usted a quedarse afuera o en un albergue? Piense en la última vez que pasó.",
+          "wordingProxy": "Piense en esa persona. ¿Cuándo empezó a quedarse afuera o en un albergue? Es sobre la última vez que pasó.",
+          "helpText": "Basta con un cálculo.\nEsto es sobre el más reciente de esos tiempos.\nNo es sobre el primero.\nUna estancia corta en vivienda no lo reinició.\nEso quiere decir menos de 7 noches.\nUna estancia corta en un centro no lo reinició.\nEso quiere decir menos de 90 días.\nUn lugar que no está hecho para vivir cuenta.\nEs un carro o una camioneta.\nTambién es un cobertizo o un garaje.\nTambién es una bodega o un edificio vacío.\nTambién es un parque o una estación de tren.\nTambién es una estación de autobús.\nUn refugio seguro cuenta.\nUn motel que pagó un programa cuenta.\nTambién cuenta si lo pagó un grupo de ayuda.\nEl tiempo en vivienda de transición no cuenta.\nEs la regla de la situación crónica.\nLa regla mira dónde vive usted ahora.\nPor eso esta respuesta es historia para el plan.\nNo es parte de esa cuenta.",
+          "helpTextProxy": "Basta con un cálculo.\nEsto es sobre el más reciente de esos tiempos.\nNo es sobre el primero.\nUna estancia corta en vivienda no lo reinició.\nEso quiere decir menos de 7 noches.\nUna estancia corta en un centro no lo reinició.\nEso quiere decir menos de 90 días.\nUn lugar que no está hecho para vivir cuenta.\nEs un carro o una camioneta.\nTambién es un cobertizo o un garaje.\nTambién es una bodega o un edificio vacío.\nTambién es un parque o una estación de tren.\nTambién es una estación de autobús.\nUn refugio seguro cuenta.\nUn motel que pagó un programa cuenta.\nTambién cuenta si lo pagó un grupo de ayuda.\nEl tiempo en vivienda de transición no cuenta.\nEs la regla de la situación crónica.\nLa regla mira dónde vive esa persona ahora.\nPor eso esta respuesta es historia para el plan.\nNo es parte de esa cuenta."
+        }
+      }
+    },
+    "occasions_3yr": {
+      "itemVersion": "0.12.0",
+      "wording": "Piense en los últimos tres años. ¿Cuántas veces distintas se ha quedado usted afuera, en un albergue de emergencia o en un lugar que no está hecho para vivir? Cuente ahora como una de esas veces.",
+      "wordingProxy": "Piense en los últimos tres años. ¿Cuántas veces distintas se ha quedado esa persona afuera, en un albergue de emergencia o en un lugar que no está hecho para vivir? Cuente ahora como una de esas veces.",
+      "helpText": "El tiempo con familiares o amigos no cuenta aquí. Dos veces son distintas cuando hubo 7 noches o más en vivienda entre ellas. Pasar de un albergue o campamento a otro sigue siendo la misma vez. Un lugar que no está hecho para vivir es un carro, una camioneta, un cobertizo o un garaje. También es una bodega, un edificio abandonado, un parque o una estación de autobús o de tren. Un refugio seguro (safe haven) cuenta aquí. También cuenta un motel u hotel que pagó un programa o una organización. El tiempo en un programa de vivienda de transición no cuenta aquí. Una estancia corta en la cárcel, en un hospital o en un centro de tratamiento no empieza una vez nueva. Eso vale cuando la estancia fue de menos de 90 días, y el tiempo justo antes fue afuera o en un albergue.",
+      "rangeHint": "Esto pregunta por los últimos 3 años",
+      "housedVariant": {
+        "wording": "Piense en los últimos tres años. ¿Cuántas veces distintas se quedó usted afuera, en un albergue de emergencia o en un lugar que no está hecho para vivir, si es que pasó? 0 es una respuesta normal.",
+        "wordingProxy": "Piense en los últimos tres años. ¿Cuántas veces distintas se quedó esa persona afuera, en un albergue de emergencia o en un lugar que no está hecho para vivir, si es que pasó? 0 es una respuesta normal.",
+        "helpText": "El lugar donde usted está ahora no cuenta. El tiempo con familiares o amigos, o en una vivienda propia, no se cuenta aquí. Dos veces son distintas cuando hubo 7 noches o más en vivienda entre ellas. Pasar de un albergue o campamento a otro sigue siendo la misma vez. Un lugar que no está hecho para vivir es un carro, una camioneta, un cobertizo o un garaje. También es una bodega, un edificio abandonado, un parque o una estación de autobús o de tren. Un refugio seguro (safe haven) cuenta aquí. También cuenta un motel u hotel que pagó un programa o una organización. El tiempo en un programa de vivienda de transición no cuenta aquí. Una estancia corta en la cárcel, en un hospital o en un centro de tratamiento no empieza una vez nueva. Eso vale cuando la estancia fue de menos de 90 días, y el tiempo justo antes fue afuera o en un albergue.",
+        "helpTextProxy": "El lugar donde esa persona está ahora no cuenta. El tiempo con familiares o amigos, o en una vivienda propia, no se cuenta aquí. Dos veces son distintas cuando hubo 7 noches o más en vivienda entre ellas. Pasar de un albergue o campamento a otro sigue siendo la misma vez. Un lugar que no está hecho para vivir es un carro, una camioneta, un cobertizo o un garaje. También es una bodega, un edificio abandonado, un parque o una estación de autobús o de tren. Un refugio seguro (safe haven) cuenta aquí. También cuenta un motel u hotel que pagó un programa o una organización. El tiempo en un programa de vivienda de transición no cuenta aquí. Una estancia corta en la cárcel, en un hospital o en un centro de tratamiento no empieza una vez nueva. Eso vale cuando la estancia fue de menos de 90 días, y el tiempo justo antes fue afuera o en un albergue."
+      },
+      "easyRead": {
+        "wording": "Piense en los últimos 3 años. ¿Cuántas veces distintas se quedó usted afuera? El tiempo en un albergue cuenta. Cuente el tiempo de ahora como una vez.",
+        "wordingProxy": "Piense en los últimos 3 años. ¿Cuántas veces distintas se quedó esa persona afuera? El tiempo en un albergue cuenta. Cuente el tiempo de ahora como una vez.",
+        "helpText": "El tiempo con familiares o amigos no cuenta.\nDos veces son distintas si hubo vivienda entre ellas.\nEso quiere decir 7 noches o más.\nPasar de un albergue a otro es la misma vez.\nUn campamento cuenta igual.\nUn lugar que no está hecho para vivir cuenta.\nEs un carro o una camioneta.\nTambién es un cobertizo o un garaje.\nTambién es una bodega o un edificio vacío.\nTambién es un parque o una estación de tren.\nTambién es una estación de autobús.\nUn refugio seguro cuenta.\nUn motel que pagó un programa cuenta.\nTambién cuenta si lo pagó un grupo de ayuda.\nEl tiempo en vivienda de transición no cuenta.\nUna estancia corta en la cárcel no empieza otra vez.\nUn hospital o un centro de tratamiento es igual.\nEso vale si la estancia fue menos de 90 días.\nTambién vale si antes usted estaba afuera.",
+        "helpTextProxy": "El tiempo con familiares o amigos no cuenta.\nDos veces son distintas si hubo vivienda entre ellas.\nEso quiere decir 7 noches o más.\nPasar de un albergue a otro es la misma vez.\nUn campamento cuenta igual.\nUn lugar que no está hecho para vivir cuenta.\nEs un carro o una camioneta.\nTambién es un cobertizo o un garaje.\nTambién es una bodega o un edificio vacío.\nTambién es un parque o una estación de tren.\nTambién es una estación de autobús.\nUn refugio seguro cuenta.\nUn motel que pagó un programa cuenta.\nTambién cuenta si lo pagó un grupo de ayuda.\nEl tiempo en vivienda de transición no cuenta.\nUna estancia corta en la cárcel no empieza otra vez.\nUn hospital o un centro de tratamiento es igual.\nEso vale si la estancia fue menos de 90 días.\nTambién vale si antes esa persona estaba afuera.",
+        "housedVariant": {
+          "wording": "Piense en los últimos 3 años. ¿Cuántas veces distintas se quedó usted afuera? El tiempo en un albergue cuenta. 0 es una respuesta normal.",
+          "wordingProxy": "Piense en los últimos 3 años. ¿Cuántas veces distintas se quedó esa persona afuera? El tiempo en un albergue cuenta. 0 es una respuesta normal.",
+          "helpText": "El lugar donde usted está ahora no cuenta.\nEl tiempo con familiares o amigos no cuenta.\nEl tiempo en su propia vivienda no cuenta.\nDos veces son distintas si hubo vivienda entre ellas.\nEso quiere decir 7 noches o más.\nPasar de un albergue a otro es la misma vez.\nUn campamento cuenta igual.\nUn lugar que no está hecho para vivir cuenta.\nEs un carro o una camioneta.\nTambién es un cobertizo o un garaje.\nTambién es una bodega o un edificio vacío.\nTambién es un parque o una estación de tren.\nTambién es una estación de autobús.\nUn refugio seguro cuenta.\nUn motel que pagó un programa cuenta.\nTambién cuenta si lo pagó un grupo de ayuda.\nEl tiempo en vivienda de transición no cuenta.\nUna estancia corta en la cárcel no empieza otra vez.\nUn hospital o un centro de tratamiento es igual.\nEso vale si la estancia fue menos de 90 días.\nTambién vale si antes usted estaba afuera.",
+          "helpTextProxy": "El lugar donde esa persona está hoy no cuenta.\nEl tiempo con familiares o amigos no cuenta.\nEl tiempo en su propia vivienda no cuenta.\nDos veces son distintas si hubo vivienda entre ellas.\nEso quiere decir 7 noches o más.\nPasar de un albergue a otro es la misma vez.\nUn campamento cuenta igual.\nUn lugar que no está hecho para vivir cuenta.\nEs un carro o una camioneta.\nTambién es un cobertizo o un garaje.\nTambién es una bodega o un edificio vacío.\nTambién es un parque o una estación de tren.\nTambién es una estación de autobús.\nUn refugio seguro cuenta.\nUn motel que pagó un programa cuenta.\nTambién cuenta si lo pagó un grupo de ayuda.\nEl tiempo en vivienda de transición no cuenta.\nUna estancia corta en la cárcel no empieza otra vez.\nUn hospital o un centro de tratamiento es igual.\nEso vale si la estancia fue menos de 90 días.\nTambién vale si antes esa persona estaba afuera."
+        }
+      }
+    },
+    "months_homeless_3yr": {
+      "itemVersion": "0.12.0",
+      "wording": "Piense en los últimos tres años. ¿Como cuántos meses en total se ha quedado usted afuera, en un albergue de emergencia o en un lugar que no está hecho para vivir?",
+      "wordingProxy": "Piense en los últimos tres años. ¿Como cuántos meses en total se ha quedado esa persona afuera, en un albergue de emergencia o en un lugar que no está hecho para vivir?",
+      "helpText": "Las tres preguntas de tiempo sí se traslapan, y cada una hace falta. La regla de HUD para la situación crónica (24 CFR 578.3) es una cuenta de tres cosas. Suma cuándo empezó la vez más reciente, cuántas veces distintas ha habido y cuántos meses dan en total. Parte de un mes cuenta como un mes entero. El tiempo con familiares o amigos no cuenta aquí. Un lugar que no está hecho para vivir es un carro, una camioneta, un cobertizo o un garaje. También es una bodega, un edificio abandonado, un parque o una estación de autobús o de tren. Un refugio seguro (safe haven) cuenta aquí. También cuenta un motel u hotel que pagó un programa o una organización. El tiempo en un programa de vivienda de transición no cuenta aquí. Una estancia corta en la cárcel, en un hospital o en un centro de tratamiento también cuenta. Cuenta si la estancia fue de menos de 90 días, y si el tiempo justo antes fue afuera o en un albergue. Una estancia que sigue ahora mismo no hace falta contarla aquí. Si no se sabe el número exacto, hay una opción para eso.",
+      "rangeHint": "Esto pregunta por los últimos 3 años, así que el máximo es 36",
+      "namedAnswers": {
+        "more_than_12": {
+          "label": "Más de un año, no sé cuántos meses",
+          "labelProxy": "Más de un año, esa persona no sabe cuántos meses"
+        }
+      },
+      "housedVariant": {
+        "wording": "Piense en los últimos tres años. ¿Como cuántos meses en total se quedó usted afuera, en un albergue de emergencia o en un lugar que no está hecho para vivir? 0 es una respuesta normal.",
+        "wordingProxy": "Piense en los últimos tres años. ¿Como cuántos meses en total se quedó esa persona afuera, en un albergue de emergencia o en un lugar que no está hecho para vivir? 0 es una respuesta normal.",
+        "helpText": "Estas preguntas se traslapan, y cada una hace falta. La regla de HUD para la situación crónica (24 CFR 578.3) es una cuenta de dos cosas. Suma cuántas veces distintas ha habido y cuántos meses dan en total. Parte de un mes cuenta como un mes entero. El tiempo con familiares o amigos, o en su propia vivienda, no cuenta aquí. Un lugar que no está hecho para vivir es un carro, una camioneta, un cobertizo o un garaje. También es una bodega, un edificio abandonado, un parque o una estación de autobús o de tren. Un refugio seguro (safe haven) cuenta aquí. También cuenta un motel u hotel que pagó un programa o una organización. El tiempo en un programa de vivienda de transición no cuenta aquí. Una estancia corta en la cárcel, en un hospital o en un centro de tratamiento también cuenta. Cuenta si la estancia fue de menos de 90 días, y si el tiempo justo antes fue afuera o en un albergue. Una estancia que sigue ahora mismo no hace falta contarla aquí. Si no se sabe el número exacto, hay una opción para eso.",
+        "helpTextProxy": "Estas preguntas se traslapan, y cada una hace falta. La regla de HUD para la situación crónica (24 CFR 578.3) es una cuenta de dos cosas. Suma cuántas veces distintas ha habido y cuántos meses dan en total. Parte de un mes cuenta como un mes entero. El tiempo con familiares o amigos, o en la vivienda propia de esa persona, no cuenta aquí. Un lugar que no está hecho para vivir es un carro, una camioneta, un cobertizo o un garaje. También es una bodega, un edificio abandonado, un parque o una estación de autobús o de tren. Un refugio seguro (safe haven) cuenta aquí. También cuenta un motel u hotel que pagó un programa o una organización. El tiempo en un programa de vivienda de transición no cuenta aquí. Una estancia corta en la cárcel, en un hospital o en un centro de tratamiento también cuenta. Cuenta si la estancia fue de menos de 90 días, y si el tiempo justo antes fue afuera o en un albergue. Una estancia que sigue ahora mismo no hace falta contarla aquí. Si no se sabe el número exacto, hay una opción para eso."
+      },
+      "easyRead": {
+        "wording": "Piense en los últimos 3 años. Sume los meses que se quedó usted afuera. El tiempo en un albergue cuenta. ¿Como cuántos meses son?",
+        "wordingProxy": "Piense en los últimos 3 años. Sume los meses que se quedó esa persona afuera. El tiempo en un albergue cuenta. ¿Como cuántos meses son?",
+        "helpText": "Las 3 preguntas de tiempo se traslapan.\nCada una hace falta.\nLa regla de la situación crónica es 24 CFR 578.3.\nEs una cuenta de 3 cosas.\nCuándo empezó la vez más reciente.\nCuántas veces distintas ha habido.\nCuántos meses son en total.\nParte de un mes cuenta como un mes entero.\nEl tiempo con familiares o amigos no cuenta.\nUn lugar que no está hecho para vivir cuenta.\nEs un carro o una camioneta.\nTambién es un cobertizo o un garaje.\nTambién es una bodega o un edificio vacío.\nTambién es un parque o una estación de tren.\nTambién es una estación de autobús.\nUn refugio seguro cuenta.\nUn motel que pagó un programa cuenta.\nTambién cuenta si lo pagó un grupo de ayuda.\nEl tiempo en vivienda de transición no cuenta.\nUna estancia corta en la cárcel cuenta.\nUn hospital o un centro de tratamiento cuenta igual.\nCuenta si la estancia fue menos de 90 días.\nTambién cuenta si antes usted estaba afuera.\nUna estancia que sigue hoy no hace falta contarla.\nHay una opción si no se sabe el número.",
+        "helpTextProxy": "Las 3 preguntas de tiempo se traslapan.\nCada una hace falta.\nLa regla de la situación crónica es 24 CFR 578.3.\nEs una cuenta de 3 cosas.\nCuándo empezó la vez más reciente.\nCuántas veces distintas ha habido.\nCuántos meses son en total.\nParte de un mes cuenta como un mes entero.\nEl tiempo con familiares o amigos no cuenta.\nUn lugar que no está hecho para vivir cuenta.\nEs un carro o una camioneta.\nTambién es un cobertizo o un garaje.\nTambién es una bodega o un edificio vacío.\nTambién es un parque o una estación de tren.\nTambién es una estación de autobús.\nUn refugio seguro cuenta.\nUn motel que pagó un programa cuenta.\nTambién cuenta si lo pagó un grupo de ayuda.\nEl tiempo en vivienda de transición no cuenta.\nUna estancia corta en la cárcel cuenta.\nUn hospital o un centro de tratamiento cuenta igual.\nCuenta si la estancia fue menos de 90 días.\nTambién cuenta si antes esa persona estaba afuera.\nUna estancia que sigue hoy no hace falta contarla.\nHay una opción si no se sabe el número.",
+        "housedVariant": {
+          "wording": "Piense en los últimos 3 años. Sume los meses que se quedó usted afuera. El tiempo en un albergue cuenta. 0 es una respuesta normal.",
+          "wordingProxy": "Piense en los últimos 3 años. Sume los meses que se quedó esa persona afuera. El tiempo en un albergue cuenta. 0 es una respuesta normal.",
+          "helpText": "Estas preguntas se traslapan.\nCada una hace falta.\nLa regla de la situación crónica es 24 CFR 578.3.\nEs una cuenta de 2 cosas.\nCuántas veces distintas ha habido.\nCuántos meses son en total.\nParte de un mes cuenta como un mes entero.\nEl tiempo con familiares o amigos no cuenta.\nEl tiempo en su propia vivienda no cuenta.\nUn lugar que no está hecho para vivir cuenta.\nEs un carro o una camioneta.\nTambién es un cobertizo o un garaje.\nTambién es una bodega o un edificio vacío.\nTambién es un parque o una estación de tren.\nTambién es una estación de autobús.\nUn refugio seguro cuenta.\nUn motel que pagó un programa cuenta.\nTambién cuenta si lo pagó un grupo de ayuda.\nEl tiempo en vivienda de transición no cuenta.\nUna estancia corta en la cárcel cuenta.\nUn hospital o un centro de tratamiento cuenta igual.\nCuenta si la estancia fue menos de 90 días.\nTambién cuenta si antes usted estaba afuera.\nUna estancia que sigue hoy no hace falta contarla.\nHay una opción si no se sabe el número.",
+          "helpTextProxy": "Estas preguntas se traslapan.\nCada una hace falta.\nLa regla de la situación crónica es 24 CFR 578.3.\nEs una cuenta de 2 cosas.\nCuántas veces distintas ha habido.\nCuántos meses son en total.\nParte de un mes cuenta como un mes entero.\nEl tiempo con familiares o amigos no cuenta.\nEl tiempo en la vivienda propia no cuenta.\nUn lugar que no está hecho para vivir cuenta.\nEs un carro o una camioneta.\nTambién es un cobertizo o un garaje.\nTambién es una bodega o un edificio vacío.\nTambién es un parque o una estación de tren.\nTambién es una estación de autobús.\nUn refugio seguro cuenta.\nUn motel que pagó un programa cuenta.\nTambién cuenta si lo pagó un grupo de ayuda.\nEl tiempo en vivienda de transición no cuenta.\nUna estancia corta en la cárcel cuenta.\nUn hospital o un centro de tratamiento cuenta igual.\nCuenta si la estancia fue menos de 90 días.\nTambién cuenta si antes esa persona estaba afuera.\nUna estancia que sigue hoy no hace falta contarla.\nHay una opción si no se sabe el número."
+        }
+      }
+    },
+    "income_any": {
+      "itemVersion": "0.4.0",
+      "wording": "¿Le entra algo de dinero cada mes?",
+      "wordingProxy": "¿Le entra algo de dinero cada mes a esa persona?",
+      "helpText": "Cuenta de cualquier forma: una ayuda del gobierno, un trabajo, reciclar latas, la familia o personas que le ayudan. El dinero que llega unos meses y otros no también cuenta.",
+      "helpTextProxy": "Cuenta de cualquier forma: una ayuda del gobierno, un trabajo, reciclar latas, la familia o personas que ayudan a esa persona. El dinero que llega unos meses y otros no también cuenta.",
+      "options": {
+        "yes": {
+          "label": "Sí"
+        },
+        "no": {
+          "label": "No"
+        }
+      },
+      "easyRead": {
+        "wording": "¿Le entra algo de dinero cada mes?",
+        "wordingProxy": "¿Le entra algo de dinero cada mes a esa persona?",
+        "helpText": "Cuenta cualquier dinero.\nPuede ser una ayuda del gobierno.\nPuede ser un trabajo.\nPuede venir de la familia.\nPuede venir de quien le ayuda.\nEl dinero de reciclar latas cuenta.\nEl dinero de unos meses y otros no también cuenta.",
+        "helpTextProxy": "Cuenta cualquier dinero.\nPuede ser una ayuda del gobierno.\nPuede ser un trabajo.\nPuede venir de la familia.\nPuede venir de quien ayuda a esa persona.\nEl dinero de reciclar latas cuenta.\nEl dinero de unos meses y otros no también cuenta."
+      }
+    },
+    "housing_worked_before": {
+      "itemVersion": "0.5.0",
+      "wording": "¿Ha tenido usted alguna vez un lugar estable para quedarse por seis meses o más?",
+      "wordingProxy": "¿Ha tenido esa persona alguna vez un lugar estable para quedarse por seis meses o más?",
+      "helpText": "Cuenta cualquier lugar, aunque no fuera de usted. Crecer en un mismo lugar también cuenta. Esto es sobre lo que sí ha funcionado, no sobre lo que salió mal. Ayuda a planear el apoyo y nunca cambia la prioridad.",
+      "helpTextProxy": "Cuenta cualquier lugar, aunque no fuera de esa persona. Crecer en un mismo lugar también cuenta. Esto es sobre lo que sí ha funcionado, no sobre lo que salió mal. Ayuda a planear el apoyo y nunca cambia la prioridad.",
+      "options": {
+        "yes": {
+          "label": "Sí"
+        },
+        "no": {
+          "label": "No"
+        }
+      },
+      "easyRead": {
+        "wording": "¿Tuvo usted alguna vez un lugar estable por 6 meses?",
+        "wordingProxy": "Piense en esa persona. ¿Tuvo alguna vez un lugar estable por 6 meses?",
+        "helpText": "Cuenta cualquier lugar.\nCuenta aunque no fuera de usted.\nCrecer en un mismo lugar también cuenta.\nEsto pregunta por lo que sí ha funcionado.\nNo pregunta por lo que salió mal.\nAyuda a planear el apoyo.\nNunca cambia su lugar en la fila.",
+        "helpTextProxy": "Cuenta cualquier lugar.\nCuenta aunque no fuera de esa persona.\nCrecer en un mismo lugar también cuenta.\nEsto pregunta por lo que sí ha funcionado.\nNo pregunta por lo que salió mal.\nAyuda a planear el apoyo.\nNunca cambia su lugar en la fila."
+      }
+    },
+    "functional_support_need": {
+      "itemVersion": "0.7.0",
+      "wording": "Suponga que mañana tiene vivienda. ¿Le haría falta la ayuda de otra persona, una y otra vez, para no perderla?",
+      "wordingProxy": "Suponga que esa persona tiene vivienda mañana. ¿Le haría falta la ayuda de alguien más, una y otra vez, para no perderla?",
+      "helpText": "Cuenta la ayuda con lo que sea. Puede ser ayuda para manejar el dinero y las cuentas. Puede ser con las medicinas, con las citas, con la limpieza o con otra cosa. Es ayuda de una persona. El dinero de un programa no cuenta, y el dinero de la familia o de amigos tampoco cuenta.",
+      "options": {
+        "yes": {
+          "label": "Sí"
+        },
+        "no": {
+          "label": "No"
+        }
+      },
+      "easyRead": {
+        "wording": "Suponga que mañana usted tiene un lugar donde vivir. ¿Va a necesitar la ayuda de otra persona? ¿Va a ser una y otra vez?",
+        "wordingProxy": "Suponga que esa persona mañana tiene un lugar donde vivir. ¿Va a necesitar la ayuda de alguien más? ¿Va a ser una y otra vez?",
+        "helpText": "Cuenta la ayuda con lo que sea.\nPuede ser ayuda para manejar el dinero.\nPuede ser ayuda con las cuentas.\nPuede ser ayuda con las medicinas.\nPuede ser ayuda con las citas.\nPuede ser ayuda con la limpieza.\nEs ayuda de una persona.\nEl dinero de un programa no cuenta.\nEl dinero de la familia o de amigos tampoco cuenta."
+      }
+    },
+    "crisis_contacts_12mo": {
+      "itemVersion": "0.3.0",
+      "wording": "Piense en los últimos 12 meses. ¿Como cuántas veces ha ido usted a una sala de emergencias?",
+      "wordingProxy": "Piense en los últimos 12 meses. ¿Como cuántas veces ha ido esa persona a una sala de emergencias?",
+      "helpText": "Esto es la sala de emergencias de un hospital. Una clínica de urgencias o una clínica normal no cuenta. Cuenta cualquier motivo, y basta con un cálculo aproximado.",
+      "easyRead": {
+        "wording": "Piense en los últimos 12 meses. ¿Cuántas veces fue usted a la sala de emergencias?",
+        "wordingProxy": "Piense en los últimos 12 meses. ¿Cuántas veces fue esa persona a la sala de emergencias?",
+        "helpText": "Es la sala de emergencias de un hospital.\nUna clínica de urgencias no cuenta.\nUna clínica normal no cuenta.\nCuenta cualquier motivo.\nBasta con un cálculo."
+      }
+    },
+    "health_cold_injury": {
+      "itemVersion": "0.7.0",
+      "wording": "¿Alguna vez le hizo falta atención médica por no poder entrar en calor? La congelación o la hipotermia contarían.",
+      "wordingProxy": "¿Alguna vez le hizo falta a esa persona atención médica por no poder entrar en calor? La congelación o la hipotermia contarían.",
+      "helpText": "Las lesiones por frío son una de las señales más fuertes de que estar sin vivienda pone la vida en riesgo. Cuenta aunque usted no haya podido ver a un médico. Responder ayuda a dar con el apoyo del nivel correcto. Si prefiere no responder, elija “Prefiero no responder”.",
+      "helpTextProxy": "Las lesiones por frío son una de las señales más fuertes de que estar sin vivienda pone la vida en riesgo. Cuenta aunque esa persona no haya podido ver a un médico. Responder ayuda a dar con el apoyo del nivel correcto. Siempre está bien elegir “No sé” o “Prefiero no responder”.",
+      "options": {
+        "yes": {
+          "label": "Sí"
+        },
+        "no": {
+          "label": "No"
+        }
+      },
+      "easyRead": {
+        "wording": "¿Alguna vez le hizo falta un médico por el frío? La congelación cuenta. La hipotermia cuenta. Es sobre no entrar en calor.",
+        "wordingProxy": "Piense en esa persona. ¿Alguna vez le hizo falta un médico por el frío? La congelación cuenta. La hipotermia cuenta. Es sobre no entrar en calor.",
+        "helpText": "Las lesiones por frío son una señal fuerte.\nMuestran que estar sin vivienda pone la vida en riesgo.\nEsto es sobre no poder entrar en calor.\nCuenta aunque usted no haya visto a un médico.\nSu respuesta ayuda a dar con el apoyo correcto.\nUsted puede decir que no sabe.\nUsted puede decir que no quiere responder.",
+        "helpTextProxy": "Las lesiones por frío son una señal fuerte.\nMuestran que estar sin vivienda pone la vida en riesgo.\nEsto es sobre no poder entrar en calor.\nCuenta aunque esa persona no haya visto a un médico.\nSu respuesta ayuda a dar con el apoyo correcto.\nEsa persona puede decir que no sabe.\nTambién puede decir que no quiere responder."
+      }
+    },
+    "health_heat_injury": {
+      "itemVersion": "0.6.0",
+      "wording": "¿Alguna vez le hizo falta atención médica por no poder salir del calor? El golpe de calor o la falta de agua contarían.",
+      "wordingProxy": "¿Alguna vez le hizo falta a esa persona atención médica por no poder salir del calor? El golpe de calor o la falta de agua contarían.",
+      "helpText": "La enfermedad por calor, igual que la lesión por frío, es una señal fuerte de que estar sin vivienda pone la vida en riesgo. El humo de un incendio forestal, o el humo denso, también cuenta si por estar en él usted necesitó atención médica. Cuenta aunque no haya podido ver a un médico. Responder ayuda a dar con el apoyo del nivel correcto. Si prefiere no responder, elija “Prefiero no responder”.",
+      "helpTextProxy": "La enfermedad por calor, igual que la lesión por frío, es una señal fuerte de que estar sin vivienda pone la vida en riesgo. El humo de un incendio forestal, o el humo denso, también cuenta si por estar en él esa persona necesitó atención médica. Cuenta aunque no haya podido ver a un médico. Responder ayuda a dar con el apoyo del nivel correcto. Siempre está bien elegir “No sé” o “Prefiero no responder”.",
+      "options": {
+        "yes": {
+          "label": "Sí"
+        },
+        "no": {
+          "label": "No"
+        }
+      },
+      "easyRead": {
+        "wording": "¿Alguna vez le hizo falta un médico por el calor? El golpe de calor cuenta. La falta de agua cuenta.",
+        "wordingProxy": "Piense en esa persona. ¿Alguna vez le hizo falta un médico por el calor? El golpe de calor cuenta. La falta de agua cuenta.",
+        "helpText": "La enfermedad por calor es una señal fuerte.\nMuestra que estar sin vivienda pone la vida en riesgo.\nLa lesión por frío es una señal igual de fuerte.\nEsto es sobre no poder salir del calor.\nEl humo denso también cuenta.\nEl humo de un incendio cuenta.\nCuenta si por el humo usted necesitó un médico.\nCuenta aunque no haya visto a un médico.\nSu respuesta ayuda a dar con el apoyo correcto.\nUsted puede decir que no sabe.\nUsted puede decir que no quiere responder.",
+        "helpTextProxy": "La enfermedad por calor es una señal fuerte.\nMuestra que estar sin vivienda pone la vida en riesgo.\nLa lesión por frío es una señal igual de fuerte.\nEsto es sobre no poder salir del calor.\nEl humo denso también cuenta.\nEl humo de un incendio cuenta.\nCuenta si por el humo esa persona necesitó un médico.\nCuenta aunque no haya visto a un médico.\nSu respuesta ayuda a dar con el apoyo correcto.\nEsa persona puede decir que no sabe.\nTambién puede decir que no quiere responder."
+      }
+    },
+    "health_overdose_year": {
+      "itemVersion": "0.8.0",
+      "wording": "Piense en los últimos 12 meses. ¿Ha tenido usted una sobredosis? Cuente también si alguien le puso Narcan, o llamó al 911 por su consumo de alcohol o de drogas.",
+      "wordingProxy": "Piense en los últimos 12 meses. ¿Ha tenido esa persona una sobredosis? Cuente también si alguien le puso Narcan, o llamó al 911 por su consumo de alcohol o de drogas.",
+      "helpText": "Esto es solo para dar con el apoyo correcto. Nunca bloquea ninguna opción de vivienda. El tratamiento nunca es obligatorio. Si no quiere responder, elija “Prefiero no responder”.",
+      "helpTextProxy": "Esto es solo para dar con el apoyo correcto. Nunca bloquea ninguna opción de vivienda, y el tratamiento nunca es obligatorio. Siempre está bien elegir “No sé” o “Prefiero no responder”.",
+      "options": {
+        "yes": {
+          "label": "Sí"
+        },
+        "no": {
+          "label": "No"
+        }
+      },
+      "easyRead": {
+        "wording": "Piense en los últimos 12 meses. ¿Tuvo usted una sobredosis? ¿Alguien le puso Narcan? ¿Alguien llamó al 911 por el alcohol o las drogas?",
+        "wordingProxy": "Piense en los últimos 12 meses. ¿Tuvo esa persona una sobredosis? ¿Alguien le puso Narcan? ¿Alguien llamó al 911 por el alcohol o las drogas?",
+        "helpText": "Esto es solo para dar con el apoyo correcto.\nNunca bloquea ninguna opción de vivienda.\nEl tratamiento nunca es un requisito.\nNada de esto se usa en su contra.\nUsted puede decir que no sabe.\nUsted puede decir que no quiere responder.",
+        "helpTextProxy": "Esto es solo para dar con el apoyo correcto.\nNunca bloquea ninguna opción de vivienda.\nEl tratamiento nunca es un requisito.\nNada de esto se usa en su contra.\nEsa persona puede decir que no sabe.\nTambién puede decir que no quiere responder."
+      }
+    },
+    "health_suicide_attempt_year": {
+      "itemVersion": "0.5.0",
+      "wording": "¿Ha intentado usted quitarse la vida en los últimos 12 meses?",
+      "wordingProxy": "Piense en los últimos 12 meses. Hasta donde usted sabe, ¿esa persona ha intentado quitarse la vida?",
+      "helpText": "Si tiene pensamientos así ahora mismo, puede llamar o mandar un mensaje al 988 a cualquier hora. Alguien le va a escuchar. Su respuesta ayuda a dar con el apoyo correcto y nunca cuenta en su contra. Si prefiere no responder, elija “Prefiero no responder”.",
+      "helpTextProxy": "Si esa persona tiene pensamientos así ahora mismo, puede llamar o mandar un mensaje al 988 a cualquier hora. Alguien la va a escuchar. Su respuesta ayuda a dar con el apoyo correcto y nunca cuenta en su contra. Siempre está bien elegir “No sé” o “Prefiero no responder”.",
+      "options": {
+        "yes": {
+          "label": "Sí"
+        },
+        "no": {
+          "label": "No"
+        }
+      },
+      "easyRead": {
+        "wording": "Piense en los últimos 12 meses. ¿Ha tratado usted de quitarse la vida?",
+        "wordingProxy": "Piense en los últimos 12 meses. ¿Esa persona ha tratado de quitarse la vida? Diga lo que usted sepa.",
+        "helpText": "Puede llamar al 988 a cualquier hora.\nTambién puede mandar un mensaje.\nAlguien le va a escuchar.\nSu respuesta ayuda a dar con el apoyo.\nNunca cuenta en su contra.\nUsted puede decir que no quiere responder.",
+        "helpTextProxy": "Esa persona puede llamar al 988 a cualquier hora.\nTambién puede mandar un mensaje.\nAlguien la va a escuchar.\nSu respuesta ayuda a dar con el apoyo.\nNunca cuenta en su contra.\nEsa persona puede decir que no quiere responder."
+      }
+    },
+    "barrier_missing_id": {
+      "itemVersion": "0.6.0",
+      "wording": "¿Tiene usted su ID y los papeles que dicen quién es? Si no, ¿los podría conseguir en unos días?",
+      "wordingProxy": "¿Tiene esa persona su ID y los papeles que dicen quién es? Si no, ¿los podría conseguir en unos días?",
+      "helpText": "El ID puede ser una tarjeta del estado o licencia de manejar, un acta de nacimiento o la tarjeta del Seguro Social. Diga que no si para conseguirlos tendría que pagar, hacer un viaje o pedirlos a una oficina lejana. Tener algunos, pero no todos, también es un no. Se puede ofrecer ayuda para recuperar papeles. Nunca es obligatorio.",
+      "options": {
+        "yes": {
+          "label": "Sí"
+        },
+        "no": {
+          "label": "No"
+        }
+      },
+      "easyRead": {
+        "wording": "¿Tiene usted su ID y sus papeles? Si no, ¿los podría conseguir en unos días?",
+        "wordingProxy": "¿Tiene esa persona su ID y sus papeles? Si no, ¿los podría conseguir en unos días?",
+        "helpText": "El ID puede ser una tarjeta del estado.\nTambién puede ser una licencia de manejar.\nTambién puede ser un acta de nacimiento.\nTambién puede ser la tarjeta del Seguro Social.\nDiga que no si conseguirlos cuesta dinero.\nDiga que no si tiene que hacer un viaje.\nDiga que no si la oficina queda lejos.\nTener algunos, pero no todos, también es un no.\nSe puede ofrecer ayuda para sacar papeles.\nNunca hace falta.",
+        "helpTextProxy": "El ID puede ser una tarjeta del estado.\nTambién puede ser una licencia de manejar.\nTambién puede ser un acta de nacimiento.\nTambién puede ser la tarjeta del Seguro Social.\nDiga que no si conseguirlos cuesta dinero.\nDiga que no si hay que hacer un viaje.\nDiga que no si la oficina queda lejos.\nTener algunos, pero no todos, también es un no.\nSe puede ofrecer ayuda para sacar papeles.\nNunca hace falta."
+      }
+    },
+    "pets_any": {
+      "itemVersion": "0.3.0",
+      "wording": "¿Tiene usted mascotas u otros animales que viven con usted?",
+      "wordingProxy": "¿Tiene esa persona mascotas u otros animales que viven con ella?",
+      "helpText": "Uno o más, de cualquier tipo. Un animal de servicio o un animal de apoyo emocional cuenta aquí. Un animal que por ahora está con otra persona también cuenta. Las mascotas nunca cambian su lugar en la fila ni ningún resultado aquí. Saberlo ayuda a buscar vivienda que sirva para usted y sus animales.",
+      "helpTextProxy": "Uno o más, de cualquier tipo. Un animal de servicio o un animal de apoyo emocional cuenta aquí. Un animal que por ahora está con otra persona también cuenta. Las mascotas nunca cambian su lugar en la fila ni ningún resultado aquí. Saberlo ayuda a buscar vivienda que sirva para esa persona y sus animales.",
+      "options": {
+        "yes": {
+          "label": "Sí"
+        },
+        "no": {
+          "label": "No"
+        }
+      },
+      "easyRead": {
+        "wording": "¿Tiene usted mascotas? ¿Hay animales que viven con usted? Un perro o un gato cuenta.",
+        "wordingProxy": "¿Tiene esa persona mascotas? ¿Hay animales que viven con ella? Un perro o un gato cuenta.",
+        "helpText": "Cuenta si tiene un animal.\nCuenta si tiene más de uno.\nCuenta un animal de cualquier tipo.\nUn animal de servicio cuenta.\nUn animal de apoyo emocional cuenta.\nCuenta un animal que hoy está con otra persona.\nUn animal nunca cambia su lugar en la fila.\nUn animal nunca cambia lo que sale aquí.\nSaberlo ayuda a buscar un lugar que sirva para usted.",
+        "helpTextProxy": "Cuenta si tiene un animal.\nCuenta si tiene más de uno.\nCuenta un animal de cualquier tipo.\nUn animal de servicio cuenta.\nUn animal de apoyo emocional cuenta.\nCuenta un animal que hoy está con otra persona.\nUn animal nunca cambia su lugar en la fila.\nUn animal nunca cambia lo que sale aquí.\nSaberlo ayuda a buscar un lugar que le sirva."
+      }
+    },
+    "pet_paperwork": {
+      "itemVersion": "0.7.0",
+      "wording": "¿Tiene usted una carta para sus animales?",
+      "wordingProxy": "¿Hay una carta para los animales de esa persona?",
+      "helpText": "Puede ser una carta para un animal de servicio, o una para un animal de apoyo emocional. Los registros del veterinario o una licencia no son lo mismo. Si no hay carta, se puede ofrecer ayuda para conseguirla. Nunca es obligatorio, y no hay respuesta incorrecta. Un animal de servicio está entrenado para hacer una tarea específica. Un animal de servicio no necesita carta, pero puede tenerla. Un animal de apoyo emocional no tiene que estar entrenado. Cualquier profesional de salud con licencia que le atienda puede escribir esa carta. Diga a quien hace la evaluación qué tipo de animales tiene, y cuántos. Eso ayuda en la búsqueda de vivienda.",
+      "helpTextProxy": "Puede ser una carta para un animal de servicio, o una para un animal de apoyo emocional. Los registros del veterinario o una licencia no son lo mismo. Si no hay carta, se puede ofrecer ayuda para conseguirla. Nunca es obligatorio, y no hay respuesta incorrecta. Un animal de servicio está entrenado para hacer una tarea. Un animal de servicio no necesita carta, pero puede tenerla. Un animal de apoyo emocional no tiene que estar entrenado. Cualquier profesional de salud con licencia que la atienda puede escribir esa carta. Ayuda decir qué animales tiene, y cuántos. Así es más fácil buscar vivienda.",
+      "helpTextSelf": "Puede ser una carta para un animal de servicio, o una para un animal de apoyo emocional. Los registros del veterinario o una licencia no son lo mismo. Si no hay carta, se puede ofrecer ayuda para conseguirla. Nunca es obligatorio, y no hay respuesta incorrecta. Un animal de servicio está entrenado para hacer una tarea específica. Un animal de servicio no necesita carta, pero puede tenerla. Un animal de apoyo emocional no tiene que estar entrenado. Cualquier profesional de salud con licencia que le atienda puede escribir esa carta. Vale la pena decir en la oficina de ayuda con la vivienda qué tipo de animales tiene, y cuántos. Eso ayuda en la búsqueda.",
+      "options": {
+        "yes": {
+          "label": "Sí"
+        },
+        "no": {
+          "label": "No"
+        }
+      },
+      "easyRead": {
+        "wording": "¿Hay una carta para sus animales? Un sí o un no está bien.",
+        "wordingProxy": "¿Hay una carta para los animales de esa persona? Un sí o un no está bien.",
+        "helpText": "Puede ser una carta para un animal de servicio.\nTambién puede ser para un animal de apoyo emocional.\nLos registros del animal no son la carta.\nUna licencia no es la carta.\nSi no hay carta, se puede pedir ayuda.\nNunca hace falta.\nUn sí o un no está bien.\nNo hay una respuesta buena ni una mala.\nUn animal de servicio está entrenado para una tarea.\nUn animal de servicio no necesita carta.\nUn animal de apoyo emocional no tiene que estarlo.\nLa puede escribir alguien de salud que le atiende.\nDiga qué tipo de animales tiene.\nDiga cuántos son.\nEso ayuda a buscar un lugar donde vivir.",
+        "helpTextProxy": "Puede ser una carta para un animal de servicio.\nTambién puede ser para un animal de apoyo emocional.\nLos registros del animal no son la carta.\nUna licencia no es la carta.\nSi no hay carta, se puede pedir ayuda.\nNunca hace falta.\nUn sí o un no está bien.\nNo hay una respuesta buena ni una mala.\nUn animal de servicio está entrenado para una tarea.\nUn animal de servicio no necesita carta.\nUn animal de apoyo emocional no tiene que estarlo.\nLa puede escribir alguien de salud que le atiende.\nAnote qué tipo de animales tiene.\nAnote cuántos son.\nEso ayuda a buscar un lugar donde vivir."
+      }
+    },
+    "military_service": {
+      "itemVersion": "0.5.0",
+      "wording": "¿Ha estado usted, o alguien de su hogar, en las fuerzas armadas de Estados Unidos? Ir al entrenamiento básico también cuenta.",
+      "wordingProxy": "¿Ha estado esa persona, o alguien de su hogar, en las fuerzas armadas de Estados Unidos? Ir al entrenamiento básico también cuenta.",
+      "helpText": "La Guardia Nacional y la Reserva cuentan. Cuenta cualquier tiempo de servicio, y cualquier tipo de baja.",
+      "options": {
+        "yes": {
+          "label": "Sí"
+        },
+        "no": {
+          "label": "No"
+        }
+      },
+      "easyRead": {
+        "wording": "¿Ha estado usted en las fuerzas armadas de Estados Unidos? ¿Alguien de su hogar? Ir al entrenamiento básico cuenta.",
+        "wordingProxy": "¿Ha estado esa persona en las fuerzas armadas de Estados Unidos? ¿Alguien de su hogar? Ir al entrenamiento básico cuenta.",
+        "helpText": "La Guardia Nacional cuenta.\nLa Reserva cuenta.\nCuenta cualquier tiempo de servicio.\nCuenta cualquier tipo de baja."
+      }
+    },
+    "barrier_active_eviction": {
+      "itemVersion": "0.3.0",
+      "wording": "¿Hay un caso de desalojo contra usted, o un juez ya decidió uno?",
+      "wordingProxy": "¿Hay un caso de desalojo contra esa persona, o un juez ya decidió uno?",
+      "helpText": "Esto es un caso presentado en la corte. Una carta o un aviso del dueño no es un caso de corte. Un caso viejo que terminó hace años no cuenta.",
+      "options": {
+        "yes": {
+          "label": "Sí"
+        },
+        "no": {
+          "label": "No"
+        }
+      },
+      "easyRead": {
+        "wording": "¿Hay un caso de desalojo en la corte contra usted? ¿O un juez ya decidió uno?",
+        "wordingProxy": "Piense en esa persona. ¿Hay un caso de desalojo en la corte? ¿O un juez ya decidió uno?",
+        "helpText": "Es un caso puesto en la corte.\nUna carta del dueño no es un caso.\nUn aviso del dueño tampoco lo es.\nUn caso viejo de hace años no cuenta."
+      }
+    },
+    "disabling_condition": {
+      "itemVersion": "0.3.0",
+      "wording": "¿Tiene usted una condición de largo plazo que le hace más difícil vivir por su cuenta? No necesita decir cuál es.",
+      "wordingProxy": "¿Tiene esa persona una condición de largo plazo que le hace más difícil vivir por su cuenta? No hace falta decir cuál es.",
+      "helpText": "Puede ser un problema de salud física, un problema de salud mental, una discapacidad o un problema con el alcohol o las drogas. Cuenta si se espera que dure mucho tiempo. Cuenta aunque usted la esté llevando bien ahora mismo. Sigue sin ser necesario decir cuál es.",
+      "helpTextProxy": "Puede ser un problema de salud física, un problema de salud mental, una discapacidad o un problema con el alcohol o las drogas. Cuenta si se espera que dure mucho tiempo. Cuenta aunque esa persona la esté llevando bien ahora mismo. Sigue sin hacer falta decir cuál es.",
+      "options": {
+        "yes": {
+          "label": "Sí"
+        },
+        "no": {
+          "label": "No"
+        }
+      },
+      "easyRead": {
+        "wording": "¿Tiene usted una condición que dura mucho tiempo? ¿Le hace más difícil vivir por su cuenta? No tiene que decir cuál es.",
+        "wordingProxy": "¿Tiene esa persona una condición que dura mucho tiempo? ¿Le hace más difícil vivir por su cuenta? No hace falta decir cuál es.",
+        "helpText": "Puede ser un problema de salud física.\nPuede ser un problema de salud mental.\nPuede ser una discapacidad.\nPuede ser un problema con el alcohol o las drogas.\nCuenta si va a durar mucho tiempo.\nCuenta aunque hoy usted la lleve bien.\nSigue sin ser necesario decir cuál es.",
+        "helpTextProxy": "Puede ser un problema de salud física.\nPuede ser un problema de salud mental.\nPuede ser una discapacidad.\nPuede ser un problema con el alcohol o las drogas.\nCuenta si va a durar mucho tiempo.\nCuenta aunque hoy esa persona la lleve bien.\nSigue sin hacer falta decir cuál es."
+      }
+    },
+    "inst_stay_length": {
+      "itemVersion": "0.4.0",
+      "wording": "¿Cuánto tiempo lleva usted en el centro hasta ahora?",
+      "wordingProxy": "¿Cuánto tiempo lleva esa persona en el centro hasta ahora?",
+      "helpText": "Esto es solo sobre esta estancia. Cuente desde el día en que usted entró esta vez. Basta con un cálculo aproximado. 90 días son como tres meses.",
+      "helpTextProxy": "Esto es solo sobre esta estancia. Cuente desde el día en que esa persona entró esta vez. Basta con un cálculo aproximado. 90 días son como tres meses.",
+      "options": {
+        "under_1_month": {
+          "label": "Menos de un mes"
+        },
+        "one_to_two_months": {
+          "label": "Como uno o dos meses"
+        },
+        "two_to_90_days": {
+          "label": "Como dos meses, pero menos de 90 días"
+        },
+        "ninety_plus": {
+          "label": "90 días o más"
+        }
+      },
+      "easyRead": {
+        "wording": "¿Cuánto tiempo lleva usted en este centro? Cuente solo esta estancia, no las de antes.",
+        "wordingProxy": "¿Cuánto tiempo lleva esa persona en este centro? Cuente solo esta estancia, no las de antes.",
+        "helpText": "Esto es solo sobre esta estancia.\nCuente desde el día en que usted entró.\nBasta con un cálculo.\n90 días son como 3 meses.",
+        "helpTextProxy": "Esto es solo sobre esta estancia.\nCuente desde el día en que esa persona entró.\nBasta con un cálculo.\n90 días son como 3 meses."
+      }
+    },
+    "inst_prior_situation": {
+      "itemVersion": "0.5.0",
+      "wording": "Justo antes de entrar, ¿estaba usted afuera o en un albergue de emergencia? Un lugar que no está hecho para vivir también cuenta.",
+      "wordingProxy": "Justo antes de entrar, ¿estaba esa persona afuera o en un albergue de emergencia? Un lugar que no está hecho para vivir también cuenta.",
+      "helpText": "Esto es la noche antes de entrar. Un lugar que no está hecho para vivir es un carro, una camioneta, un cobertizo o un garaje. También es una bodega, un edificio abandonado, un parque o una estación de autobús o de tren.",
+      "options": {
+        "yes": {
+          "label": "Sí"
+        },
+        "no": {
+          "label": "No"
+        }
+      },
+      "easyRead": {
+        "wording": "Piense en la noche antes de entrar. ¿Estaba usted afuera o en un albergue?",
+        "wordingProxy": "Piense en la noche antes de entrar. ¿Estaba esa persona afuera o en un albergue?",
+        "helpText": "Esto es la noche antes de entrar.\nUn lugar que no está hecho para vivir cuenta.\nEs un carro o una camioneta.\nTambién es un cobertizo o un garaje.\nTambién es una bodega o un edificio vacío.\nTambién es un parque o una estación de tren."
+      }
+    },
+    "inst_discharge_soon": {
+      "itemVersion": "0.3.0",
+      "wording": "¿Espera usted salir de este centro en los próximos días?",
+      "wordingProxy": "¿Se espera que esa persona salga del centro en los próximos días?",
+      "helpText": "Si el día de salir está cerca, el plan empieza ahora. Así nadie sale a la calle el día que se va.",
+      "options": {
+        "yes": {
+          "label": "Sí, en unos días"
+        },
+        "no": {
+          "label": "No, o no por un tiempo"
+        }
+      },
+      "easyRead": {
+        "wording": "¿Va a salir usted de este centro en unos días?",
+        "wordingProxy": "Piense en esa persona. ¿Va a salir de este centro en unos días?",
+        "helpText": "Si la salida está cerca, el plan empieza ahora.\nAsí nadie sale a la calle.\nNadie debe salir sin un lugar a donde ir."
+      }
+    },
+    "safety_leave_help": {
+      "itemVersion": "0.4.0",
+      "wording": "¿Quiere usted ayuda para alejarse de alguien o de un lugar que no es seguro?",
+      "wordingProxy": "¿Quiere esa persona ayuda para alejarse de alguien o de un lugar que no es seguro?",
+      "helpText": "No hay respuesta incorrecta y nada es obligatorio. La ayuda con la vivienda sigue de todos modos.",
+      "options": {
+        "yes": {
+          "label": "Sí"
+        },
+        "no": {
+          "label": "Ahora no"
+        },
+        "not_sure": {
+          "label": "No lo tengo claro",
+          "labelProxy": "Esa persona no lo tiene claro"
+        }
+      },
+      "easyRead": {
+        "wording": "¿Quiere usted ayuda para irse? Es por alguien o un lugar que no es seguro.",
+        "wordingProxy": "¿Esa persona quiere ayuda para irse? Es por alguien o un lugar que no es seguro.",
+        "helpText": "No hay respuesta incorrecta.\nNada de esto es un requisito.\nLa ayuda con la vivienda sigue de todos modos."
+      }
+    },
+    "safety_other_housing_resources": {
+      "itemVersion": "0.4.0",
+      "wording": "¿Podría usted entrar a otro lugar seguro donde vivir? Puede ser con su propio dinero o con ayuda de gente que conoce.",
+      "wordingProxy": "¿Podría esa persona entrar a otro lugar seguro donde vivir? Puede ser con su propio dinero o con ayuda de gente que conoce.",
+      "helpText": "Esto es sobre un lugar propio, para el largo plazo. No es sobre esta noche. No hay respuesta incorrecta, y aquí no se revisa ninguna respuesta. Decir que no nunca cuenta en su contra, y decir que sí no cierra ninguna puerta. Se puede saltar esta pregunta. Saltarla nunca se anota como un no.",
+      "helpTextProxy": "Esto es sobre un lugar propio de esa persona, para el largo plazo. No es sobre esta noche. No hay respuesta incorrecta, y aquí no se revisa ninguna respuesta. Decir que no nunca cuenta en su contra, y decir que sí no cierra ninguna puerta. Se puede saltar esta pregunta. Saltarla nunca se anota como un no.",
+      "options": {
+        "yes": {
+          "label": "Sí"
+        },
+        "no": {
+          "label": "No"
+        }
+      },
+      "easyRead": {
+        "wording": "¿Podría usted entrar a otro lugar donde vivir? Puede ser con dinero o con gente. Tiene que ser un lugar seguro.",
+        "wordingProxy": "¿Podría esa persona entrar a otro lugar donde vivir? Puede ser con dinero o con gente. Tiene que ser un lugar seguro.",
+        "helpText": "Esto es sobre un lugar propio.\nEs sobre el largo plazo.\nNo es sobre esta noche.\nNo hay respuesta incorrecta.\nAquí no se revisa ninguna respuesta.\nDecir que no nunca cuenta en su contra.\nDecir que sí no cierra ninguna puerta.\nSe puede saltar esta pregunta.\nSaltarla nunca se anota como un no.",
+        "helpTextProxy": "Esto es sobre un lugar propio de esa persona.\nEs sobre el largo plazo.\nNo es sobre esta noche.\nNo hay respuesta incorrecta.\nAquí no se revisa ninguna respuesta.\nDecir que no nunca cuenta en contra de ella.\nDecir que sí no cierra ninguna puerta.\nSe puede saltar esta pregunta.\nSaltarla nunca se anota como un no."
+      }
+    },
+    "dv_provider_pref": {
+      "itemVersion": "0.5.0",
+      "wording": "¿Prefiere usted trabajar con una persona defensora? Ayudan a quien sale de un lugar que no es seguro.",
+      "wordingProxy": "¿Prefiere esa persona trabajar con alguien que la defienda? Ayudan a quien sale de un lugar que no es seguro.",
+      "helpText": "Esta decisión no cierra ninguna puerta: todas las opciones de vivienda del proceso siguen abiertas. Solo cambia quién ayuda, y usted puede cambiar de idea cuando quiera.",
+      "helpTextProxy": "Esta decisión no cierra ninguna puerta. Todas las opciones de vivienda del proceso siguen abiertas. Solo cambia quién ayuda, y esa persona puede cambiar de idea cuando quiera.",
+      "options": {
+        "yes": {
+          "label": "Sí"
+        },
+        "no": {
+          "label": "No, el equipo principal de vivienda está bien"
+        },
+        "either": {
+          "label": "Las dos cosas, trabajando juntas"
+        }
+      },
+      "easyRead": {
+        "wording": "¿Quiere usted trabajar con una persona defensora? Ayuda a quien deja un lugar que no es seguro. Se puede decir que sí o que no.",
+        "wordingProxy": "¿Quiere esa persona trabajar con una persona defensora? Ayuda a quien deja un lugar que no es seguro. Se puede decir que sí o que no.",
+        "helpText": "Esto no cierra ninguna puerta.\nTodas las opciones de vivienda siguen ahí.\nSolo cambia quién le ayuda a usted.\nUsted puede cambiar de idea.\nLo puede hacer cuando quiera.\nNo hay que decidir hoy.\nNo hay respuesta mala.",
+        "helpTextProxy": "Esto no cierra ninguna puerta.\nTodas las opciones de vivienda siguen ahí.\nSolo cambia quién la ayuda a ella.\nEsa persona puede cambiar de idea.\nLo puede hacer cuando quiera.\nNo hay que decidir hoy.\nNo hay respuesta mala."
+      }
+    },
+    "housing_worked_factor": {
+      "itemVersion": "0.5.0",
+      "wording": "Mirando atrás, ¿qué le ayudó a usted a mantener su vivienda?",
+      "wordingProxy": "Mirando atrás, ¿qué ayudó a esa persona a mantener su vivienda?",
+      "helpText": "Elija lo más importante. No hay una respuesta mala.",
+      "options": {
+        "steady_money": {
+          "label": "Dinero que entraba de forma estable"
+        },
+        "support_person": {
+          "label": "Una persona que daba apoyo"
+        },
+        "services": {
+          "label": "Un gestor de casos o los servicios"
+        },
+        "health_care": {
+          "label": "El cuidado de salud o las medicinas que sirvieron"
+        },
+        "safe_stable": {
+          "label": "Un lugar que se sentía seguro y estable"
+        },
+        "routine": {
+          "label": "Una rutina o un horario estable"
+        },
+        "community": {
+          "label": "Sentir que formaba parte de una comunidad"
+        },
+        "other": {
+          "label": "Otra cosa"
+        }
+      },
+      "easyRead": {
+        "wording": "Mire atrás. ¿Qué le ayudó a no perder su vivienda?",
+        "wordingProxy": "Mire atrás. ¿Qué ayudó a esa persona a no perder su vivienda?",
+        "helpText": "Elija lo más importante.\nElija una sola cosa.\nNo hay una respuesta mala.\nLo que diga está bien."
+      }
+    },
+    "housing_worked_when": {
+      "itemVersion": "0.3.0",
+      "wording": "¿Más o menos cuándo tuvo usted ese lugar estable?",
+      "wordingProxy": "¿Más o menos cuándo tuvo esa persona ese lugar estable?",
+      "helpText": "Basta con un cálculo aproximado. Si fue en su niñez o adolescencia, elija esa respuesta, aunque haya sido hace poco. Se pregunta para que el próximo plan parta de lo que sí funcionó. Ninguna respuesta aquí cambia ningún resultado.",
+      "helpTextProxy": "Basta con un cálculo aproximado. Si fue en la niñez o adolescencia de esa persona, elija esa respuesta, aunque haya sido hace poco. Se pregunta para que el próximo plan parta de lo que sí funcionó. Ninguna respuesta aquí cambia ningún resultado.",
+      "options": {
+        "past_3_years": {
+          "label": "En los últimos 3 años"
+        },
+        "longer_ago": {
+          "label": "Hace más tiempo que eso"
+        },
+        "child_or_teen": {
+          "label": "En mi niñez o adolescencia",
+          "labelProxy": "En su niñez o adolescencia"
+        }
+      },
+      "easyRead": {
+        "wording": "¿Cuándo tuvo usted ese lugar estable? Basta con lo que recuerde.",
+        "wordingProxy": "¿Cuándo tuvo ese lugar esa persona? Basta con lo que recuerde.",
+        "helpText": "Basta con un cálculo.\nDiga lo que recuerde.\nElija la respuesta de la niñez si eso encaja.\nElija esa aunque haya sido hace poco.\nEl próximo plan parte de lo que sí funcionó.\nNinguna respuesta de aquí cambia el resultado.\nNo hay respuesta mala."
+      }
+    },
+    "imminent_housing_loss": {
+      "itemVersion": "0.4.0",
+      "wording": "En las próximas dos semanas, ¿va a perder usted el lugar donde se queda?",
+      "wordingProxy": "En las próximas dos semanas, ¿va a perder esa persona el lugar donde se queda?",
+      "helpText": "Esto quiere decir que usted tiene que salir en dos semanas o menos. Que le pidan irse cuenta, aunque no haya nada por escrito. Esto no es sobre un lugar donde puede quedarse más tiempo.",
+      "helpTextProxy": "Esto quiere decir que esa persona tiene que salir en dos semanas o menos. Que le pidan irse cuenta, aunque no haya nada por escrito. Esto no es sobre un lugar donde puede quedarse más tiempo.",
+      "options": {
+        "yes": {
+          "label": "Sí"
+        },
+        "no": {
+          "label": "No"
+        }
+      },
+      "easyRead": {
+        "wording": "¿Va usted a perder el lugar donde se queda? Esto es en las próximas 2 semanas.",
+        "wordingProxy": "¿Va esa persona a perder el lugar donde se queda? Esto es en las próximas 2 semanas.",
+        "helpText": "Quiere decir que usted tiene que salir en 2 semanas.\nCuenta si le piden que se vaya.\nCuenta aunque no haya nada por escrito.\nUn lugar donde puede quedarse más tiempo no es esto.",
+        "helpTextProxy": "Esa persona tiene que salir en 2 semanas.\nCuenta si le piden que se vaya.\nCuenta aunque no haya nada por escrito.\nUn lugar donde puede quedarse más tiempo no es esto."
+      }
+    },
+    "support_types_needed": {
+      "itemVersion": "0.2.0",
+      "wording": "¿Qué tipos de ayuda le harían más fácil conservar la vivienda? Elija todos los que sirvan.",
+      "wordingProxy": "¿Qué tipos de ayuda le harían más fácil a esa persona conservar la vivienda? Elija todos los que sirvan.",
+      "helpText": "Nada de esto se califica y nada de esta lista es obligatorio. Es un punto de partida para hablar del apoyo. Todo puede cambiar después.",
+      "options": {
+        "life_skills": {
+          "label": "Cosas del día a día, como cocinar, hacer compras o seguir una rutina"
+        },
+        "money_benefits": {
+          "label": "Ayuda con el dinero o con los beneficios"
+        },
+        "work": {
+          "label": "Ayuda para hallar o guardar un trabajo"
+        },
+        "rides": {
+          "label": "Transporte a las citas"
+        },
+        "health": {
+          "label": "Apoyo médico o de salud"
+        },
+        "home_upkeep": {
+          "label": "Ayuda para mantener la casa"
+        },
+        "other": {
+          "label": "Otra cosa"
+        }
+      },
+      "easyRead": {
+        "wording": "¿Qué ayuda le haría más fácil no perder su vivienda? Elija todas las que sirvan.",
+        "wordingProxy": "Piense en esa persona. ¿Qué ayuda le haría más fácil no perder su vivienda? Elija todas las que sirvan.",
+        "helpText": "Nada de esto se califica.\nNada de esta lista hace falta.\nEs un punto de partida.\nSirve para hablar del apoyo.\nTodo puede cambiar después."
+      }
+    }
+  },
+  "untranslated": [],
+  "easyReadCompleteness": "complete",
+  "easyReadNote": "The Easy Read layer is Spanish on every question as of 2026-09-06 (v0.72.1, instrument 0.34.0-pilot). All 169 strings are translated, in every voice and variant the English carries, so a Spanish reader who turns on “Say it simpler” reads Spanish and no Easy Read element is marked lang=\"en\" any more. The standard is Lectura Fácil: frases cortas, one idea per line, familiar words, usted for the person answering about themselves and third person about a person who is not here, numbers written in figures, no idioms, and a hard word explained in the same line rather than in a glossary the reader has to leave the question for. The gates are the English ones in Spanish form and they run on every build: Fernández-Huerta 85 or above (readability.test.ts documents why a Spanish readability index and not a transferred grade number), no sentence over 10 words, no word over 4 syllables outside a two-word argued allowlist (discapacidad, entrenamiento), the keyword parity map carried across by anyEs and checked in both directions, and the same Spanish voice and person-first rules that gate the rest of this file. Two English boundaries share one Spanish phrase, because the reviewed Spanish question already merges them: heat stroke and heat exhaustion are both “golpe de calor”, and boot camp and basic training are both “entrenamiento básico”. Both concepts therefore point at the phrase that carries them, which is honest about what the Spanish question says rather than inventing a Spanish term the question does not use. Like every other string here, this layer is published as a DRAFT pending certified review and cognitive testing, and the feedback tool on the results page is the route for reporting a wording problem.",
+  "untranslatedEasyRead": []
+}

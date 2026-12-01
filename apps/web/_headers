@@ -1,0 +1,47 @@
+# Security headers. HSTS was missing entirely (6/7 live 2026-08-25) and
+# the CSP lacked object-src and upgrade-insecure-requests. A copy that
+# connects an outside service adds that service's host to the rule below.
+/*
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests
+  Cross-Origin-Opener-Policy: same-origin
+  Cache-Control: no-store, no-transform
+
+# Pages are never kept by the browser (v0.95.0). Cloudflare's default for a
+# page was "max-age=0, must-revalidate", which a normal visit honours and a
+# browser restoring tabs after a restart does not: it shows the copy it kept.
+# On 2026-09-29 a reviewer's feedback arrived stamped v0.90.0, eight days and
+# five releases after it was replaced, and a page view arrived from v0.84.0.
+# Worse, the old page asked for its scripts by their old ?v= stamps, which the
+# server answers with today's files, so the reader ran a mix of two releases.
+# no-store means there is no kept copy to restore, so a page is always the one
+# live now, and so are the stamps it names.
+#
+# no-transform (2026-10-12) stops Cloudflare rewriting the page on its way
+# out. Web Analytics is off for this zone because /assessment promises nothing
+# third-party runs there (D-050, D-051), but the zone's auto_install flag is
+# still on and the CSP collector kept logging blocked beacon.min.js loads
+# here as late as 2026-10-09. no-transform ended the same injection on ios,
+# rank and story.
+#
+# Scripts, styles and images keep exactly the header they had: the rule
+# above is taken off them and Cloudflare's own default put back. Every script
+# and stylesheet a page loads carries a ?v= stamp of its own contents
+# (tools/stamp-assets.mjs), so a fresh page names fresh addresses and a kept
+# copy of an old file is never asked for.
+/*.js
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+/*.css
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+/*.svg
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+/*.jpg
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate

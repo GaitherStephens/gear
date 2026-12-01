@@ -1,0 +1,96 @@
+# Backs the governance-page claim "an automated suite runs on every change."
+#
+# ONE GATE LIST (v0.74.0). Every command this workflow runs lives in
+# package.json as `gate` and `gate:browser`, and nowhere else. A list
+# maintained in several places is a list that is wrong in at least one of
+# them.
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+# A newer push to the same branch makes the older run pointless: the a11y
+# job alone is minutes of browser time. Stop the superseded run.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # Secret scan, blocking, on the pushed tree. secret-scan.yml runs the
+      # same scanner over the full history on pull requests, weekly, and on
+      # demand.
+      - name: Secret scan (gitleaks, blocking)
+        run: |
+          curl -sL https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz | tar xz -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" dir . --no-banner --redact=100 --exit-code 1
+          rm -f "$RUNNER_TEMP/gitleaks"
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      # The fast gate, in order: build-i18n (the English key list is generated
+      # from the call sites and both the typecheck and the suite read it),
+      # tsc, vitest, build:app, the three generators, stamp-assets, the fact
+      # sync, coherence, translation parity, no-emdash, the two language-check
+      # runs, the contrast sweep and the visual encoding gate (the colour
+      # contract and the pixel font-size ban). Read package.json for the order;
+      # do not restate it here.
+      - run: npm run gate
+
+  # Separate job on purpose: it needs a browser download, and the gate above is
+  # the fast one that should stay fast. Both block the push; they just do not
+  # queue behind each other.
+  #
+  # WHY EACH OF THE SIX BLOCKS, since the list itself now lives in
+  # package.json and a list with no reasons beside it gets shortened:
+  #   a11y-local     the local axe scan, every route in all four palettes, and
+  #                  the assessment actually walked through. A scan of a
+  #                  deployed site can only tell you something is already
+  #                  broken.
+  #   visual-encoding  the text size control is one percentage on the root, so
+  #                  the claim "it works for the entire site" is only as good as
+  #                  a measurement of every page at every step. This renders all
+  #                  of them at 320 and 390 and fails on overflow or clipped
+  #                  text (W3C Technique G178's own test procedure), and it runs
+  #                  the greyscale pass that proves colour never carries meaning
+  #                  alone (WCAG 1.4.1).
+  #   print-safety   HEAT stores nothing, so the printout is the only artifact
+  #                  a session leaves behind, and it is the one a person
+  #                  somebody is fleeing can find. Two releases in a row
+  #                  shipped a confidentiality claim that was true in a code
+  #                  comment and false on paper.
+  #   telemetry-off  the assessment page tells people nothing is sent
+  #                  anywhere; this walks a whole session in all three ways of
+  #                  answering with every request intercepted. A claim about
+  #                  the network is worth what a measurement of it is worth.
+  #   language-switch  the one class of defect the coherence gate structurally
+  #                  cannot see: a control whose markup is byte-identical on
+  #                  every page, exactly as required, and whose behaviour is
+  #                  decided at runtime from the route. It offered Spanish on
+  #                  seven pages that had none.
+  #   resilience     the site in a broken world: storage refused, the
+  #                  backend refused, failing or silent, the network gone
+  #                  mid-assessment, a month-end evening clock, two tabs. Every
+  #                  one of those found a real defect the day it was written
+  #                  (v0.96.0), including a record dated tomorrow after 8pm.
+  a11y:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm i --no-save playwright @axe-core/playwright
+      - run: npx playwright install --with-deps chromium
+      - run: npm run gate:browser
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: a11y-local-report
+          path: a11y-local-report.json
+          retention-days: 30

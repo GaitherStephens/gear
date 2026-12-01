@@ -1,0 +1,10 @@
+{
+  "deployment": "example-community",
+  "demo": true,
+  "host": "example-community.example.org",
+  "pagesProject": "example-placeholder-not-a-real-project",
+  "displayName": "Example Community CoC",
+  "noindex": true,
+  "scenarioTesting": true,
+  "bannerTail": "Made-up demo deployment for the automated tests. It is not a real community and it is never deployed. GEAR is the underlying tool."
+}

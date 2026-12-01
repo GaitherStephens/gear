@@ -1,0 +1,40 @@
+{
+  "site": "housingtriage.org",
+  "$comment": "Text assertions kept brand-level (GEAR) on purpose: page copy is under active UI iteration.",
+  "journeys": [
+    {
+      "id": "home-renders",
+      "steps": [
+        {
+          "goto": "https://housingtriage.org/"
+        },
+        {
+          "wait_for": "footer"
+        },
+        {
+          "expect_text": "GEAR"
+        },
+        {
+          "expect_not_text": "Internal Server Error"
+        }
+      ]
+    },
+    {
+      "id": "assessment-renders",
+      "steps": [
+        {
+          "goto": "https://housingtriage.org/assessment"
+        },
+        {
+          "wait_for": "body"
+        },
+        {
+          "expect_text": "GEAR"
+        },
+        {
+          "expect_not_text": "Internal Server Error"
+        }
+      ]
+    }
+  ]
+}

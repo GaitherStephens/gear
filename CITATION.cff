@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use GEAR, please cite it as below. A changed copy must say it was changed."
+title: "GEAR (Gaither Entry Assessment Record)"
+type: software
+authors:
+  - given-names: "Gaither"
+    family-names: "Stephens"
+version: "0.102.0"
+date-released: "2026-12-01"
+url: "https://housingtriage.org"
+repository-code: "https://github.com/GaitherStephens/gear"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+  - ISC
+  - MIT

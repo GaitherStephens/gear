@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /assessment.html
+# The Spanish review page is a private tool: a link somebody is sent, not a
+# page anybody should find. It carries a noindex meta as well, because a
+# Disallow only stops the crawl and not the listing.
+Disallow: /revision
+Disallow: /revision.html
+
+Sitemap: https://housingtriage.org/sitemap.xml

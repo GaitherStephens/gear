@@ -1,0 +1,3465 @@
+{
+  "standard": "HEAT",
+  "instrumentVersion": "0.43.0-pilot",
+  "status": "placeholder",
+  "questionCap": 37,
+  "supportNeedBands": [
+    {
+      "min": 0,
+      "value": "lower"
+    },
+    {
+      "min": 2,
+      "value": "moderate"
+    },
+    {
+      "min": 4,
+      "value": "high"
+    },
+    {
+      "min": 6,
+      "value": "very_high"
+    }
+  ],
+  "core": [
+    {
+      "id": "safety_danger_now",
+      "version": "0.3.0",
+      "construct": "immediate_action",
+      "phase": "Safety",
+      "purpose": "Universal neutral safety screen; may trigger urgent workflow routing.",
+      "wording": "Are you in danger right now, or is someone hurting or threatening you?",
+      "easyRead": {
+        "wording": "Are you in danger right now? Is someone hurting you or threatening you?",
+        "wordingProxy": "Are they in danger right now? Is someone hurting them or threatening them?",
+        "helpText": "This is about right now, today.\nA threat about later today counts too.\nYou do not have to say who.\nYou do not have to say more.",
+        "helpTextProxy": "This is about right now, today.\nA threat about later today counts too.\nThere is no need to say who.\nThere is no need to say more.",
+        "mustMention": [
+          {
+            "concept": "it is about today",
+            "any": [
+              "today"
+            ],
+            "anyEs": [
+              "hoy"
+            ]
+          },
+          {
+            "concept": "a threat about later today counts",
+            "any": [
+              "later today"
+            ],
+            "anyEs": [
+              "más tarde hoy"
+            ]
+          },
+          {
+            "concept": "no need to name who",
+            "any": [
+              "say who"
+            ],
+            "anyEs": [
+              "decir quién"
+            ]
+          }
+        ]
+      },
+      "responseType": "single_select",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "allowUnknown": true,
+      "allowDecline": true,
+      "sensitivity": "high",
+      "telemetryEligible": false,
+      "translationKey": "core.safety_danger_now",
+      "readingLevelStatus": "pending",
+      "cognitiveTestingStatus": "pending",
+      "reviewStatus": "placeholder",
+      "wordingProxy": "Are they in danger right now, or is someone hurting or threatening them?",
+      "helpText": "This is about right now, today. A threat about later today counts too. You do not have to say who, or say anything more.",
+      "helpTextProxy": "This is about right now, today. A threat about later today counts too. There is no need to say who, or to say anything more."
+    },
+    {
+      "id": "safety_medical_now",
+      "version": "0.6.0",
+      "construct": "immediate_action",
+      "phase": "Safety",
+      "purpose": "ESI-style medical emergency screen; single-item workflow cliff permitted for safety (spec v4 data semantics).",
+      "wording": "Do you have a medical emergency right now? This means something that needs care within minutes.",
+      "wordingProxy": "Do they have a medical emergency right now? This means something that needs care within minutes.",
+      "helpText": "For example trouble breathing, chest pain, heavy bleeding, or a wound that cannot wait. This means an emergency right now. It does not mean a health problem you can get care for later.",
+      "easyRead": {
+        "wording": "Do you have a medical emergency right now? Do you need care in minutes?",
+        "wordingProxy": "Do they have a medical emergency right now? Do they need care in minutes?",
+        "helpText": "Here are some examples.\nTrouble breathing.\nChest pain.\nHeavy bleeding.\nA wound that cannot wait.\nThis means care in minutes.\nIt is not a health problem that can wait.",
+        "mustMention": [
+          {
+            "concept": "care within minutes",
+            "any": [
+              "minutes"
+            ],
+            "anyEs": [
+              "minutos"
+            ]
+          },
+          {
+            "concept": "trouble breathing",
+            "any": [
+              "breathing"
+            ],
+            "anyEs": [
+              "falta de aire"
+            ]
+          },
+          {
+            "concept": "heavy bleeding",
+            "any": [
+              "bleeding"
+            ],
+            "anyEs": [
+              "sangrado"
+            ]
+          },
+          {
+            "concept": "a wound that cannot wait",
+            "any": [
+              "wait"
+            ],
+            "anyEs": [
+              "esperar"
+            ]
+          }
+        ]
+      },
+      "responseType": "single_select",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "allowUnknown": true,
+      "allowDecline": true,
+      "sensitivity": "high",
+      "telemetryEligible": false,
+      "translationKey": "core.safety_medical_now",
+      "readingLevelStatus": "pending",
+      "cognitiveTestingStatus": "pending",
+      "reviewStatus": "placeholder",
+      "helpTextProxy": "For example trouble breathing, chest pain, heavy bleeding, or a wound that cannot wait. This means an emergency right now. It does not mean a health problem they can get care for later."
+    },
+    {
+      "id": "safety_fleeing_violence",
+      "version": "0.7.0",
+      "construct": "immediate_action",
+      "phase": "Safety",
+      "purpose": "Universal situational safety screen per CPD-17-01 II.B.10 and VAWA Category 4 (incl. trafficking and other life-threatening conditions); situational phrasing over label phrasing per HUD trauma-informed guidance; no narrative detail requested.",
+      "wording": "Is someone hurting you or scaring you? Or making you do things you do not want to do?",
+      "easyRead": {
+        "wording": "Is someone hurting you or scaring you? Do they make you do things you do not want?",
+        "wordingProxy": "Is someone hurting them or scaring them? Do they have to do things they do not want?",
+        "helpText": "It can be a partner or a family member.\nIt can be anyone you stay with.\nIt counts no matter where you stay.\nThreats count too.\nBeing forced or tricked counts too.\nIf you already left, that still counts.\nIt counts if it is not safe to go back.\nThis is not about program rules or court orders.\nYou never have to give details.",
+        "helpTextProxy": "It can be a partner or a family member.\nIt can be anyone they stay with.\nIt counts no matter where they stay.\nThreats count too.\nBeing forced or tricked counts too.\nIf they already left, that still counts.\nIt counts if it is not safe to go back.\nThis is not about program rules or court orders.\nThey never have to give details.",
+        "mustMention": [
+          {
+            "concept": "a partner counts",
+            "any": [
+              "partner"
+            ],
+            "anyEs": [
+              "pareja"
+            ]
+          },
+          {
+            "concept": "a family member counts",
+            "any": [
+              "family"
+            ],
+            "anyEs": [
+              "familiar"
+            ]
+          },
+          {
+            "concept": "anyone the person stays with counts",
+            "any": [
+              "stay with"
+            ],
+            "anyEs": [
+              "se queda"
+            ]
+          },
+          {
+            "concept": "threats count",
+            "any": [
+              "threat"
+            ],
+            "anyEs": [
+              "amenaza"
+            ]
+          },
+          {
+            "concept": "being forced or tricked counts",
+            "any": [
+              "tricked"
+            ],
+            "anyEs": [
+              "engaña",
+              "engañen"
+            ]
+          },
+          {
+            "concept": "already left and cannot go back counts",
+            "any": [
+              "go back"
+            ],
+            "anyEs": [
+              "volver"
+            ]
+          },
+          {
+            "concept": "program rules and court orders are not this",
+            "any": [
+              "court"
+            ],
+            "anyEs": [
+              "corte"
+            ]
+          },
+          {
+            "concept": "no details are ever required",
+            "any": [
+              "details"
+            ],
+            "anyEs": [
+              "detalles"
+            ]
+          }
+        ]
+      },
+      "responseType": "single_select",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "allowUnknown": true,
+      "allowDecline": true,
+      "sensitivity": "high",
+      "telemetryEligible": false,
+      "translationKey": "core.safety_fleeing_violence",
+      "readingLevelStatus": "pending",
+      "cognitiveTestingStatus": "pending",
+      "reviewStatus": "placeholder",
+      "wordingProxy": "Is someone hurting them or scaring them? Or making them do things they do not want to do?",
+      "helpText": "This includes violence from a partner, a family member, or anyone you stay with, no matter where you are staying. It also includes threats, or being forced or tricked into anything. If you have already left, and it is not safe to go back, that counts too. This is not about program rules or court orders. You never have to give details.",
+      "helpTextProxy": "This includes violence from a partner, a family member, or anyone they stay with, no matter where they are staying. It also includes threats, or being forced or tricked into anything. If they have already left, and it is not safe to go back, that counts too. This is not about program rules or court orders. They never have to give details."
+    },
+    {
+      "id": "natural_support",
+      "version": "0.7.0",
+      "construct": "housing_support_need",
+      "phase": "Tonight's options",
+      "purpose": "The diversion gate; strengths-based.",
+      "wording": "Is there someone you could safely stay with tonight, if you could get there?",
+      "easyRead": {
+        "wording": "Is there someone you could stay with tonight? It has to be safe. Could you get there?",
+        "wordingProxy": "Is there someone they could stay with tonight? It has to be safe. Could they get there?",
+        "helpText": "This means a person.\nIt is not a shelter or a program.\nIt has to be a place you can reach tonight.\nGetting there can be part of the help.\nA ride or a phone can be part of it.\nThis never closes any other option.\nThis one can be skipped.\nSkipping is never written down as a no.",
+        "helpTextProxy": "This means a person.\nIt is not a shelter or a program.\nIt has to be a place they can reach tonight.\nGetting there can be part of the help.\nA ride or a phone can be part of it.\nThis never closes any other option.\nThis one can be skipped.\nSkipping is never written down as a no.",
+        "mustMention": [
+          {
+            "concept": "a person, not a program",
+            "any": [
+              "a person"
+            ],
+            "anyEs": [
+              "una persona"
+            ]
+          },
+          {
+            "concept": "not a shelter",
+            "any": [
+              "shelter"
+            ],
+            "anyEs": [
+              "albergue"
+            ]
+          },
+          {
+            "concept": "not a program",
+            "any": [
+              "program"
+            ],
+            "anyEs": [
+              "programa"
+            ]
+          },
+          {
+            "concept": "reachable tonight",
+            "any": [
+              "tonight"
+            ],
+            "anyEs": [
+              "esta noche"
+            ]
+          },
+          {
+            "concept": "getting there can be arranged",
+            "any": [
+              "ride"
+            ],
+            "anyEs": [
+              "transporte"
+            ]
+          }
+        ]
+      },
+      "responseType": "single_select",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "allowUnknown": true,
+      "allowDecline": true,
+      "sensitivity": "low",
+      "telemetryEligible": true,
+      "translationKey": "core.natural_support",
+      "readingLevelStatus": "pending",
+      "cognitiveTestingStatus": "pending",
+      "reviewStatus": "placeholder",
+      "wordingProxy": "Is there someone they could safely stay with tonight, if they could get there?",
+      "helpText": "This means a person, not a shelter or a program. It has to be a place the person could get to tonight. The assessor can help figure out what it would take, like a ride or a phone to use. This never closes any other option. This one can be skipped. Skipping is never written down as a no.",
+      "helpTextSelf": "This means a person, not a shelter or a program. It has to be a place you could get to tonight. Getting there can be part of the help, like a ride or a phone to use. This never closes any other option. This one can be skipped. Skipping is never written down as a no."
+    },
+    {
+      "id": "age_category",
+      "version": "0.7.0",
+      "construct": "gating",
+      "phase": "Who this is about",
+      "purpose": "Age category; gates youth pathway; HUD definitions require it. Bands follow PIT-style reporting practice, plus the 55 and 62 cutoffs communities fund against (match-relevant fact only: no rule keys on 55 or 62). Under 18 routes to youth coordinated entry and decides nothing.",
+      "wording": "About you: which age group are you in?",
+      "easyRead": {
+        "wording": "How old are you? Pick the group that fits.",
+        "wordingProxy": "How old are they? Pick the group that fits.",
+        "helpText": "Use the age you are right now.\nDo not use an age coming up soon.\nThe next questions ask about other people.\nThey ask about children too.",
+        "helpTextProxy": "Use the age they are right now.\nDo not use an age coming up soon.\nThe next questions ask about other people.\nThey ask about children too.",
+        "mustMention": [
+          {
+            "concept": "the age right now",
+            "any": [
+              "right now"
+            ],
+            "anyEs": [
+              "edad de hoy"
+            ]
+          },
+          {
+            "concept": "later questions count children",
+            "any": [
+              "children"
+            ],
+            "anyEs": [
+              "menores"
+            ]
+          }
+        ]
+      },
+      "responseType": "single_select",
+      "options": [
+        {
+          "value": "under_18",
+          "label": "Under 18"
+        },
+        {
+          "value": "18_24",
+          "label": "18 to 24"
+        },
+        {
+          "value": "25_34",
+          "label": "25 to 34"
+        },
+        {
+          "value": "35_44",
+          "label": "35 to 44"
+        },
+        {
+          "value": "45_54",
+          "label": "45 to 54"
+        },
+        {
+          "value": "55_59",
+          "label": "55 to 59"
+        },
+        {
+          "value": "60_61",
+          "label": "60 to 61"
+        },
+        {
+          "value": "62_plus",
+          "label": "62 or older"
+        }
+      ],
+      "allowUnknown": true,
+      "allowDecline": true,
+      "sensitivity": "low",
+      "telemetryEligible": true,
+      "translationKey": "core.age_category",
+      "readingLevelStatus": "pending",
+      "cognitiveTestingStatus": "pending",
+      "reviewStatus": "placeholder",
+      "wordingProxy": "About them: which age group are they in?",
+      "helpText": "This asks about the age of the person this assessment is about. The right answer is the age right now, not an age coming up soon. The questions after this one count everyone else in the home, children included."
+    },
+    {
+      "id": "household_adults",
+      "version": "0.6.0",
+      "construct": "gating",
+      "phase": "Who this is about",
+      "purpose": "Household composition: adults present.",
+      "wording": "How many adults are in your household right now? Count yourself too.",
+      "easyRead": {
+        "wording": "How many adults live with you right now? Count yourself too.",
+        "wordingProxy": "How many adults live with them right now? Count them too.",
+        "helpText": "An adult is 18 or older.\nCount grown children who stay with you.\nCount anyone 18 or older who would move with you.\nCount them even if you are apart right now.\nDo not count someone you are leaving.\nDo not count someone you are getting away from.\nYour household is who will live with you next.",
+        "helpTextProxy": "An adult is 18 or older.\nCount grown children who stay with them.\nCount anyone 18 or older who would move with them.\nCount them even if they are apart right now.\nDo not count someone they are leaving.\nDo not count someone they are getting away from.\nTheir household is who will live with them next.",
+        "minorVariant": {
+          "wording": "How many adults live with you right now?",
+          "wordingProxy": "How many adults live with them right now?",
+          "helpText": "An adult is 18 or older.\nSo you are not counted here.\nCount anyone 18 or older who is with you.\nCount anyone who would move with you.\nDo not count someone you are leaving.\nDo not count someone you are getting away from.\nYour household is who will live with you next.\nIf you are on your own, put 0.",
+          "helpTextProxy": "An adult is 18 or older.\nSo they are not counted here.\nCount anyone 18 or older who is with them.\nCount anyone who would move with them.\nDo not count someone they are leaving.\nDo not count someone they are getting away from.\nTheir household is who will live with them next.\nIf they are on their own, put 0."
+        },
+        "mustMention": [
+          {
+            "concept": "an adult is 18 or older",
+            "any": [
+              "18 or older"
+            ],
+            "anyEs": [
+              "18 años o más"
+            ]
+          },
+          {
+            "concept": "count anyone who would move with the household",
+            "any": [
+              "move with"
+            ],
+            "anyEs": [
+              "se mudaría"
+            ]
+          },
+          {
+            "concept": "do not count someone the person is leaving",
+            "any": [
+              "leaving"
+            ],
+            "anyEs": [
+              "dejando"
+            ]
+          },
+          {
+            "concept": "the household is the people who will live with the person next",
+            "any": [
+              "household is"
+            ],
+            "anyEs": [
+              "Su hogar son"
+            ]
+          }
+        ]
+      },
+      "responseType": "integer_count",
+      "allowUnknown": true,
+      "allowDecline": true,
+      "sensitivity": "low",
+      "telemetryEligible": true,
+      "translationKey": "core.household_adults",
+      "readingLevelStatus": "pending",
+      "cognitiveTestingStatus": "pending",
+      "reviewStatus": "placeholder",
+      "min": 1,
+      "max": 20,
+      "rangeHint": "Include yourself, so at least 1",
+      "wordingProxy": "How many adults are in their household right now? Include them in the count.",
+      "helpText": "Adults means anyone 18 or older. Count grown children staying with you. Count anyone else 18 or older who would move with you. Count them even if you are apart right now. Do not count someone you are leaving or getting away from. Your household is the people who will live with you next.",
+      "helpTextProxy": "Adults means anyone 18 or older. Count grown children staying with them. Count anyone else 18 or older who would move with them. Count them even if they are apart right now. Do not count someone they are leaving or getting away from. Their household is the people who will live with them next.",
+      "rangeHintProxy": "Include them, so at least 1",
+      "minorVariant": {
+        "wording": "How many adults are in your household right now?",
+        "wordingProxy": "How many adults are in their household right now?",
+        "helpText": "Adults means anyone 18 or older, so you are not counted here. Count anyone 18 or older who is with you now or who would move with you. Do not count someone you are leaving or getting away from. Your household is the people who will live with you next. If you are on your own, 0 is the right answer.",
+        "helpTextProxy": "Adults means anyone 18 or older, so they are not counted here. Count anyone 18 or older who is with them now or who would move with them. Do not count someone they are leaving or getting away from. Their household is the people who will live with them next. If they are on their own, 0 is the right answer.",
+        "rangeHint": "This counts only people 18 or older",
+        "min": 0
+      }
+    },
+    {
+      "id": "household_children",
+      "version": "0.6.0",
+      "construct": "gating",
+      "phase": "Who this is about",
+      "purpose": "Household composition: minor children present; gates family module.",
+      "wording": "How many children under 18 will live with you once you have housing?",
+      "easyRead": {
+        "wording": "Think about when you have housing. How many children will live with you then? Count children under 18.",
+        "wordingProxy": "Think about when they have housing. How many children will live with them then? Count children under 18.",
+        "helpText": "Count the children who are with you now.\nAlso count children who live somewhere else.\nThey may stay with family or friends.\nThey may be in foster care.\nCount them if they would come back to you.",
+        "helpTextProxy": "Count the children who are with them now.\nAlso count children who live somewhere else.\nThey may stay with family or friends.\nThey may be in foster care.\nCount them if they would come back to them.",
+        "minorVariant": {
+          "helpText": "Count the children who are with you now.\nAlso count children who live somewhere else.\nThey may stay with family or friends.\nThey may be in foster care.\nCount them if they would come back to you.\nSome people under 18 are parents.\nIf you are, count your children here.\nIf you are not, put 0.\nBoth are fine, and neither changes your result.",
+          "helpTextProxy": "Count the children who are with them now.\nAlso count children who live somewhere else.\nThey may stay with family or friends.\nThey may be in foster care.\nCount them if they would come back to them.\nSome people under 18 are parents.\nIf they are, count their children here.\nIf they are not, put 0.\nBoth are fine, and neither changes their result."
+        },
+        "mustMention": [
+          {
+            "concept": "children under 18",
+            "any": [
+              "under 18"
+            ],
+            "anyEs": [
+              "menores de 18"
+            ]
+          },
+          {
+            "concept": "children staying with family or friends",
+            "any": [
+              "family or friends",
+              "family, friends"
+            ],
+            "anyEs": [
+              "familiares",
+              "amigos"
+            ]
+          },
+          {
+            "concept": "children in foster care",
+            "any": [
+              "foster care"
+            ],
+            "anyEs": [
+              "hogar de crianza"
+            ]
+          },
+          {
+            "concept": "children who would come back",
+            "any": [
+              "come back"
+            ],
+            "anyEs": [
+              "volverían a vivir"
+            ]
+          }
+        ]
+      },
+      "responseType": "integer_count",
+      "allowUnknown": true,
+      "allowDecline": true,
+      "sensitivity": "low",
+      "telemetryEligible": true,
+      "translationKey": "core.household_children",
+      "readingLevelStatus": "pending",
+      "cognitiveTestingStatus": "pending",
+      "reviewStatus": "placeholder",
+      "min": 0,
+      "max": 15,
+      "wordingProxy": "How many children under 18 will live with them once they have housing?",
+      "helpText": "Count the children who are with you now. Also count children staying with family, friends, or in foster care right now. Count those children if they would come back to live with you when you have a place.",
+      "helpTextProxy": "Count the children who are with them now. Also count children staying with family, friends, or in foster care right now. Count those children if they would come back to live with them when they have a place.",
+      "minorVariant": {
+        "helpText": "Count the children who are with you now. Also count children who are staying with family, friends, or in foster care right now. Count them if they would come back to live with you when you have a place. Some people under 18 are parents. If you are, enter your children here. If you are not, enter 0. Both are ordinary answers, and neither changes anything about your result.",
+        "helpTextProxy": "Count the children who are with them now. Also count children who are staying with family, friends, or in foster care right now. Count them if they would come back to live with them when they have a place. Some people under 18 are parents. If they are, enter their children here. If they are not, enter 0. Both are ordinary answers, and neither changes anything about their result."
+      }
+    },
+    {
+      "id": "children_elsewhere",
+      "version": "0.8.0",
+      "construct": "gating",
+      "phase": "Who this is about",
+      "purpose": "Minor children not currently with the household; reunification-relevant.",
+      "wording": "Do you have children under 18 who are not staying with you right now?",
+      "easyRead": {
+        "wording": "Do you have children under 18? Are any of them not living with you now?",
+        "wordingProxy": "Do they have children under 18? Are any of them not living with them now?",
+        "helpText": "This means any child under 18 who is away.\nIt counts if the child would come back to you.\nIt counts if the child would not.\nHelp with family ties can be offered.\nYou never have to take it.\nThis never affects who gets housing first.",
+        "helpTextProxy": "This means any child under 18 who is away.\nIt counts if the child would come back to them.\nIt counts if the child would not.\nHelp with family ties can be offered.\nThey never have to take it.\nThis never affects who gets housing first.",
+        "mustMention": [
+          {
+            "concept": "children under 18",
+            "any": [
+              "under 18"
+            ],
+            "anyEs": [
+              "menores de 18"
+            ]
+          },
+          {
+            "concept": "whether the child would come back or not",
+            "any": [
+              "come back"
+            ],
+            "anyEs": [
+              "volverían a vivir"
+            ]
+          },
+          {
+            "concept": "the offer is help with family ties",
+            "any": [
+              "family ties"
+            ],
+            "anyEs": [
+              "lazo familiar"
+            ]
+          },
+          {
+            "concept": "it never affects who gets housing first",
+            "any": [
+              "housing first"
+            ],
+            "anyEs": [
+              "vivienda primero"
+            ]
+          }
+        ]
+      },
+      "responseType": "single_select",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "allowUnknown": true,
+      "allowDecline": true,
+      "sensitivity": "moderate",
+      "telemetryEligible": false,
+      "translationKey": "core.children_elsewhere",
+      "readingLevelStatus": "pending",
+      "cognitiveTestingStatus": "pending",
+      "reviewStatus": "placeholder",
+      "wordingProxy": "Do they have children under 18 who are not staying with them right now?",
+      "helpText": "This means any child under 18 who is not staying with you right now. That means children who would come back to live with you once you have housing. It also means children who would not. It is asked only so help with family ties can be offered if you want it. It is never required, and it never affects who gets housing first.",
+      "helpTextProxy": "This means any child under 18 who is not staying with them right now. That means children who would come back to live with them once they have housing. It also means children who would not. It is asked only so help with family ties can be offered if they want it. It is never required, and it never affects who gets housing first."
+    },
+    {
+      "id": "living_situation",
+      "version": "0.8.0",
+      "construct": "gating",
+      "phase": "Housing history",
+      "purpose": "Current living situation, 3.917-aligned categories. Three answers were added in 0.30.0-pilot (IR-25): a safe haven, a motel or hotel paid for by a program or charity, and a transitional housing program. All three are HUD Category 1 under 24 CFR 578.3 \"homeless\" (1)(i) and (1)(ii). The first two are emergency-shelter-equivalent for the chronic clock as well; transitional housing is not, because 578.3 \"chronically homeless\" (1)(i) reads street, safe haven and emergency shelter only.",
+      "wording": "Where did you stay last night?",
+      "easyRead": {
+        "wording": "Where did you stay last night? Pick the closest one.",
+        "wordingProxy": "Where did they stay last night? Pick the closest one.",
+        "helpText": "This is about last night, not tonight.\nA place not made for living counts.\nThat means a car, a van, or a shed.\nIt also means a garage or a storage unit.\nIt also means an empty building or a park.\nIt also means a bus or train station.\nBeing awake outside all night counts as outside.\nA safe haven is a low barrier program.\nIt is for people coming from the street.\nPick the motel choice only if a program paid.\nA charity paying counts too.\nIf you paid, pick somewhere else.",
+        "helpTextProxy": "This is about last night, not tonight.\nA place not made for living counts.\nThat means a car, a van, or a shed.\nIt also means a garage or a storage unit.\nIt also means an empty building or a park.\nIt also means a bus or train station.\nBeing awake outside all night counts as outside.\nA safe haven is a low barrier program.\nIt is for people coming from the street.\nPick the motel choice only if a program paid.\nA charity paying counts too.\nIf they paid, pick somewhere else.",
+        "options": [
+          {
+            "value": "unsheltered",
+            "label": "Outside, in a car, or a place not made for living"
+          },
+          {
+            "value": "safe_haven",
+            "label": "A safe haven program for people from the street"
+          },
+          {
+            "value": "motel_paid",
+            "label": "A motel or hotel paid for by a program or charity"
+          },
+          {
+            "value": "institution",
+            "label": "A hospital, jail, or treatment center"
+          },
+          {
+            "value": "own_housing",
+            "label": "My own place",
+            "labelProxy": "Their own place"
+          }
+        ],
+        "mustMention": [
+          {
+            "concept": "last night, not tonight",
+            "any": [
+              "last night"
+            ],
+            "anyEs": [
+              "anoche"
+            ]
+          },
+          {
+            "concept": "a car is a place not meant for people to live in",
+            "any": [
+              "car"
+            ],
+            "anyEs": [
+              "carro"
+            ]
+          },
+          {
+            "concept": "a garage is a place not meant for people to live in",
+            "any": [
+              "garage"
+            ],
+            "anyEs": [
+              "garaje"
+            ]
+          },
+          {
+            "concept": "a park is a place not meant for people to live in",
+            "any": [
+              "park"
+            ],
+            "anyEs": [
+              "parque"
+            ]
+          },
+          {
+            "concept": "a safe haven is one of the answers",
+            "any": [
+              "safe haven"
+            ],
+            "anyEs": [
+              "refugio seguro"
+            ]
+          },
+          {
+            "concept": "a motel counts only when a program or charity paid",
+            "any": [
+              "charity"
+            ],
+            "anyEs": [
+              "pagó un programa"
+            ]
+          },
+          {
+            "concept": "paying out of pocket is somewhere else",
+            "any": [
+              "somewhere else"
+            ],
+            "anyEs": [
+              "otro lugar"
+            ]
+          }
+        ]
+      },
+      "responseType": "single_select",
+      "options": [
+        {
+          "value": "unsheltered",
+          "label": "Outside, in a vehicle, or a place not meant for people to live in"
+        },
+        {
+          "value": "emergency_shelter",
+          "label": "An emergency shelter"
+        },
+        {
+          "value": "safe_haven",
+          "label": "A safe haven program"
+        },
+        {
+          "value": "motel_paid",
+          "label": "A motel or hotel that a program or charity paid for"
+        },
+        {
+          "value": "transitional_housing",
+          "label": "A transitional housing program"
+        },
+        {
+          "value": "doubled_up",
+          "label": "Staying with family or friends"
+        },
+        {
+          "value": "institution",
+          "label": "A hospital, jail, or treatment facility"
+        },
+        {
+          "value": "own_housing",
+          "label": "My own housing",
+          "labelProxy": "Their own housing"
+        },
+        {
+          "value": "other",
+          "label": "Somewhere else"
+        }
+      ],
+      "allowUnknown": true,
+      "allowDecline": true,
+      "sensitivity": "low",
+      "telemetryEligible": true,
+      "translationKey": "core.living_situation",
+      "readingLevelStatus": "pending",
+      "cognitiveTestingStatus": "pending",
+      "reviewStatus": "placeholder",
+      "wordingProxy": "Where did they stay last night?",
+      "helpText": "Last night, not tonight. Programs write down where a person really stayed the night before. It is also easier to answer about something that already happened. A place not meant for people to live in means a car, a van, a shed, or a garage. It also means a storage unit, an abandoned building, a park, or a bus or train station. Being awake outside all night, with nowhere to sleep, counts as outside. A safe haven is a low barrier program for people coming from the street. Pick the motel choice only when a program or a charity paid for the room. If the person paid for the room, pick “Somewhere else”."
+    },
+    {
+      "id": "housing_trajectory",
+      "version": "0.9.0",
+      "construct": "housing_support_need",
+      "phase": "Housing history",
+      "purpose": "Immediately-prior situation; pathway into homelessness is operationally predictive. Asked of everyone, including people with a place tonight, in a past-tense wording for them: the answer is read by the support-need rule on institutional exits and by the discharge and tenancy soft supports, and never by the chronic homelessness arithmetic, so a person who has a place tonight has the same use for the question as anyone else.",
+      "wording": "Where were you staying right before you ended up with no place to live?",
+      "easyRead": {
+        "wording": "Where did you stay before you had nowhere to live?",
+        "wordingProxy": "Where did they stay before they had nowhere to live?",
+        "helpText": "It can be your own home.\nIt can be a friend's place.\nIt can be a hospital or a jail.\nIt can be a shelter or the street too.\nThis can happen more than once.\nIf it has, think about the last time.\nThe next plan starts from this answer.",
+        "helpTextProxy": "It can be their own home.\nIt can be a friend's place.\nIt can be a hospital or a jail.\nIt can be a shelter or the street too.\nThis can happen more than once.\nIf it has, think about the last time.\nThe next plan starts from this answer.",
+        "housedVariant": {
+          "wording": "Before this place, where did you stay?",
+          "wordingProxy": "Before this place, where did they stay?",
+          "helpText": "This means the place you left right before this one.\nIt does not matter how long ago that was.\nIt can be a shelter or a car.\nIt can be your own place that you lost.\nThis helps plan your next steps and support.\nYou can name a shelter here.\nIt does not count as having no place to live.",
+          "helpTextProxy": "This means the place they left right before this one.\nIt does not matter how long ago that was.\nIt can be a shelter or a car.\nIt can be their own place that they lost.\nThis helps plan their next steps and support.\nThey can name a shelter here.\nIt does not count as having no place to live."
+        },
+        "mustMention": [
+          {
+            "concept": "the time with no place to live",
+            "any": [
+              "no place to live",
+              "nowhere to live"
+            ],
+            "anyEs": [
+              "sin un lugar donde vivir",
+              "sin casa"
+            ]
+          },
+          {
+            "concept": "an earlier shelter stay can be the answer",
+            "any": [
+              "shelter"
+            ],
+            "anyEs": [
+              "albergue"
+            ]
+          },
+          {
+            "concept": "the answer feeds the plan",
+            "any": [
+              "plan"
+            ],
+            "anyEs": [
+              "plan"
+            ]
+          }
+        ]
+      },
+      "responseType": "single_select",
+      "options": [
+        {
+          "value": "own_housing_eviction",
+          "label": "My own housing, and I lost it",
+          "labelProxy": "Their own housing, and they lost it"
+        },
+        {
+          "value": "doubled_up",
+          "label": "Staying with family or friends"
+        },
+        {
+          "value": "institutional_discharge",
+          "label": "A hospital, jail, treatment program, or foster care"
+        },
+        {
+          "value": "motel_hotel",
+          "label": "A motel or hotel"
+        },
+        {
+          "value": "shelter_or_transitional",
+          "label": "An emergency shelter or transitional housing program"
+        },
+        {
+          "value": "unsheltered",
+          "label": "A car, tent, or outside"
+        },
+        {
+          "value": "other",
+          "label": "Somewhere else"
+        }
+      ],
+      "allowUnknown": true,
+      "allowDecline": true,
+      "sensitivity": "moderate",
+      "telemetryEligible": true,
+      "translationKey": "core.housing_trajectory",
+      "readingLevelStatus": "pending",
+      "cognitiveTestingStatus": "pending",
+      "reviewStatus": "placeholder",
+      "wordingProxy": "Where were they staying right before they ended up with no place to live?",
+      "helpText": "It can be your own home, a friend's place, a hospital, or a jail. It can also be a shelter or the street, because this can happen more than once. If it has, think about the most recent time. The next plan starts from this answer.",
+      "helpTextProxy": "It can be their own home, a friend's place, a hospital, or a jail. It can also be a shelter or the street, because this can happen more than once. If it has, think about the most recent time. The next plan starts from this answer.",
+      "housedVariant": {
+        "wording": "Where were you staying before you moved to where you are now?",
+        "wordingProxy": "Where were they staying before they moved to where they are now?",
+        "helpText": "It does not matter how long ago that was. It can be a shelter, a car, or a home of your own that you lost. Your answer helps plan your next steps and your support. If you name a shelter or the street, it is not counted as time with no place to live.",
+        "helpTextProxy": "It does not matter how long ago that was. It can be a shelter, a car, or a home of their own that they lost. Their answer helps plan their next steps and their support. If they name a shelter or the street, it is not counted as time with no place to live."
+      }
+    },
+    {
+      "id": "months_since_permanent_housing",
+      "version": "0.6.0",
+      "construct": "housing_support_need",
+      "phase": "Housing history",
+      "purpose": "Time since last permanent housing.",
+      "wording": "About how many months has it been since you had a permanent place to stay?",
+      "easyRead": {
+        "wording": "Think about your last permanent place. How many months ago was that?",
+        "wordingProxy": "Think about their last permanent place. How many months ago was that?",
+        "helpText": "A permanent place is one you can stay in.\nYou can stay as long as you want.\nYour name does not have to be on a lease.\nAny settled place counts.\nIt counts even if it was not your own.\nA shelter is not a permanent place.\nA jail or a treatment program is not one.\nThere is a choice if you never had one.",
+        "helpTextProxy": "A permanent place is one they can stay in.\nThey can stay as long as they want.\nTheir name does not have to be on a lease.\nAny settled place counts.\nIt counts even if it was not their own.\nA shelter is not a permanent place.\nA jail or a treatment program is not one.\nThere is a choice if they never had one.",
+        "mustMention": [
+          {
+            "concept": "permanent means stay as long as you want",
+            "any": [
+              "permanent"
+            ],
+            "anyEs": [
+              "permanente"
+            ]
+          },
+          {
+            "concept": "a lease is not required",
+            "any": [
+              "lease"
+            ],
+            "anyEs": [
+              "contrato"
+            ]
+          },
+          {
+            "concept": "a shelter is not permanent",
+            "any": [
+              "shelter"
+            ],
+            "anyEs": [
+              "albergue"
+            ]
+          },
+          {
+            "concept": "a jail is not permanent",
+            "any": [
+              "jail"
+            ],
+            "anyEs": [
+              "cárcel"
+            ]
+          },
+          {
+            "concept": "a treatment program is not permanent",
+            "any": [
+              "treatment"
+            ],
+            "anyEs": [
+              "tratamiento"
+            ]
+          }
+        ]
+      },
+      "responseType": "integer_count",
+      "allowUnknown": true,
+      "allowDecline": true,
+      "sensitivity": "low",
+      "telemetryEligible": true,
+      "translationKey": "core.months_since_permanent_housing",
+      "readingLevelStatus": "pending",
+      "cognitiveTestingStatus": "pending",
+      "reviewStatus": "placeholder",
+      "min": 0,
+      "max": 1200,
+      "wordingProxy": "About how many months has it been since they had a permanent place to stay?",
+      "helpText": "Permanent means a place you could stay as long as you wanted, with or without your name on a lease. Any settled place counts, even if it was not your own. A shelter, a jail, or a treatment program is not a permanent place. If you have never had one, there is a choice for that.",
+      "helpTextProxy": "Permanent means a place they could stay as long as they wanted, with or without their name on a lease. Any settled place counts, even if it was not their own. A shelter, a jail, or a treatment program is not a permanent place. If they have never had one, there is a choice for that.",
+      "namedAnswers": [
+        {
+          "value": "never",
+          "label": "I have never had a permanent place",
+          "labelProxy": "They have never had a permanent place",
+          "order": "above_every_number",
+          "semantics": "A real answer, never a missing one: no output may list this item as missing or count the person as less complete for giving it. No rule reads a number from it, so nothing that needs a number changes. Where a rule asks whether it has been 12 months or more since a permanent place, this answer meets that threshold, because never having had one is longer than any number the box accepts. That is the chronicity documentation gate, so this person is now asked the disabling-condition question that a high number would already have opened for them."
+        }
+      ]
+    },
+    {
+      "id": "episode_start",
+      "version": "0.11.0",
+      "construct": "chronicity",
+      "phase": "Housing history",
+      "purpose": "Approximate start of current qualifying episode; HMIS 3.917-aligned (street/ES/SH only per 24 CFR 578.3); approximations permitted per HMIS Data Standards. Asked of everyone whose current situation can still be a qualifying one; for someone with a place tonight it is asked only when there was at least one qualifying time in the window, in the past tense, as history for planning rather than as an input to the continuous-pathway arithmetic.",
+      "wording": "About when did you start staying outside, in an emergency shelter, or in a place not meant for people to live in? Count from when it started this time.",
+      "easyRead": {
+        "wording": "When did you start staying outside or in a shelter? Count from when it started this time.",
+        "wordingProxy": "When did they start staying outside or in a shelter? Count from when it started this time.",
+        "helpText": "A guess is fine.\nThis is about the most recent time.\nIt is not about the first time.\nA short stay in a home does not restart it.\nThat means under 7 nights.\nA short stay in a facility does not restart it.\nThat means under 90 days.\nA place not made for living counts.\nThat means a car, a van, or a shed.\nIt also means a garage or a storage unit.\nIt also means an empty building or a park.\nIt also means a bus or train station.\nA safe haven counts.\nA motel paid for by a program counts too.\nA charity paying counts too.\nTime in transitional housing does not count.",
+        "housedVariant": {
+          "wording": "When did you start staying outside or in a shelter? Think about the last time it happened.",
+          "wordingProxy": "When did they start staying outside or in a shelter? Think about the last time it happened.",
+          "helpText": "A guess is fine.\nThis is about the most recent of those times.\nIt is not about the first one.\nA short stay in a home did not restart it.\nThat means under 7 nights.\nA short stay in a facility did not restart it.\nThat means under 90 days.\nA place not made for living counts.\nThat means a car, a van, or a shed.\nIt also means a garage or a storage unit.\nIt also means an empty building or a park.\nIt also means a bus or train station.\nA safe haven counts.\nA motel paid for by a program counts too.\nA charity paying counts too.\nTime in transitional housing does not count.\nThe chronic homelessness rule reads where you stay now.\nSo this answer is history for the plan.\nIt is not part of that math.",
+          "helpTextProxy": "A guess is fine.\nThis is about the most recent of those times.\nIt is not about the first one.\nA short stay in a home did not restart it.\nThat means under 7 nights.\nA short stay in a facility did not restart it.\nThat means under 90 days.\nA place not made for living counts.\nThat means a car, a van, or a shed.\nIt also means a garage or a storage unit.\nIt also means an empty building or a park.\nIt also means a bus or train station.\nA safe haven counts.\nA motel paid for by a program counts too.\nA charity paying counts too.\nTime in transitional housing does not count.\nThe chronic homelessness rule reads where they stay now.\nSo this answer is history for the plan.\nIt is not part of that math."
+        },
+        "mustMention": [
+          {
+            "concept": "the most recent period, not the first",
+            "any": [
+              "most recent"
+            ],
+            "anyEs": [
+              "más reciente"
+            ]
+          },
+          {
+            "concept": "under 7 nights housed does not restart it",
+            "any": [
+              "7 nights"
+            ],
+            "anyEs": [
+              "7 noches"
+            ]
+          },
+          {
+            "concept": "under 90 days in a facility does not restart it",
+            "any": [
+              "90 days"
+            ],
+            "anyEs": [
+              "90 días"
+            ]
+          },
+          {
+            "concept": "a safe haven counts",
+            "any": [
+              "safe haven"
+            ],
+            "anyEs": [
+              "refugio seguro"
+            ]
+          },
+          {
+            "concept": "transitional housing does not count",
+            "any": [
+              "transitional housing"
+            ],
+            "anyEs": [
+              "vivienda de transición"
+            ]
+          },
+          {
+            "concept": "a park is a place not meant for people to live in",
+            "any": [
+              "park"
+            ],
+            "anyEs": [
+              "parque"
+            ]
+          }
+        ]
+      },
+      "responseType": "year_month_approx",
+      "allowUnknown": true,
+      "allowDecline": true,
+      "sensitivity": "low",
+      "telemetryEligible": true,
+      "translationKey": "core.episode_start",
+      "readingLevelStatus": "pending",
+      "cognitiveTestingStatus": "pending",
+      "reviewStatus": "placeholder",
+      "wordingProxy": "About when did they start staying outside, in an emergency shelter, or in a place not meant for people to live in? Count from when it started this time.",
+      "helpText": "A guess is fine. This is about the most recent time, not the first one. A short stay in a home (under 7 nights) or in a facility (under 90 days) does not start the count over. A place not meant for people to live in means a car, a van, a shed, or a garage. It also means a storage unit, an abandoned building, a park, or a bus or train station. A safe haven counts here. A motel or hotel that a program or a charity paid for counts too. Time in a transitional housing program does not count here.",
+      "housedVariant": {
+        "wording": "About when did you start staying outside, in an emergency shelter, or in a place not meant for people to live in? Think about the last time it happened.",
+        "wordingProxy": "About when did they start staying outside, in an emergency shelter, or in a place not meant for people to live in? Think about the last time it happened.",
+        "helpText": "A guess is fine. This is about the most recent of those times, not the first one. A short stay in a home (under 7 nights) or in a facility (under 90 days) did not start the count over. A place not meant for people to live in means a car, a van, a shed, or a garage. It also means a storage unit, an abandoned building, a park, or a bus or train station. The chronic homelessness rule only looks at where someone is staying now. So this answer is history for the plan, not part of that math. A safe haven counts here. A motel or hotel that a program or a charity paid for counts too. Time in a transitional housing program does not count here."
+      },
+      "askWhen": {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "not",
+            "of": {
+              "kind": "item",
+              "itemId": "living_situation",
+              "op": "in",
+              "value": [
+                "doubled_up",
+                "own_housing",
+                "transitional_housing"
+              ]
+            }
+          },
+          {
+            "kind": "item",
+            "itemId": "occasions_3yr",
+            "op": "gte",
+            "value": 1
+          }
+        ]
+      },
+      "namedAnswers": [
+        {
+          "value": "never",
+          "label": "I have never stayed in any of those places",
+          "labelProxy": "They have never stayed in any of those places",
+          "order": "no_number",
+          "semantics": "A real answer, never a missing one: no output may list this item as missing or count the person as less complete for giving it. There is no date in it, so the continuous-pathway arithmetic is unchanged and still cannot be met, which is the correct result rather than a side effect. Reachable because the question is still asked of anyone in a facility, or in a situation the answers do not settle, and a person there may never have stayed outside or in a shelter at all."
+        }
+      ]
+    },
+    {
+      "id": "occasions_3yr",
+      "version": "0.12.0",
+      "construct": "chronicity",
+      "phase": "Housing history",
+      "purpose": "Occasions in qualifying situations (street/ES/SH) per 24 CFR 578.3; break = 7+ consecutive nights housed (80 FR 75791); no minimum occasion length (FAQ 2752).",
+      "wording": "Think about the past three years. How many separate times have you stayed outside, in an emergency shelter, or in a place not meant for people to live in? Count now as one of them.",
+      "easyRead": {
+        "wording": "Think about the past 3 years. How many separate times have you stayed outside? A shelter counts too. Count now as one of them.",
+        "wordingProxy": "Think about the past 3 years. How many separate times have they stayed outside? A shelter counts too. Count now as one of them.",
+        "helpText": "Time with family or friends does not count.\nTwo times are separate if you were housed between them.\nThat means 7 nights or more.\nMoving from one shelter to another is still one time.\nA camp counts the same way.\nA place not made for living counts.\nThat means a car, a van, or a shed.\nIt also means a garage or a storage unit.\nIt also means an empty building or a park.\nIt also means a bus or train station.\nA safe haven counts.\nA motel paid for by a program or charity counts.\nTime in transitional housing does not count.\nA short jail stay does not start a new time.\nA hospital or treatment stay is the same.\nThat holds if the stay was under 90 days.\nIt also holds if you were outside just before.",
+        "helpTextProxy": "Time with family or friends does not count.\nTwo times are separate if they were housed between them.\nThat means 7 nights or more.\nMoving from one shelter to another is still one time.\nA camp counts the same way.\nA place not made for living counts.\nThat means a car, a van, or a shed.\nIt also means a garage or a storage unit.\nIt also means an empty building or a park.\nIt also means a bus or train station.\nA safe haven counts.\nA motel paid for by a program or charity counts.\nTime in transitional housing does not count.\nA short jail stay does not start a new time.\nA hospital or treatment stay is the same.\nThat holds if the stay was under 90 days.\nIt also holds if they were outside just before.",
+        "housedVariant": {
+          "wording": "Think about the past 3 years. How many separate times did you stay outside? A shelter counts too. 0 is a real answer.",
+          "wordingProxy": "Think about the past 3 years. How many separate times did they stay outside? A shelter counts too. 0 is a real answer.",
+          "helpText": "Where you stay now does not count.\nTime with family or friends does not count.\nTime in your own place does not count.\nTwo times are separate if you were housed between them.\nThat means 7 nights or more.\nMoving from one shelter to another is still one time.\nA camp counts the same way.\nA place not made for living counts.\nThat means a car, a van, or a shed.\nIt also means a garage or a storage unit.\nIt also means an empty building or a park.\nIt also means a bus or train station.\nA safe haven counts.\nA motel paid for by a program or charity counts.\nTime in transitional housing does not count.\nA short jail stay does not start a new time.\nA hospital or treatment stay is the same.\nThat holds if the stay was under 90 days.\nIt also holds if you were outside just before.",
+          "helpTextProxy": "Where they stay now does not count.\nTime with family or friends does not count.\nTime in their own place does not count.\nTwo times are separate if they were housed between them.\nThat means 7 nights or more.\nMoving from one shelter to another is still one time.\nA camp counts the same way.\nA place not made for living counts.\nThat means a car, a van, or a shed.\nIt also means a garage or a storage unit.\nIt also means an empty building or a park.\nIt also means a bus or train station.\nA safe haven counts.\nA motel paid for by a program or charity counts.\nTime in transitional housing does not count.\nA short jail stay does not start a new time.\nA hospital or treatment stay is the same.\nThat holds if the stay was under 90 days.\nIt also holds if they were outside just before."
+        },
+        "mustMention": [
+          {
+            "concept": "the past 3 years",
+            "any": [
+              "3 years",
+              "three years"
+            ],
+            "anyEs": [
+              "3 años"
+            ]
+          },
+          {
+            "concept": "separate times",
+            "any": [
+              "separate"
+            ],
+            "anyEs": [
+              "veces distintas"
+            ]
+          },
+          {
+            "concept": "7 or more nights housed splits two times",
+            "any": [
+              "7 nights",
+              "7 or more nights"
+            ],
+            "anyEs": [
+              "7 noches"
+            ]
+          },
+          {
+            "concept": "a stay under 90 days does not start a new time",
+            "any": [
+              "90 days"
+            ],
+            "anyEs": [
+              "90 días"
+            ]
+          },
+          {
+            "concept": "a safe haven counts",
+            "any": [
+              "safe haven"
+            ],
+            "anyEs": [
+              "refugio seguro"
+            ]
+          },
+          {
+            "concept": "transitional housing does not count",
+            "any": [
+              "transitional housing"
+            ],
+            "anyEs": [
+              "vivienda de transición"
+            ]
+          },
+          {
+            "concept": "time with family or friends does not count",
+            "any": [
+              "family or friends"
+            ],
+            "anyEs": [
+              "familiares o amigos"
+            ]
+          }
+        ]
+      },
+      "responseType": "integer_count",
+      "allowUnknown": true,
+      "allowDecline": true,
+      "sensitivity": "low",
+      "telemetryEligible": true,
+      "translationKey": "core.occasions_3yr",
+      "readingLevelStatus": "pending",
+      "cognitiveTestingStatus": "pending",
+      "reviewStatus": "placeholder",
+      "min": 0,
+      "max": 136,
+      "rangeHint": "This asks about the past 3 years",
+      "wordingProxy": "Think about the past three years. How many separate times have they stayed outside, in an emergency shelter, or in a place not meant for people to live in? Count now as one of them.",
+      "helpText": "Time staying with family or friends does not count here. Two times are separate if there were 7 or more nights in housing between them. Moving from one shelter or camp to another is still the same time. A place not meant for people to live in means a car, a van, a shed, or a garage. It also means a storage unit, an abandoned building, a park, or a bus or train station. A safe haven counts here. A motel or hotel that a program or a charity paid for counts too. Time in a transitional housing program does not count here. A short stay in jail, a hospital, or a treatment center does not start a new time. That is true if the stay was under 90 days, and the time right before it was outside or in a shelter.",
+      "housedVariant": {
+        "wording": "Think about the past three years. How many separate times did you stay outside, in an emergency shelter, or in a place not meant for people to live in, if any? 0 is an ordinary answer.",
+        "wordingProxy": "Think about the past three years. How many separate times did they stay outside, in an emergency shelter, or in a place not meant for people to live in, if any? 0 is an ordinary answer.",
+        "helpText": "Where you are staying now does not count. Time staying with family or friends, or in your own place, is not counted here. Two times are separate if there were 7 or more nights in housing between them. Moving from one shelter or camp to another is still the same time. A place not meant for people to live in means a car, a van, a shed, or a garage. It also means a storage unit, an abandoned building, a park, or a bus or train station. A safe haven counts here. A motel or hotel that a program or a charity paid for counts too. Time in a transitional housing program does not count here. A short stay in jail, a hospital, or a treatment center does not start a new time. That is true if the stay was under 90 days, and the time right before it was outside or in a shelter.",
+        "helpTextProxy": "Where they are staying now does not count. Time staying with family or friends, or in their own place, is not counted here. Two times are separate if there were 7 or more nights in housing between them. Moving from one shelter or camp to another is still the same time. A place not meant for people to live in means a car, a van, a shed, or a garage. It also means a storage unit, an abandoned building, a park, or a bus or train station. A safe haven counts here. A motel or hotel that a program or a charity paid for counts too. Time in a transitional housing program does not count here. A short stay in jail, a hospital, or a treatment center does not start a new time. That is true if the stay was under 90 days, and the time right before it was outside or in a shelter."
+      }
+    },
+    {
+      "id": "months_homeless_3yr",
+      "version": "0.12.0",
+      "construct": "chronicity",
+      "phase": "Housing history",
+      "purpose": "Cumulative qualifying months (street/ES/SH) per 24 CFR 578.3; partial month counts as full month per HMIS Data Standards 3.917.",
+      "wording": "Think about the past three years. About how many months in all have you stayed outside, in an emergency shelter, or in a place not meant for people to live in?",
+      "easyRead": {
+        "wording": "Think about the past 3 years. Add up all the months you stayed outside. A shelter counts too. About how many months is that?",
+        "wordingProxy": "Think about the past 3 years. Add up all the months they stayed outside. A shelter counts too. About how many months is that?",
+        "helpText": "The 3 time questions do overlap.\nEach one is needed.\nThe rule for chronic homelessness is 24 CFR 578.3.\nIt is math over 3 things.\nWhen the most recent time began.\nHow many separate times there have been.\nHow many months they add up to.\nPart of a month counts as a whole month.\nTime with family or friends does not count.\nA place not made for living counts.\nThat means a car, a van, or a shed.\nIt also means a garage or a storage unit.\nIt also means an empty building or a park.\nIt also means a bus or train station.\nA safe haven counts.\nA motel paid for by a program or charity counts.\nTime in transitional housing does not count.\nA short jail stay counts.\nA hospital or treatment stay counts too.\nIt counts if the stay was under 90 days.\nIt also counts if you were outside just before.\nA stay that is still going does not need counting.\nThere is a choice if the number is not known.",
+        "helpTextProxy": "The 3 time questions do overlap.\nEach one is needed.\nThe rule for chronic homelessness is 24 CFR 578.3.\nIt is math over 3 things.\nWhen the most recent time began.\nHow many separate times there have been.\nHow many months they add up to.\nPart of a month counts as a whole month.\nTime with family or friends does not count.\nA place not made for living counts.\nThat means a car, a van, or a shed.\nIt also means a garage or a storage unit.\nIt also means an empty building or a park.\nIt also means a bus or train station.\nA safe haven counts.\nA motel paid for by a program or charity counts.\nTime in transitional housing does not count.\nA short jail stay counts.\nA hospital or treatment stay counts too.\nIt counts if the stay was under 90 days.\nIt also counts if they were outside just before.\nA stay that is still going does not need counting.\nThere is a choice if the number is not known.",
+        "housedVariant": {
+          "wording": "Think about the past 3 years. Add up all the months you stayed outside. A shelter counts too. 0 is a real answer.",
+          "wordingProxy": "Think about the past 3 years. Add up all the months they stayed outside. A shelter counts too. 0 is a real answer.",
+          "helpText": "These questions overlap.\nEach one is needed.\nThe rule for chronic homelessness is 24 CFR 578.3.\nIt is math over 2 things.\nHow many separate times there have been.\nHow many months they add up to.\nPart of a month counts as a whole month.\nTime with family or friends does not count.\nTime in your own place does not count.\nA place not made for living counts.\nThat means a car, a van, or a shed.\nIt also means a garage or a storage unit.\nIt also means an empty building or a park.\nIt also means a bus or train station.\nA safe haven counts.\nA motel paid for by a program or charity counts.\nTime in transitional housing does not count.\nA short jail stay counts.\nA hospital or treatment stay counts too.\nIt counts if the stay was under 90 days.\nIt also counts if you were outside just before.\nA stay that is still going does not need counting.\nThere is a choice if the number is not known.",
+          "helpTextProxy": "These questions overlap.\nEach one is needed.\nThe rule for chronic homelessness is 24 CFR 578.3.\nIt is math over 2 things.\nHow many separate times there have been.\nHow many months they add up to.\nPart of a month counts as a whole month.\nTime with family or friends does not count.\nTime in their own place does not count.\nA place not made for living counts.\nThat means a car, a van, or a shed.\nIt also means a garage or a storage unit.\nIt also means an empty building or a park.\nIt also means a bus or train station.\nA safe haven counts.\nA motel paid for by a program or charity counts.\nTime in transitional housing does not count.\nA short jail stay counts.\nA hospital or treatment stay counts too.\nIt counts if the stay was under 90 days.\nIt also counts if they were outside just before.\nA stay that is still going does not need counting.\nThere is a choice if the number is not known."
+        },
+        "mustMention": [
+          {
+            "concept": "the past 3 years",
+            "any": [
+              "3 years",
+              "three years"
+            ],
+            "anyEs": [
+              "3 años"
+            ]
+          },
+          {
+            "concept": "the rule is 24 CFR 578.3",
+            "any": [
+              "578.3"
+            ],
+            "anyEs": [
+              "578.3"
+            ]
+          },
+          {
+            "concept": "part of a month counts as a whole month",
+            "any": [
+              "whole month"
+            ],
+            "anyEs": [
+              "mes entero"
+            ]
+          },
+          {
+            "concept": "a facility stay under 90 days counts",
+            "any": [
+              "90 days"
+            ],
+            "anyEs": [
+              "90 días"
+            ]
+          },
+          {
+            "concept": "a safe haven counts",
+            "any": [
+              "safe haven"
+            ],
+            "anyEs": [
+              "refugio seguro"
+            ]
+          },
+          {
+            "concept": "transitional housing does not count",
+            "any": [
+              "transitional housing"
+            ],
+            "anyEs": [
+              "vivienda de transición"
+            ]
+          },
+          {
+            "concept": "time with family or friends does not count",
+            "any": [
+              "family or friends"
+            ],
+            "anyEs": [
+              "familiares o amigos"
+            ]
+          }
+        ]
+      },
+      "responseType": "integer_count",
+      "allowUnknown": true,
+      "allowDecline": true,
+      "sensitivity": "low",
+      "telemetryEligible": true,
+      "translationKey": "core.months_homeless_3yr",
+      "readingLevelStatus": "pending",
+      "cognitiveTestingStatus": "pending",
+      "reviewStatus": "placeholder",
+      "min": 0,
+      "max": 36,
+      "rangeHint": "This asks about the past 3 years, so the most is 36",
+      "wordingProxy": "Think about the past three years. About how many months in all have they stayed outside, in an emergency shelter, or in a place not meant for people to live in?",
+      "helpText": "The three time questions do overlap, and each one is needed. HUD's rule for chronic homelessness (24 CFR 578.3) is math over three things: when the most recent time began, how many separate times there have been, and how many months they add up to. Part of a month counts as a whole month. Time staying with family or friends does not count here. A place not meant for people to live in means a car, a van, a shed, or a garage. It also means a storage unit, an abandoned building, a park, or a bus or train station. A safe haven counts here. A motel or hotel that a program or a charity paid for counts too. Time in a transitional housing program does not count here. A short stay in jail, a hospital, or a treatment center counts too. It counts if the stay was under 90 days, and the time right before it was outside or in a shelter. A stay that is still going on does not need to be counted here. If the exact number is not known, there is a choice for that.",
+      "namedAnswers": [
+        {
+          "value": "more_than_12",
+          "label": "More than a year, I am not sure how many months",
+          "labelProxy": "More than a year, they are not sure how many months",
+          "order": "at_least",
+          "lowerBound": 13,
+          "semantics": "A real answer, never a missing one: no output may list this item as missing or count the person as less complete for giving it. It carries a lower bound of 13 months and no upper one, which is exactly what it says: more than a year, and no count. Every rule that reads the 3-year total reads 13, the bottom of the range, so nothing can be opened by it that a total of 13 would not open, and the chronicity documentation gate (12 months or more) opens exactly as it would for a number. The contradiction gate compares ranges rather than numbers, so an episode date implying more than 13 months is no longer read as a disagreement with it. Every screen, every printed copy, the reasoning trace and the downloaded record say “at least 13 months” and never “13 months”: this answer is a floor, and presenting a floor as a figure would put a number in the person’s mouth that they were careful not to give."
+        }
+      ],
+      "housedVariant": {
+        "wording": "Think about the past three years. About how many months in all did you stay outside, in an emergency shelter, or in a place not meant for people to live in? 0 is an ordinary answer.",
+        "wordingProxy": "Think about the past three years. About how many months in all did they stay outside, in an emergency shelter, or in a place not meant for people to live in? 0 is an ordinary answer.",
+        "helpText": "These questions overlap, and each one is needed. HUD's rule for chronic homelessness (24 CFR 578.3) is math over how many separate times there have been, and how many months they add up to. Part of a month counts as a whole month. Time staying with family or friends, or in your own place, does not count here. A place not meant for people to live in means a car, a van, a shed, or a garage. It also means a storage unit, an abandoned building, a park, or a bus or train station. A safe haven counts here. A motel or hotel that a program or a charity paid for counts too. Time in a transitional housing program does not count here. A short stay in jail, a hospital, or a treatment center counts too. It counts if the stay was under 90 days, and the time right before it was outside or in a shelter. A stay that is still going on does not need to be counted here. If the exact number is not known, there is a choice for that.",
+        "helpTextProxy": "These questions overlap, and each one is needed. HUD's rule for chronic homelessness (24 CFR 578.3) is math over how many separate times there have been, and how many months they add up to. Part of a month counts as a whole month. Time staying with family or friends, or in their own place, does not count here. A place not meant for people to live in means a car, a van, a shed, or a garage. It also means a storage unit, an abandoned building, a park, or a bus or train station. A safe haven counts here. A motel or hotel that a program or a charity paid for counts too. Time in a transitional housing program does not count here. A short stay in jail, a hospital, or a treatment center counts too. It counts if the stay was under 90 days, and the time right before it was outside or in a shelter. A stay that is still going on does not need to be counted here. If the exact number is not known, there is a choice for that."
+      }
+    },
+    {
+      "id": "income_any",
+      "version": "0.4.0",
+      "construct": "housing_support_need",
+      "phase": "Strengths and resources",
+      "purpose": "Protective factor with outcome evidence.",
+      "wording": "Do you have any money coming in each month?",
+      "easyRead": {
+        "wording": "Do you get any money each month?",
+        "wordingProxy": "Do they get any money each month?",
+        "helpText": "Any money counts.\nIt can be aid or a job.\nIt can be from family.\nIt can be from people who help you.\nMoney from recycling cans counts.\nMoney that comes some months counts too.",
+        "helpTextProxy": "Any money counts.\nIt can be aid or a job.\nIt can be from family.\nIt can be from people who help them.\nMoney from recycling cans counts.\nMoney that comes some months counts too.",
+        "mustMention": [
+          {
+            "concept": "aid counts",
+            "any": [
+              "aid"
+            ],
+            "anyEs": [
+              "ayuda del gobierno"
+            ]
+          },
+          {
+            "concept": "a job counts",
+            "any": [
+              "job"
+            ],
+            "anyEs": [
+              "trabajo"
+            ]
+          },
+          {
+            "concept": "recycling counts",
+            "any": [
+              "recycling"
+            ],
+            "anyEs": [
+              "reciclar"
+            ]
+          },
+          {
+            "concept": "money from family counts",
+            "any": [
+              "family"
+            ],
+            "anyEs": [
+              "familia"
+            ]
+          },
+          {
+            "concept": "money in some months only still counts",
+            "any": [
+              "some months"
+            ],
+            "anyEs": [
+              "unos meses"
+            ]
+          }
+        ]
+      },
+      "responseType": "single_select",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "allowUnknown": true,
+      "allowDecline": true,
+      "sensitivity": "low",
+      "telemetryEligible": true,
+      "translationKey": "core.income_any",
+      "readingLevelStatus": "pending",
+      "cognitiveTestingStatus": "pending",
+      "reviewStatus": "placeholder",
+      "wordingProxy": "Do they have any money coming in each month?",
+      "helpText": "Any way at all counts: aid, a job, recycling cans, family, or people helping you out. Money that comes some months and not others still counts.",
+      "helpTextProxy": "Any way at all counts: aid, a job, recycling cans, family, or people helping them out. Money that comes some months and not others still counts."
+    },
+    {
+      "id": "housing_worked_before",
+      "version": "0.5.0",
+      "construct": "intervention_discussion",
+      "phase": "Strengths and resources",
+      "purpose": "Protective factor (necessity test: feeds support planning display and SS-R18 offer ONLY; never prioritization, never a determination). Strengths-based counterweight: the one question that asks what already works. Replaced employment_any, which was program-fit-redundant with income_any.",
+      "wording": "Have you ever had a place to stay that was stable for six months or longer?",
+      "wordingProxy": "Have they ever had a place to stay that was stable for six months or longer?",
+      "helpText": "Any place counts, even if it was not your own. Growing up in one place counts too. This is about what has worked, not what went wrong. It helps plan support and never affects priority.",
+      "easyRead": {
+        "wording": "Have you ever had a stable place for 6 months?",
+        "wordingProxy": "Have they ever had a stable place for 6 months?",
+        "helpText": "Any place counts.\nIt counts even if it was not your own.\nGrowing up in one place counts too.\nThis asks what has worked.\nIt does not ask what went wrong.\nIt helps plan support.\nIt never changes your place in line.",
+        "helpTextProxy": "Any place counts.\nIt counts even if it was not their own.\nGrowing up in one place counts too.\nThis asks what has worked.\nIt does not ask what went wrong.\nIt helps plan support.\nIt never changes their place in line.",
+        "mustMention": [
+          {
+            "concept": "six months or longer",
+            "any": [
+              "6 months",
+              "six months"
+            ],
+            "anyEs": [
+              "6 meses",
+              "seis meses"
+            ]
+          },
+          {
+            "concept": "it counts even if the place was not the person's own",
+            "any": [
+              "not your own",
+              "not their own"
+            ],
+            "anyEs": [
+              "no fuera de usted",
+              "no fuera de esa persona"
+            ]
+          },
+          {
+            "concept": "it asks what has worked",
+            "any": [
+              "worked"
+            ],
+            "anyEs": [
+              "ha funcionado"
+            ]
+          },
+          {
+            "concept": "it helps plan support",
+            "any": [
+              "support"
+            ],
+            "anyEs": [
+              "apoyo"
+            ]
+          }
+        ]
+      },
+      "responseType": "single_select",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "allowUnknown": true,
+      "allowDecline": true,
+      "sensitivity": "low",
+      "telemetryEligible": true,
+      "translationKey": "core.housing_worked_before",
+      "readingLevelStatus": "pending",
+      "cognitiveTestingStatus": "pending",
+      "reviewStatus": "placeholder",
+      "helpTextProxy": "Any place counts, even if it was not their own. Growing up in one place counts too. This is about what has worked, not what went wrong. It helps plan support and never affects priority."
+    },
+    {
+      "id": "functional_support_need",
+      "version": "0.7.0",
+      "construct": "housing_support_need",
+      "phase": "Health and safety needs",
+      "purpose": "Concrete capability question; never a diagnosis (CPD-17-01).",
+      "wording": "Say you had housing tomorrow. Would you need regular help from another person to keep it?",
+      "easyRead": {
+        "wording": "Say you had housing tomorrow. Would you need help from another person? Would you need it often?",
+        "wordingProxy": "Say they had housing tomorrow. Would they need help from another person? Would they need it often?",
+        "helpText": "Any kind of help counts.\nIt can be help keeping track of money and bills.\nIt can be help with medicine.\nIt can be help with appointments.\nIt can be help with cleaning.\nThis means help from a person.\nMoney from a program does not count.\nMoney from family or friends does not count either.",
+        "mustMention": [
+          {
+            "concept": "help with bills",
+            "any": [
+              "bills"
+            ],
+            "anyEs": [
+              "cuentas"
+            ]
+          },
+          {
+            "concept": "help with medicine",
+            "any": [
+              "medicine"
+            ],
+            "anyEs": [
+              "medicinas"
+            ]
+          },
+          {
+            "concept": "help with appointments",
+            "any": [
+              "appointments"
+            ],
+            "anyEs": [
+              "citas"
+            ]
+          },
+          {
+            "concept": "help with cleaning",
+            "any": [
+              "cleaning"
+            ],
+            "anyEs": [
+              "limpieza"
+            ]
+          },
+          {
+            "concept": "help from a person",
+            "any": [
+              "a person"
+            ],
+            "anyEs": [
+              "una persona"
+            ]
+          },
+          {
+            "concept": "not money from a program",
+            "any": [
+              "program"
+            ],
+            "anyEs": [
+              "programa"
+            ]
+          },
+          {
+            "concept": "not money from family or friends",
+            "any": [
+              "family or friends"
+            ],
+            "anyEs": [
+              "familia"
+            ]
+          }
+        ]
+      },
+      "responseType": "single_select",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "allowUnknown": true,
+      "allowDecline": true,
+      "sensitivity": "moderate",
+      "telemetryEligible": true,
+      "translationKey": "core.functional_support_need",
+      "readingLevelStatus": "pending",
+      "cognitiveTestingStatus": "pending",
+      "reviewStatus": "placeholder",
+      "wordingProxy": "Say they had housing tomorrow. Would they need regular help from another person to keep it?",
+      "helpText": "Help with anything at all counts. That could be managing money and bills. It could be medicine, appointments, cleaning, or anything else. This means help from a person. Money from a program does not count, and money from family or friends does not count either."
+    },
+    {
+      "id": "crisis_contacts_12mo",
+      "version": "0.3.0",
+      "construct": "housing_support_need",
+      "phase": "Health and safety needs",
+      "purpose": "Emergency-department utilization count over a single 12-month window (CPD-16-11 severity factor); fact count, not stigma disclosure. Retired crisis_contacts_6mo: practitioners reported mixed lookback windows produce unreliable answers.",
+      "wording": "Think about the past 12 months. About how many times have you been to an emergency room?",
+      "easyRead": {
+        "wording": "Think about the past 12 months. How many times did you go to the emergency room?",
+        "wordingProxy": "Think about the past 12 months. How many times did they go to the emergency room?",
+        "helpText": "This means a hospital emergency room.\nUrgent care does not count.\nA regular clinic does not count.\nAny reason counts.\nA guess is fine.",
+        "mustMention": [
+          {
+            "concept": "the past 12 months",
+            "any": [
+              "12 months"
+            ],
+            "anyEs": [
+              "12 meses"
+            ]
+          },
+          {
+            "concept": "a hospital emergency room",
+            "any": [
+              "emergency room"
+            ],
+            "anyEs": [
+              "sala de emergencias"
+            ]
+          },
+          {
+            "concept": "urgent care does not count",
+            "any": [
+              "urgent care"
+            ],
+            "anyEs": [
+              "clínica de urgencias"
+            ]
+          },
+          {
+            "concept": "a regular clinic does not count",
+            "any": [
+              "clinic"
+            ],
+            "anyEs": [
+              "clínica"
+            ]
+          }
+        ]
+      },
+      "responseType": "integer_count",
+      "allowUnknown": true,
+      "allowDecline": true,
+      "sensitivity": "moderate",
+      "telemetryEligible": true,
+      "translationKey": "core.crisis_contacts_12mo",
+      "readingLevelStatus": "pending",
+      "cognitiveTestingStatus": "pending",
+      "reviewStatus": "placeholder",
+      "min": 0,
+      "max": 200,
+      "wordingProxy": "Think about the past 12 months. About how many times have they been to an emergency room?",
+      "helpText": "This means a hospital emergency room. Urgent care or a regular clinic does not count. Any reason counts, and an estimate is fine."
+    },
+    {
+      "id": "health_cold_injury",
+      "version": "0.7.0",
+      "construct": "housing_support_need",
+      "phase": "Health and safety needs",
+      "purpose": "Mortality-risk event history tied to exposure, not recreation (round-3 fix: 'could not get warm' excludes e.g. mountaineering frostbite). Raises support planning level only. Evidence: Hwang 1998 cold-injury OR 8.0. Event, never a diagnosis.",
+      "wording": "Have you ever needed medical care because you could not get warm? Frostbite or hypothermia would count.",
+      "wordingProxy": "Have they ever needed medical care because they could not get warm? Frostbite or hypothermia would count.",
+      "helpText": "Getting hurt by the cold is one of the strongest warning signs that a person's life is in danger without housing. It counts even if you could not get to a doctor. Answering helps match the right level of support. If you prefer not to answer, choose \u201cI prefer not to answer.\u201d",
+      "easyRead": {
+        "wording": "Have you ever needed care because you got too cold? Frostbite counts. Hypothermia counts.",
+        "wordingProxy": "Have they ever needed care because they got too cold? Frostbite counts. Hypothermia counts.",
+        "helpText": "Cold injuries are a strong warning sign.\nThey show that being without housing can be deadly.\nThis is about not being able to get warm.\nIt counts even if you never saw a doctor.\nYour answer helps match the right support.\nYou can say you do not know.\nYou can say you do not want to answer.",
+        "helpTextProxy": "Cold injuries are a strong warning sign.\nThey show that being without housing can be deadly.\nThis is about not being able to get warm.\nIt counts even if they never saw a doctor.\nTheir answer helps match the right support.\nThey can say they do not know.\nThey can say they do not want to answer.",
+        "mustMention": [
+          {
+            "concept": "frostbite counts",
+            "any": [
+              "frostbite"
+            ],
+            "anyEs": [
+              "congelación"
+            ]
+          },
+          {
+            "concept": "hypothermia counts",
+            "any": [
+              "hypothermia"
+            ],
+            "anyEs": [
+              "hipotermia"
+            ]
+          },
+          {
+            "concept": "it is about not being able to get warm",
+            "any": [
+              "warm"
+            ],
+            "anyEs": [
+              "entrar en calor"
+            ]
+          },
+          {
+            "concept": "it counts without a doctor",
+            "any": [
+              "doctor"
+            ],
+            "anyEs": [
+              "médico"
+            ]
+          },
+          {
+            "concept": "the answer only matches support",
+            "any": [
+              "support"
+            ],
+            "anyEs": [
+              "apoyo"
+            ]
+          }
+        ]
+      },
+      "responseType": "single_select",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "allowUnknown": true,
+      "allowDecline": true,
+      "sensitivity": "high",
+      "telemetryEligible": false,
+      "translationKey": "core.health_cold_injury",
+      "readingLevelStatus": "pending",
+      "cognitiveTestingStatus": "pending",
+      "reviewStatus": "placeholder",
+      "helpTextProxy": "Getting hurt by the cold is one of the strongest warning signs that a person's life is in danger without housing. It counts even if they could not get to a doctor. Answering helps match the right level of support. It is always fine to choose \u201cI do not know\u201d or \u201cI prefer not to answer.\u201d"
+    },
+    {
+      "id": "health_heat_injury",
+      "version": "0.6.0",
+      "construct": "housing_support_need",
+      "phase": "Health and safety needs",
+      "purpose": "Mortality-risk event history tied to exposure, the heat counterpart of health_cold_injury (owner flag, 2026-08-01): the instrument asked about deadly cold and not deadly heat. Scoped to 'could not get out of the heat' so a sports or workplace heat illness does not count. Raises support planning level only. Evidence: heat-death surveillance (e.g. Maricopa County annual heat reports) shows people experiencing homelessness carry an outsized share of heat-associated deaths. Event, never a diagnosis.",
+      "wording": "Have you ever needed medical care because you could not get out of the heat? Heat stroke, heat exhaustion, or dehydration would count.",
+      "wordingProxy": "Have they ever needed medical care because they could not get out of the heat? Heat stroke, heat exhaustion, or dehydration would count.",
+      "helpText": "Getting sick from the heat, like getting hurt by the cold, is a strong warning sign that a person's life is in danger without housing. Heavy smoke, like wildfire smoke, counts too, if it meant you needed medical care. It counts even if you could not get to a doctor. Answering helps match the right level of support. If you prefer not to answer, choose \u201cI prefer not to answer.\u201d",
+      "easyRead": {
+        "wording": "Have you ever needed care because of the heat? Heat stroke or heat exhaustion counts. Dehydration counts too.",
+        "wordingProxy": "Have they ever needed care because of the heat? Heat stroke or heat exhaustion counts. Dehydration counts too.",
+        "helpText": "Heat illness is a strong warning sign.\nIt shows that being without housing can be deadly.\nCold injury is a warning sign in the same way.\nThis is about not getting out of the heat.\nHeavy smoke counts too, like wildfire smoke.\nIt counts if the smoke meant you needed care.\nIt counts even if you never saw a doctor.\nYour answer helps match the right support.\nYou can say you do not know.\nYou can say you do not want to answer.",
+        "helpTextProxy": "Heat illness is a strong warning sign.\nIt shows that being without housing can be deadly.\nCold injury is a warning sign in the same way.\nThis is about not getting out of the heat.\nHeavy smoke counts too, like wildfire smoke.\nIt counts if the smoke meant they needed care.\nIt counts even if they never saw a doctor.\nTheir answer helps match the right support.\nThey can say they do not know.\nThey can say they do not want to answer.",
+        "mustMention": [
+          {
+            "concept": "heat stroke counts",
+            "any": [
+              "heat stroke"
+            ],
+            "anyEs": [
+              "golpe de calor"
+            ]
+          },
+          {
+            "concept": "heat exhaustion counts",
+            "any": [
+              "exhaustion"
+            ],
+            "anyEs": [
+              "golpe de calor"
+            ]
+          },
+          {
+            "concept": "dehydration counts",
+            "any": [
+              "dehydration"
+            ],
+            "anyEs": [
+              "falta de agua"
+            ]
+          },
+          {
+            "concept": "heavy smoke counts",
+            "any": [
+              "smoke"
+            ],
+            "anyEs": [
+              "humo"
+            ]
+          },
+          {
+            "concept": "it counts without a doctor",
+            "any": [
+              "doctor"
+            ],
+            "anyEs": [
+              "médico"
+            ]
+          },
+          {
+            "concept": "the answer only matches support",
+            "any": [
+              "support"
+            ],
+            "anyEs": [
+              "apoyo"
+            ]
+          }
+        ]
+      },
+      "responseType": "single_select",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "allowUnknown": true,
+      "allowDecline": true,
+      "sensitivity": "high",
+      "telemetryEligible": false,
+      "translationKey": "core.health_heat_injury",
+      "readingLevelStatus": "pending",
+      "cognitiveTestingStatus": "pending",
+      "reviewStatus": "placeholder",
+      "helpTextProxy": "Getting sick from the heat, like getting hurt by the cold, is a strong warning sign that a person's life is in danger without housing. Heavy smoke, like wildfire smoke, counts too, if it meant they needed medical care. It counts even if they could not get to a doctor. Answering helps match the right level of support. It is always fine to choose \u201cI do not know\u201d or \u201cI prefer not to answer.\u201d"
+    },
+    {
+      "id": "health_overdose_year",
+      "version": "0.8.0",
+      "construct": "housing_support_need",
+      "phase": "Health and safety needs",
+      "purpose": "Mortality-risk event history. Every clause is tied to drinking or drug use, so emergency help for an unrelated reason cannot read as a yes. Raises support planning level only. Event, never a diagnosis; never gates any option.",
+      "wording": "Think about the past 12 months. Have you overdosed? Count it if someone used Narcan on you, or dialed 911 because of your drinking or drug use.",
+      "wordingProxy": "Think about the past 12 months. Have they overdosed? Count it if someone used Narcan on them, or dialed 911 because of their drinking or drug use.",
+      "helpText": "This is only about getting the right support. It never blocks any housing option, and treatment is never required. If you prefer not to answer, choose \u201cI prefer not to answer.\u201d",
+      "easyRead": {
+        "wording": "Think about the past 12 months. Did you overdose? Did anyone use Narcan on you? Did anyone dial 911 about your drinking or drug use?",
+        "wordingProxy": "Think about the past 12 months. Did they overdose? Did anyone use Narcan on them? Did anyone dial 911 about their drinking or drug use?",
+        "helpText": "This is only about getting the right support.\nIt never blocks any housing option.\nTreatment is never required.\nYou can say you do not know.\nYou can say you do not want to answer.",
+        "helpTextProxy": "This is only about getting the right support.\nIt never blocks any housing option.\nTreatment is never required.\nThey can say they do not know.\nThey can say they do not want to answer.",
+        "mustMention": [
+          {
+            "concept": "the past 12 months",
+            "any": [
+              "12 months"
+            ],
+            "anyEs": [
+              "12 meses"
+            ]
+          },
+          {
+            "concept": "an overdose counts",
+            "any": [
+              "overdose"
+            ],
+            "anyEs": [
+              "sobredosis"
+            ]
+          },
+          {
+            "concept": "Narcan counts",
+            "any": [
+              "Narcan"
+            ],
+            "anyEs": [
+              "Narcan"
+            ]
+          },
+          {
+            "concept": "a 911 call counts",
+            "any": [
+              "911"
+            ],
+            "anyEs": [
+              "911"
+            ]
+          },
+          {
+            "concept": "it never blocks a housing option",
+            "any": [
+              "blocks"
+            ],
+            "anyEs": [
+              "bloquea"
+            ]
+          },
+          {
+            "concept": "treatment is never required",
+            "any": [
+              "treatment"
+            ],
+            "anyEs": [
+              "tratamiento"
+            ]
+          }
+        ]
+      },
+      "responseType": "single_select",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "allowUnknown": true,
+      "allowDecline": true,
+      "sensitivity": "high",
+      "telemetryEligible": false,
+      "translationKey": "core.health_overdose_year",
+      "readingLevelStatus": "pending",
+      "cognitiveTestingStatus": "pending",
+      "reviewStatus": "placeholder",
+      "helpTextProxy": "This is only about getting the right support. It never blocks any housing option, and treatment is never required. It is always fine to choose \u201cI do not know\u201d or \u201cI prefer not to answer.\u201d"
+    },
+    {
+      "id": "health_suicide_attempt_year",
+      "version": "0.5.0",
+      "construct": "housing_support_need",
+      "phase": "Health and safety needs",
+      "purpose": "Mortality-risk event history (necessity test: raises support planning level only; suicide-attempt event-history evidence, Hwang 1998 / DESC VAT concept). Event, never a diagnosis; shown on screen only, never printed.",
+      "wording": "Have you tried to end your life in the past 12 months?",
+      "wordingProxy": "Think about the past 12 months. As far as you know, have they tried to end their life?",
+      "helpText": "If you are having thoughts like this right now, you can dial or text 988 at any hour. Someone will listen. Your answer helps match support and never counts against you. If you prefer not to answer, choose \u201cI prefer not to answer.\u201d",
+      "easyRead": {
+        "wording": "Think about the past 12 months. Have you tried to end your life?",
+        "wordingProxy": "Think about the past 12 months. Have they tried to end their life? Answer as well as you know.",
+        "helpText": "You can dial or text 988 at any hour.\nSomeone will listen.\nYour answer helps match support.\nIt never counts against you.\nYou can say you do not want to answer.",
+        "helpTextProxy": "They can dial or text 988 at any hour.\nSomeone will listen.\nTheir answer helps match support.\nIt never counts against them.\nThey can say they do not want to answer.",
+        "mustMention": [
+          {
+            "concept": "the past 12 months",
+            "any": [
+              "12 months"
+            ],
+            "anyEs": [
+              "12 meses"
+            ]
+          },
+          {
+            "concept": "988 is there at any hour",
+            "any": [
+              "988"
+            ],
+            "anyEs": [
+              "988"
+            ]
+          },
+          {
+            "concept": "it never counts against the person",
+            "any": [
+              "counts against"
+            ],
+            "anyEs": [
+              "cuenta en su contra"
+            ]
+          }
+        ]
+      },
+      "responseType": "single_select",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "allowUnknown": true,
+      "allowDecline": true,
+      "sensitivity": "high",
+      "telemetryEligible": false,
+      "translationKey": "core.health_suicide_attempt_year",
+      "readingLevelStatus": "pending",
+      "cognitiveTestingStatus": "pending",
+      "reviewStatus": "placeholder",
+      "helpTextProxy": "If they are having thoughts like this right now, they can dial or text 988 at any hour. Someone will listen. Their answer helps match support and never counts against them. It is always fine to choose “I do not know” or “I prefer not to answer.”"
+    },
+    {
+      "id": "barrier_missing_id",
+      "version": "0.6.0",
+      "construct": "intervention_discussion",
+      "phase": "Practical needs",
+      "purpose": "Practical barrier; feeds discussion set and documentation effort estimate.",
+      "wording": "Do you have your ID and papers that show who you are? If not, could you get them within a few days?",
+      "easyRead": {
+        "wording": "Do you have your ID and papers? If not, could you get them in a few days?",
+        "wordingProxy": "Do they have their ID and papers? If not, could they get them in a few days?",
+        "helpText": "ID means a state ID or driver license.\nIt also means a birth certificate.\nIt also means a Social Security card.\nSay no if getting them would cost money.\nSay no if you would have to travel.\nSay no if you must ask a far away office.\nHaving some but not all is still a no.\nHelp getting papers back can be offered.\nIt is never required.",
+        "helpTextProxy": "ID means a state ID or driver license.\nIt also means a birth certificate.\nIt also means a Social Security card.\nSay no if getting them would cost money.\nSay no if they would have to travel.\nSay no if they must ask a far away office.\nHaving some but not all is still a no.\nHelp getting papers back can be offered.\nIt is never required.",
+        "mustMention": [
+          {
+            "concept": "a driver license is ID",
+            "any": [
+              "driver license"
+            ],
+            "anyEs": [
+              "licencia de manejar"
+            ]
+          },
+          {
+            "concept": "a birth certificate is ID",
+            "any": [
+              "birth certificate"
+            ],
+            "anyEs": [
+              "acta de nacimiento"
+            ]
+          },
+          {
+            "concept": "a Social Security card is ID",
+            "any": [
+              "Social Security"
+            ],
+            "anyEs": [
+              "Seguro Social"
+            ]
+          },
+          {
+            "concept": "travel makes it a no",
+            "any": [
+              "travel"
+            ],
+            "anyEs": [
+              "viaje"
+            ]
+          },
+          {
+            "concept": "having some but not all is still a no",
+            "any": [
+              "some but not all",
+              "some of them, but not all"
+            ],
+            "anyEs": [
+              "algunos, pero no todos"
+            ]
+          }
+        ]
+      },
+      "responseType": "single_select",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "allowUnknown": true,
+      "allowDecline": true,
+      "sensitivity": "low",
+      "telemetryEligible": true,
+      "translationKey": "core.barrier_missing_id",
+      "readingLevelStatus": "pending",
+      "cognitiveTestingStatus": "pending",
+      "reviewStatus": "placeholder",
+      "wordingProxy": "Do they have their ID and papers that show who they are? If not, could they get them within a few days?",
+      "helpText": "ID means things like a state ID or driver license, a birth certificate, or a Social Security card. Answer no if getting them would mean paying, traveling, or asking an office far away. Having some of them, but not all, is still a no. Help getting papers back can be offered. It is never required."
+    },
+    {
+      "id": "pets_any",
+      "version": "0.3.0",
+      "construct": "intervention_discussion",
+      "phase": "Practical needs",
+      "purpose": "Match-relevant household fact: pets are among the strongest housing-search barriers and people refuse placements rather than leave an animal. Feeds a flag and an offer-only support; never any determination.",
+      "wording": "Do you have any pets or other animals that stay with you?",
+      "wordingProxy": "Do they have any pets or other animals that stay with them?",
+      "helpText": "One or more, any kind. A service animal or an emotional support animal counts here. An animal staying with someone else for now counts too. Pets never affect your place in line or any result here. Knowing helps find housing that works for you and your animals.",
+      "easyRead": {
+        "wording": "Do you have pets or animals that stay with you?",
+        "wordingProxy": "Do they have pets or animals that stay with them?",
+        "helpText": "One animal counts.\nMore than one counts.\nAny kind counts.\nA service animal counts.\nAn emotional support animal counts.\nAn animal staying with someone else counts.\nPets never change your place in line.\nPets never change any result.\nKnowing helps find housing that works for you.",
+        "helpTextProxy": "One animal counts.\nMore than one counts.\nAny kind counts.\nA service animal counts.\nAn emotional support animal counts.\nAn animal staying with someone else counts.\nPets never change their place in line.\nPets never change any result.\nKnowing helps find housing that works for them.",
+        "mustMention": [
+          {
+            "concept": "a service animal counts",
+            "any": [
+              "service animal"
+            ],
+            "anyEs": [
+              "animal de servicio"
+            ]
+          },
+          {
+            "concept": "an emotional support animal counts",
+            "any": [
+              "emotional support animal"
+            ],
+            "anyEs": [
+              "animal de apoyo emocional"
+            ]
+          },
+          {
+            "concept": "pets never change place in line",
+            "any": [
+              "place in line"
+            ],
+            "anyEs": [
+              "lugar en la fila"
+            ]
+          }
+        ]
+      },
+      "responseType": "single_select",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "allowUnknown": true,
+      "allowDecline": true,
+      "sensitivity": "low",
+      "telemetryEligible": true,
+      "translationKey": "core.pets_any",
+      "readingLevelStatus": "pending",
+      "cognitiveTestingStatus": "pending",
+      "reviewStatus": "placeholder",
+      "helpTextProxy": "One or more, any kind. A service animal or an emotional support animal counts here. An animal staying with someone else for now counts too. Pets never affect their place in line or any result here. Knowing helps find housing that works for them and their animals."
+    }
+  ],
+  "modules": [
+    {
+      "id": "pets",
+      "title": "About your pets",
+      "phase": "Practical needs",
+      "entryCondition": {
+        "kind": "item",
+        "itemId": "pets_any",
+        "op": "eq",
+        "value": "yes"
+      },
+      "items": [
+        {
+          "id": "pet_paperwork",
+          "version": "0.7.0",
+          "construct": "intervention_discussion",
+          "purpose": "Whether an assistance-animal letter already exists. The reasonable-accommodation duty is statutory (Fair Housing Act, 42 U.S.C. 3604(f)(3)(B), and Section 504 for federally assisted housing), so a housing provider still has to consider an assistance animal; HUD withdrew its explanatory guidance, FHEO Notice 2020-01, on 2025-09-17, which makes the documentation practice less settled, not the duty. Having a letter in hand removes a common delay in the housing search. Feeds an offer-only support; never any determination.",
+          "wording": "Do you have a letter for your animals?",
+          "wordingProxy": "Do they have a letter for their animals?",
+          "helpText": "It can be a letter for a service animal, or one for an emotional support animal. Vet records or a license are not the same thing. If there is no letter, help getting one can be offered. It is never required, and there is no wrong answer. A service animal is trained to do a specific task. A service animal does not need a letter, but some people have one. An emotional support animal does not have to be trained. Any licensed health professional who treats you can write that letter. Tell the assessor what kind of animals you have, and how many. That helps with the housing search.",
+          "easyRead": {
+            "wording": "Is there a letter for your animals? Yes or no is fine.",
+            "wordingProxy": "Is there a letter for their animals? Yes or no is fine.",
+            "helpText": "It can be a letter for a service animal.\nIt can be a letter for an emotional support animal.\nVet records are not the same thing.\nA license is not the same thing.\nIf there is no letter, help can be offered.\nIt is never required.\nThere is no wrong answer.\nA service animal is trained to do a task.\nA service animal does not need a letter.\nAn emotional support animal does not need training.\nA health worker who treats you can write the letter.\nSay what kind of animals you have.\nSay how many.\nThat helps the housing search.",
+            "helpTextProxy": "It can be a letter for a service animal.\nIt can be a letter for an emotional support animal.\nVet records are not the same thing.\nA license is not the same thing.\nIf there is no letter, help can be offered.\nIt is never required.\nThere is no wrong answer.\nA service animal is trained to do a task.\nA service animal does not need a letter.\nAn emotional support animal does not need training.\nA health worker who treats them can write the letter.\nIt helps to say what kind of animals they have.\nIt helps to say how many.\nThat helps the housing search.",
+            "mustMention": [
+              {
+                "concept": "a service animal letter",
+                "any": [
+                  "service animal"
+                ],
+                "anyEs": [
+                  "animal de servicio"
+                ]
+              },
+              {
+                "concept": "an emotional support animal letter",
+                "any": [
+                  "emotional support animal"
+                ],
+                "anyEs": [
+                  "animal de apoyo emocional"
+                ]
+              },
+              {
+                "concept": "vet records are not the letter",
+                "any": [
+                  "vet records"
+                ],
+                "anyEs": [
+                  "registros"
+                ]
+              },
+              {
+                "concept": "a license is not the letter",
+                "any": [
+                  "license"
+                ],
+                "anyEs": [
+                  "licencia"
+                ]
+              },
+              {
+                "concept": "a service animal is trained, an emotional support animal need not be",
+                "any": [
+                  "trained",
+                  "training"
+                ],
+                "anyEs": [
+                  "entrenado"
+                ]
+              },
+              {
+                "concept": "how many animals matters for the search",
+                "any": [
+                  "how many"
+                ],
+                "anyEs": [
+                  "cuántos"
+                ]
+              }
+            ]
+          },
+          "responseType": "single_select",
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes"
+            },
+            {
+              "value": "no",
+              "label": "No"
+            }
+          ],
+          "allowUnknown": true,
+          "allowDecline": true,
+          "sensitivity": "low",
+          "telemetryEligible": true,
+          "translationKey": "modules.pets.pet_paperwork",
+          "readingLevelStatus": "pending",
+          "cognitiveTestingStatus": "pending",
+          "reviewStatus": "placeholder",
+          "helpTextSelf": "It can be a letter for a service animal, or one for an emotional support animal. Vet records or a license are not the same thing. If there is no letter, help getting one can be offered. It is never required, and there is no wrong answer. A service animal is trained to do a specific task. A service animal does not need a letter, but some people have one. An emotional support animal does not have to be trained. Any licensed health professional who treats you can write that letter. It is worth saying what kind of animals you have, and how many, at the housing help office. That helps with the search.",
+          "helpTextProxy": "It can be a letter for a service animal, or one for an emotional support animal. Vet records or a license are not the same thing. If there is no letter, help getting one can be offered. It is never required, and there is no wrong answer. A service animal is trained to do a specific task. A service animal does not need a letter, but some people have one. An emotional support animal does not have to be trained. Any licensed health professional who treats them can write that letter. It helps the housing search to know what kind of animals they have, and how many."
+        }
+      ]
+    },
+    {
+      "id": "adult_context",
+      "title": "Adult context",
+      "phase": "Who this is about",
+      "entryCondition": {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "item",
+            "itemId": "age_category",
+            "op": "eq",
+            "value": "18_24"
+          },
+          {
+            "kind": "item",
+            "itemId": "age_category",
+            "op": "eq",
+            "value": "25_34"
+          },
+          {
+            "kind": "item",
+            "itemId": "age_category",
+            "op": "eq",
+            "value": "35_44"
+          },
+          {
+            "kind": "item",
+            "itemId": "age_category",
+            "op": "eq",
+            "value": "45_54"
+          },
+          {
+            "kind": "item",
+            "itemId": "age_category",
+            "op": "eq",
+            "value": "55_59"
+          },
+          {
+            "kind": "item",
+            "itemId": "age_category",
+            "op": "eq",
+            "value": "60_61"
+          },
+          {
+            "kind": "item",
+            "itemId": "age_category",
+            "op": "eq",
+            "value": "62_plus"
+          },
+          {
+            "kind": "item",
+            "itemId": "age_category",
+            "op": "missing"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "military_service",
+          "version": "0.5.0",
+          "construct": "gating",
+          "purpose": "Single gating item (HMIS 3.07): opens the SSVF / HUD-VASH / HCHV pathway present in most CoCs. Asked at household level because SSVF serves veteran families, so a non-veteran respondent with a veteran in the household still reaches the veteran resource system. Asked only of adults: the item sits in the conditional \"Adult context\" module (named \"Service history\" until its rename), entered by every age band except under 18 (HUD Core Elements of Coordinated Entry uses this exact skip as its worked example). A skipped answer is missing, never a no.",
+          "wording": "Have you, or anyone in your household, ever been in the United States military? Going to boot camp or basic training counts too.",
+          "easyRead": {
+            "wording": "Have you ever been in the United States military? Has anyone in your home? Boot camp or basic training counts.",
+            "wordingProxy": "Have they ever been in the United States military? Has anyone in their home? Boot camp or basic training counts.",
+            "helpText": "The National Guard counts.\nThe Reserves count.\nAny length of service counts.\nAny kind of discharge counts.",
+            "mustMention": [
+              {
+                "concept": "boot camp counts",
+                "any": [
+                  "boot camp"
+                ],
+                "anyEs": [
+                  "entrenamiento básico"
+                ]
+              },
+              {
+                "concept": "basic training counts",
+                "any": [
+                  "basic training"
+                ],
+                "anyEs": [
+                  "entrenamiento básico"
+                ]
+              },
+              {
+                "concept": "the National Guard counts",
+                "any": [
+                  "National Guard"
+                ],
+                "anyEs": [
+                  "Guardia Nacional"
+                ]
+              },
+              {
+                "concept": "the Reserves count",
+                "any": [
+                  "Reserves"
+                ],
+                "anyEs": [
+                  "Reserva"
+                ]
+              },
+              {
+                "concept": "any discharge counts",
+                "any": [
+                  "discharge"
+                ],
+                "anyEs": [
+                  "baja"
+                ]
+              }
+            ]
+          },
+          "responseType": "single_select",
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes"
+            },
+            {
+              "value": "no",
+              "label": "No"
+            }
+          ],
+          "allowUnknown": true,
+          "allowDecline": true,
+          "sensitivity": "low",
+          "telemetryEligible": true,
+          "translationKey": "core.military_service",
+          "readingLevelStatus": "pending",
+          "cognitiveTestingStatus": "pending",
+          "reviewStatus": "placeholder",
+          "wordingProxy": "Have they, or anyone in their household, ever been in the United States military? Going to boot camp or basic training counts too.",
+          "helpText": "The National Guard and the Reserves count. Any length of service counts, and so does any kind of discharge."
+        },
+        {
+          "id": "barrier_active_eviction",
+          "version": "0.3.0",
+          "construct": "intervention_discussion",
+          "phase": "Practical needs",
+          "purpose": "Practical/legal barrier; feeds discussion set; not criminal history.",
+          "wording": "Is there an eviction case against you, or has a judge already ruled on one?",
+          "easyRead": {
+            "wording": "Is there a court case to evict you? Or did a judge already decide one?",
+            "wordingProxy": "Is there a court case to evict them? Or did a judge already decide one?",
+            "helpText": "This means a case filed in court.\nA letter from a landlord is not a court case.\nA notice from a landlord is not one either.\nAn old case from years ago does not count.",
+            "mustMention": [
+              {
+                "concept": "a case filed in court",
+                "any": [
+                  "court"
+                ],
+                "anyEs": [
+                  "corte"
+                ]
+              },
+              {
+                "concept": "a landlord letter is not a court case",
+                "any": [
+                  "landlord"
+                ],
+                "anyEs": [
+                  "dueño"
+                ]
+              },
+              {
+                "concept": "a case a judge already ruled on counts",
+                "any": [
+                  "judge"
+                ],
+                "anyEs": [
+                  "juez"
+                ]
+              },
+              {
+                "concept": "an old case from years ago does not count",
+                "any": [
+                  "years"
+                ],
+                "anyEs": [
+                  "años"
+                ]
+              }
+            ]
+          },
+          "responseType": "single_select",
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes"
+            },
+            {
+              "value": "no",
+              "label": "No"
+            }
+          ],
+          "allowUnknown": true,
+          "allowDecline": true,
+          "sensitivity": "low",
+          "telemetryEligible": true,
+          "translationKey": "core.barrier_active_eviction",
+          "readingLevelStatus": "pending",
+          "cognitiveTestingStatus": "pending",
+          "reviewStatus": "placeholder",
+          "wordingProxy": "Is there an eviction case against them, or has a judge already ruled on one?",
+          "helpText": "This means a case filed in court. A letter or notice from a landlord is not a court case. An old case that ended years ago does not count."
+        }
+      ]
+    },
+    {
+      "id": "chronicity_documentation",
+      "title": "Chronicity documentation",
+      "phase": "Health and safety needs",
+      "entryCondition": {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "item",
+            "itemId": "months_homeless_3yr",
+            "op": "gte",
+            "value": 12
+          },
+          {
+            "kind": "item",
+            "itemId": "occasions_3yr",
+            "op": "gte",
+            "value": 4
+          },
+          {
+            "kind": "item",
+            "itemId": "months_since_permanent_housing",
+            "op": "gte",
+            "value": 12
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "item",
+                "itemId": "living_situation",
+                "op": "in",
+                "value": [
+                  "unsheltered",
+                  "emergency_shelter",
+                  "safe_haven",
+                  "motel_paid",
+                  "institution",
+                  "other"
+                ]
+              },
+              {
+                "kind": "any",
+                "of": [
+                  {
+                    "kind": "item",
+                    "itemId": "months_homeless_3yr",
+                    "op": "missing"
+                  },
+                  {
+                    "kind": "item",
+                    "itemId": "occasions_3yr",
+                    "op": "missing"
+                  },
+                  {
+                    "kind": "item",
+                    "itemId": "months_since_permanent_housing",
+                    "op": "missing"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "disabling_condition",
+          "version": "0.3.0",
+          "construct": "chronicity",
+          "purpose": "HMIS 3.08-style disabling condition, asked only where chronicity requires it (CPD-17-01: no diagnosis disclosure).",
+          "wording": "Do you have a long-term condition that makes it harder to live on your own? You do not need to say what it is.",
+          "easyRead": {
+            "wording": "Do you have a condition that lasts a long time? Does it make living on your own harder? You do not have to say what it is.",
+            "wordingProxy": "Do they have a condition that lasts a long time? Does it make living on their own harder? There is no need to say what it is.",
+            "helpText": "It can be a physical health problem.\nIt can be a mental health problem.\nIt can be a disability.\nIt can be a problem with drinking or drugs.\nIt counts if it will last a long time.\nIt counts even if you are getting by now.\nYou still do not have to say what it is.",
+            "helpTextProxy": "It can be a physical health problem.\nIt can be a mental health problem.\nIt can be a disability.\nIt can be a problem with drinking or drugs.\nIt counts if it will last a long time.\nIt counts even if they are getting by now.\nThere is still no need to say what it is.",
+            "mustMention": [
+              {
+                "concept": "a physical health problem counts",
+                "any": [
+                  "physical"
+                ],
+                "anyEs": [
+                  "física"
+                ]
+              },
+              {
+                "concept": "a mental health problem counts",
+                "any": [
+                  "mental"
+                ],
+                "anyEs": [
+                  "mental"
+                ]
+              },
+              {
+                "concept": "drinking or drugs can count",
+                "any": [
+                  "drinking or drugs"
+                ],
+                "anyEs": [
+                  "alcohol o las drogas"
+                ]
+              },
+              {
+                "concept": "it has to be expected to last a long time",
+                "any": [
+                  "long time"
+                ],
+                "anyEs": [
+                  "mucho tiempo"
+                ]
+              },
+              {
+                "concept": "nobody has to say what it is",
+                "any": [
+                  "say what it is"
+                ],
+                "anyEs": [
+                  "decir cuál es"
+                ]
+              }
+            ]
+          },
+          "responseType": "single_select",
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes"
+            },
+            {
+              "value": "no",
+              "label": "No"
+            }
+          ],
+          "allowUnknown": true,
+          "allowDecline": true,
+          "sensitivity": "high",
+          "telemetryEligible": false,
+          "translationKey": "modules.chronicity.disabling_condition",
+          "readingLevelStatus": "pending",
+          "cognitiveTestingStatus": "pending",
+          "reviewStatus": "placeholder",
+          "wordingProxy": "Do they have a long-term condition that makes it harder to live on their own? There is no need to say what it is.",
+          "helpText": "This can be a physical health problem, a mental health problem, a disability, or a problem with drinking or drugs. It counts if it is expected to last a long time. It counts even if you are getting by right now. You still do not have to say what it is.",
+          "helpTextProxy": "This can be a physical health problem, a mental health problem, a disability, or a problem with drinking or drugs. It counts if it is expected to last a long time. It counts even if they are getting by right now. There is still no need to say what it is."
+        }
+      ],
+      "insertAfter": "housing_worked_before"
+    },
+    {
+      "id": "institutional_stay",
+      "title": "About the facility stay",
+      "phase": "Housing history",
+      "entryCondition": {
+        "kind": "item",
+        "itemId": "living_situation",
+        "op": "eq",
+        "value": "institution"
+      },
+      "items": [
+        {
+          "id": "inst_stay_length",
+          "version": "0.4.0",
+          "construct": "chronicity",
+          "purpose": "578.3 \u201cchronically homeless\u201d (1)(ii) has two halves and this item answers both: a stay under 90 days entered from street/ES/SH does not BREAK the episode, AND the time in it IS INCLUDED in the 12-month total. The two-way version of this item (under 90 / 90 or more) could answer the first half and carried no length at all, so nothing was ever included. Bands, not a day count: a person in the middle of a stay can answer a band honestly, and each band credits its LOWER bound so an estimate can only round against the pathway (80 FR 75791 p.75802; HMIS operationalization).",
+          "wording": "How long have you been in the facility so far?",
+          "wordingProxy": "How long have they been in the facility so far?",
+          "easyRead": {
+            "wording": "How long have you been in this facility? Count only this stay.",
+            "wordingProxy": "How long have they been in this facility? Count only this stay.",
+            "helpText": "This is about this stay only.\nCount from the day you went in.\nA guess is fine.\n90 days is about 3 months.",
+            "helpTextProxy": "This is about this stay only.\nCount from the day they went in.\nA guess is fine.\n90 days is about 3 months.",
+            "mustMention": [
+              {
+                "concept": "this stay only",
+                "any": [
+                  "this stay"
+                ],
+                "anyEs": [
+                  "esta estancia"
+                ]
+              },
+              {
+                "concept": "90 days is the boundary",
+                "any": [
+                  "90 days"
+                ],
+                "anyEs": [
+                  "90 días"
+                ]
+              }
+            ]
+          },
+          "responseType": "single_select",
+          "options": [
+            {
+              "value": "under_1_month",
+              "label": "Less than one month"
+            },
+            {
+              "value": "one_to_two_months",
+              "label": "About one to two months"
+            },
+            {
+              "value": "two_to_90_days",
+              "label": "About two months, but less than 90 days"
+            },
+            {
+              "value": "ninety_plus",
+              "label": "90 days or more"
+            }
+          ],
+          "allowUnknown": true,
+          "allowDecline": true,
+          "sensitivity": "moderate",
+          "telemetryEligible": true,
+          "translationKey": "modules.inst.stay_length",
+          "readingLevelStatus": "pending",
+          "cognitiveTestingStatus": "pending",
+          "reviewStatus": "placeholder",
+          "helpText": "This is about this stay only. Count from the day you went in this time. An estimate is fine. 90 days is about three months.",
+          "helpTextProxy": "This is about this stay only. Count from the day they went in this time. An estimate is fine. 90 days is about three months."
+        },
+        {
+          "id": "inst_prior_situation",
+          "version": "0.5.0",
+          "construct": "chronicity",
+          "purpose": "578.3(2): qualification requires street/ES/SH immediately before entering the facility.",
+          "wording": "Just before you went in, were you staying outside or in an emergency shelter? A place not meant for people to live in counts too.",
+          "wordingProxy": "Just before they went in, were they staying outside or in an emergency shelter? A place not meant for people to live in counts too.",
+          "easyRead": {
+            "wording": "Think about the night before you went in. Were you staying outside or in a shelter?",
+            "wordingProxy": "Think about the night before they went in. Were they staying outside or in a shelter?",
+            "helpText": "This means the night before going in.\nA place not made for living counts too.\nThat means a car, a van, or a shed.\nIt also means a garage or a storage unit.\nIt also means an empty building or a park.\nIt also means a bus or train station.",
+            "mustMention": [
+              {
+                "concept": "the night before going in",
+                "any": [
+                  "night before"
+                ],
+                "anyEs": [
+                  "noche antes de entrar"
+                ]
+              },
+              {
+                "concept": "a car is a place not meant for people to live in",
+                "any": [
+                  "car"
+                ],
+                "anyEs": [
+                  "carro"
+                ]
+              },
+              {
+                "concept": "a park is a place not meant for people to live in",
+                "any": [
+                  "park"
+                ],
+                "anyEs": [
+                  "parque"
+                ]
+              }
+            ]
+          },
+          "responseType": "single_select",
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes"
+            },
+            {
+              "value": "no",
+              "label": "No"
+            }
+          ],
+          "allowUnknown": true,
+          "allowDecline": true,
+          "sensitivity": "moderate",
+          "telemetryEligible": true,
+          "translationKey": "modules.inst.prior_situation",
+          "readingLevelStatus": "pending",
+          "cognitiveTestingStatus": "pending",
+          "reviewStatus": "placeholder",
+          "helpText": "This means the night before going in. A place not meant for people to live in means a car, a van, a shed, or a garage. It also means a storage unit, an abandoned building, a park, or a bus or train station."
+        },
+        {
+          "id": "inst_discharge_soon",
+          "version": "0.3.0",
+          "construct": "housing_support_need",
+          "purpose": "Discharge-timing urgency (CMS discharge-planning concept + round-3 review): a known exit within days means planning must happen now, before discharge. Feeds a reassessment trigger only; never changes any band.",
+          "wording": "Do you expect to leave this facility within the next few days?",
+          "wordingProxy": "Are they expected to leave the facility within the next few days?",
+          "helpText": "If the day to leave is close, planning starts now. That way nobody walks out to the street on the day they leave.",
+          "easyRead": {
+            "wording": "Will you leave this facility in the next few days?",
+            "wordingProxy": "Will they leave this facility in the next few days?",
+            "helpText": "Planning starts now if the day to leave is close.\nThat way nobody leaves to the street.\nNobody should leave with nowhere to go.",
+            "mustMention": [
+              {
+                "concept": "nobody leaves to the street",
+                "any": [
+                  "street"
+                ],
+                "anyEs": [
+                  "calle"
+                ]
+              },
+              {
+                "concept": "planning starts now",
+                "any": [
+                  "plan"
+                ],
+                "anyEs": [
+                  "plan"
+                ]
+              }
+            ]
+          },
+          "responseType": "single_select",
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes, within days"
+            },
+            {
+              "value": "no",
+              "label": "No, or not for a while"
+            }
+          ],
+          "allowUnknown": true,
+          "allowDecline": true,
+          "sensitivity": "moderate",
+          "telemetryEligible": true,
+          "translationKey": "modules.institutional.inst_discharge_soon",
+          "readingLevelStatus": "pending",
+          "cognitiveTestingStatus": "pending",
+          "reviewStatus": "placeholder"
+        }
+      ]
+    },
+    {
+      "id": "safety_leaving",
+      "title": "Help leaving",
+      "phase": "Safety",
+      "entryCondition": {
+        "kind": "item",
+        "itemId": "safety_fleeing_violence",
+        "op": "eq",
+        "value": "yes"
+      },
+      "insertAfter": "safety_fleeing_violence",
+      "survivorDirected": true,
+      "items": [
+        {
+          "id": "safety_leave_help",
+          "version": "0.4.0",
+          "construct": "immediate_action",
+          "purpose": "HUD Category 4 covers people 'fleeing, or attempting to flee' (24 CFR 578.3). This asks the attempting-to-flee half directly, in the survivor's own terms, and is trauma-informed survivor choice: it never gates housing, and 'not right now' is respected.",
+          "wording": "Do you want help getting away from the person or place that is not safe?",
+          "wordingProxy": "Do they want help getting away from the person or place that is not safe?",
+          "helpText": "There is no wrong answer and nothing is required. Housing help continues either way.",
+          "easyRead": {
+            "wording": "Do you want help to get away? This means the person or place that is not safe.",
+            "wordingProxy": "Do they want help to get away? This means the person or place that is not safe.",
+            "helpText": "There is no wrong answer.\nNothing is required.\nHousing help goes on either way.",
+            "mustMention": [
+              {
+                "concept": "there is no wrong answer",
+                "any": [
+                  "wrong answer"
+                ],
+                "anyEs": [
+                  "respuesta incorrecta"
+                ]
+              },
+              {
+                "concept": "housing help continues either way",
+                "any": [
+                  "either way"
+                ],
+                "anyEs": [
+                  "de todos modos"
+                ]
+              }
+            ]
+          },
+          "responseType": "single_select",
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes"
+            },
+            {
+              "value": "no",
+              "label": "Not right now"
+            },
+            {
+              "value": "not_sure",
+              "label": "I am not sure",
+              "labelProxy": "They are not sure"
+            }
+          ],
+          "allowUnknown": true,
+          "allowDecline": true,
+          "sensitivity": "high",
+          "telemetryEligible": false,
+          "translationKey": "modules.safety.safety_leave_help",
+          "readingLevelStatus": "pending",
+          "cognitiveTestingStatus": "pending",
+          "reviewStatus": "placeholder"
+        }
+      ]
+    },
+    {
+      "id": "safety_routing",
+      "title": "Support preferences",
+      "phase": "Safety",
+      "entryCondition": {
+        "kind": "item",
+        "itemId": "safety_fleeing_violence",
+        "op": "eq",
+        "value": "yes"
+      },
+      "survivorDirected": true,
+      "items": [
+        {
+          "id": "safety_other_housing_resources",
+          "version": "0.4.0",
+          "construct": "gating",
+          "purpose": "24 CFR 578.3 \u201chomeless\u201d (4) is conjunctive: (i) fleeing or attempting to flee, (ii) no other residence, and (iii) lacks the resources or support networks to obtain other permanent housing. HEAT read (i) and asserted (ii) and (iii) in the sentence it printed. Element (ii) is read from natural_support; this is element (iii), asked plainly and only on the DV path. It never gates housing and no support-need band reads it.",
+          "wording": "Could you get into another safe place to live? It could be with your own money, or with help from people you know.",
+          "wordingProxy": "Could they get into another safe place to live? It could be with their own money, or with help from people they know.",
+          "helpText": "This is about a place of your own, for the long run. It is not about tonight. There is no wrong answer, and no answer here is checked. Saying no never counts against you, and saying yes closes no doors. This one can be skipped. Skipping is never written down as a no.",
+          "helpTextProxy": "This is about a place of their own, for the long run. It is not about tonight. There is no wrong answer, and no answer here is checked. Saying no never counts against them, and saying yes closes no doors. This one can be skipped. Skipping is never written down as a no.",
+          "easyRead": {
+            "wording": "Could you get into another place to live? Money or people could help. It has to be safe.",
+            "wordingProxy": "Could they get into another place to live? Money or people could help. It has to be safe.",
+            "helpText": "This is about a place of your own.\nIt is about the long run.\nIt is not about tonight.\nThere is no wrong answer.\nNo answer here is checked.\nSaying no never counts against you.\nSaying yes closes no doors.\nThis one can be skipped.\nSkipping is never written down as a no.",
+            "helpTextProxy": "This is about a place of their own.\nIt is about the long run.\nIt is not about tonight.\nThere is no wrong answer.\nNo answer here is checked.\nSaying no never counts against them.\nSaying yes closes no doors.\nThis one can be skipped.\nSkipping is never written down as a no.",
+            "mustMention": [
+              {
+                "concept": "a place for the long run",
+                "any": [
+                  "long run"
+                ],
+                "anyEs": [
+                  "largo plazo"
+                ]
+              },
+              {
+                "concept": "not about tonight",
+                "any": [
+                  "tonight"
+                ],
+                "anyEs": [
+                  "esta noche"
+                ]
+              },
+              {
+                "concept": "no answer here is checked",
+                "any": [
+                  "checked"
+                ],
+                "anyEs": [
+                  "se revisa"
+                ]
+              },
+              {
+                "concept": "saying yes closes no doors",
+                "any": [
+                  "doors"
+                ],
+                "anyEs": [
+                  "puerta"
+                ]
+              }
+            ]
+          },
+          "responseType": "single_select",
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes"
+            },
+            {
+              "value": "no",
+              "label": "No"
+            }
+          ],
+          "allowUnknown": true,
+          "allowDecline": true,
+          "sensitivity": "high",
+          "telemetryEligible": false,
+          "translationKey": "modules.safety.safety_other_housing_resources",
+          "readingLevelStatus": "pending",
+          "cognitiveTestingStatus": "pending",
+          "reviewStatus": "placeholder"
+        },
+        {
+          "id": "dv_provider_pref",
+          "version": "0.5.0",
+          "construct": "immediate_action",
+          "purpose": "Consent-based routing per HUD CE/VSP FAQs: the survivor chooses provider (VSP, mainstream, or both); routing is offered, never automatic.",
+          "wording": "Would you rather work with an advocate? An advocate helps people who are leaving a place that is not safe.",
+          "wordingProxy": "Would they rather work with an advocate? An advocate helps people who are leaving a place that is not safe.",
+          "helpText": "This choice closes no doors: every housing option in the process stays open either way. It only changes who helps, and you can change your mind at any time.",
+          "easyRead": {
+            "wording": "Would you rather work with an advocate? They help people leave places that are not safe.",
+            "wordingProxy": "Would they rather work with an advocate? They help people leave places that are not safe.",
+            "helpText": "This choice closes no doors.\nEvery housing option stays open.\nIt only changes who helps you.\nYou can change your mind at any time.",
+            "helpTextProxy": "This choice closes no doors.\nEvery housing option stays open.\nIt only changes who helps them.\nThey can change their mind at any time.",
+            "mustMention": [
+              {
+                "concept": "an advocate",
+                "any": [
+                  "advocate"
+                ],
+                "anyEs": [
+                  "defensora"
+                ]
+              },
+              {
+                "concept": "it closes no doors",
+                "any": [
+                  "doors"
+                ],
+                "anyEs": [
+                  "puerta"
+                ]
+              },
+              {
+                "concept": "every housing option stays open",
+                "any": [
+                  "option"
+                ],
+                "anyEs": [
+                  "opciones"
+                ]
+              },
+              {
+                "concept": "the choice can change",
+                "any": [
+                  "change"
+                ],
+                "anyEs": [
+                  "cambiar"
+                ]
+              }
+            ]
+          },
+          "responseType": "single_select",
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes"
+            },
+            {
+              "value": "no",
+              "label": "No, the main housing team is fine"
+            },
+            {
+              "value": "either",
+              "label": "Both, working together"
+            }
+          ],
+          "allowUnknown": true,
+          "allowDecline": true,
+          "sensitivity": "high",
+          "telemetryEligible": false,
+          "translationKey": "modules.safety.dv_provider_pref",
+          "readingLevelStatus": "pending",
+          "cognitiveTestingStatus": "pending",
+          "reviewStatus": "placeholder",
+          "helpTextProxy": "This choice closes no doors: every housing option in the process stays open either way. It only changes who helps, and they can change their mind at any time."
+        }
+      ]
+    },
+    {
+      "id": "protective_history",
+      "title": "What worked before",
+      "phase": "Strengths and resources",
+      "entryCondition": {
+        "kind": "item",
+        "itemId": "housing_worked_before",
+        "op": "eq",
+        "value": "yes"
+      },
+      "items": [
+        {
+          "id": "housing_worked_factor",
+          "version": "0.5.0",
+          "construct": "intervention_discussion",
+          "purpose": "Names the strongest ingredient of past stable housing so the next plan can start from it. Support planning display only; never prioritization.",
+          "wording": "Looking back, what helped you stay housed?",
+          "wordingProxy": "Looking back, what helped them stay housed?",
+          "helpText": "Pick the biggest one. There are no wrong answers.",
+          "easyRead": {
+            "wording": "Look back. What helped you stay housed?",
+            "wordingProxy": "Look back. What helped them stay housed?",
+            "helpText": "Pick the biggest one.\nThere are no wrong answers.",
+            "mustMention": [
+              {
+                "concept": "pick the biggest one",
+                "any": [
+                  "biggest"
+                ],
+                "anyEs": [
+                  "lo más importante"
+                ]
+              },
+              {
+                "concept": "there are no wrong answers",
+                "any": [
+                  "wrong answer"
+                ],
+                "anyEs": [
+                  "respuesta mala"
+                ]
+              }
+            ]
+          },
+          "responseType": "single_select",
+          "options": [
+            {
+              "value": "steady_money",
+              "label": "Steady money coming in"
+            },
+            {
+              "value": "support_person",
+              "label": "A person who gave support"
+            },
+            {
+              "value": "services",
+              "label": "A case manager or services"
+            },
+            {
+              "value": "health_care",
+              "label": "Health care or medication that worked"
+            },
+            {
+              "value": "safe_stable",
+              "label": "A place that felt safe and stable"
+            },
+            {
+              "value": "routine",
+              "label": "A routine or steady schedule"
+            },
+            {
+              "value": "community",
+              "label": "Feeling part of a community"
+            },
+            {
+              "value": "other",
+              "label": "Something else"
+            }
+          ],
+          "allowUnknown": true,
+          "allowDecline": true,
+          "sensitivity": "low",
+          "telemetryEligible": true,
+          "translationKey": "modules.protective.housing_worked_factor",
+          "readingLevelStatus": "pending",
+          "cognitiveTestingStatus": "pending",
+          "reviewStatus": "placeholder"
+        },
+        {
+          "id": "housing_worked_when",
+          "version": "0.3.0",
+          "construct": "intervention_discussion",
+          "purpose": "Unscored recency context for the protective factor: roughly when the stable period was, and whether it was in adulthood. No rule reads it and no determination moves; it prints in the what-worked planning text so a worker can tell last year from childhood.",
+          "wording": "About when did you have that stable place?",
+          "wordingProxy": "About when did they have that stable place?",
+          "helpText": "An estimate is fine. If it was when you were a child or teenager, choose that answer, even if it was recent. It is asked so the next plan can build on what actually worked, and no answer here changes any result.",
+          "easyRead": {
+            "wording": "When did you have that stable place?",
+            "wordingProxy": "When did they have that stable place?",
+            "helpText": "A guess is fine.\nPick the child or teenager answer if that fits.\nPick it even if it was recent.\nThe next plan builds on what worked.\nNo answer here changes any result.",
+            "mustMention": [
+              {
+                "concept": "a childhood or teenage answer is allowed",
+                "any": [
+                  "child or teenager"
+                ],
+                "anyEs": [
+                  "niñez"
+                ]
+              },
+              {
+                "concept": "it builds on what worked",
+                "any": [
+                  "worked"
+                ],
+                "anyEs": [
+                  "funcionó"
+                ]
+              },
+              {
+                "concept": "it changes no result",
+                "any": [
+                  "result"
+                ],
+                "anyEs": [
+                  "resultado"
+                ]
+              }
+            ]
+          },
+          "responseType": "single_select",
+          "options": [
+            {
+              "value": "past_3_years",
+              "label": "In the past 3 years"
+            },
+            {
+              "value": "longer_ago",
+              "label": "Longer ago than that"
+            },
+            {
+              "value": "child_or_teen",
+              "label": "When I was a child or teenager",
+              "labelProxy": "When they were a child or teenager"
+            }
+          ],
+          "allowUnknown": true,
+          "allowDecline": true,
+          "sensitivity": "low",
+          "telemetryEligible": true,
+          "translationKey": "core.housing_worked_when",
+          "readingLevelStatus": "pending",
+          "cognitiveTestingStatus": "pending",
+          "reviewStatus": "placeholder",
+          "helpTextProxy": "An estimate is fine. If it was when they were a child or teenager, choose that answer, even if it was recent. It is asked so the next plan can build on what actually worked, and no answer here changes any result."
+        }
+      ]
+    },
+    {
+      "id": "housing_risk",
+      "title": "About the place you are staying",
+      "phase": "Housing history",
+      "entryCondition": {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "item",
+            "itemId": "living_situation",
+            "op": "eq",
+            "value": "doubled_up"
+          },
+          {
+            "kind": "item",
+            "itemId": "living_situation",
+            "op": "eq",
+            "value": "own_housing"
+          },
+          {
+            "kind": "item",
+            "itemId": "living_situation",
+            "op": "eq",
+            "value": "other"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "imminent_housing_loss",
+          "version": "0.4.0",
+          "construct": "intervention_discussion",
+          "purpose": "Imminent loss / diversion opportunity.",
+          "wording": "In the next two weeks, will you lose the place where you are staying?",
+          "easyRead": {
+            "wording": "Will you lose the place you stay in? This means in the next 2 weeks.",
+            "wordingProxy": "Will they lose the place they stay in? This means in the next 2 weeks.",
+            "helpText": "This means you have to be out in 2 weeks.\nBeing asked to leave counts.\nIt counts even if nothing is in writing.\nA place you can stay in longer is not this.",
+            "helpTextProxy": "This means they have to be out in 2 weeks.\nBeing asked to leave counts.\nIt counts even if nothing is in writing.\nA place they can stay in longer is not this.",
+            "mustMention": [
+              {
+                "concept": "within two weeks",
+                "any": [
+                  "2 weeks",
+                  "two weeks"
+                ],
+                "anyEs": [
+                  "2 semanas",
+                  "dos semanas"
+                ]
+              },
+              {
+                "concept": "nothing has to be in writing",
+                "any": [
+                  "in writing"
+                ],
+                "anyEs": [
+                  "por escrito"
+                ]
+              }
+            ]
+          },
+          "responseType": "single_select",
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes"
+            },
+            {
+              "value": "no",
+              "label": "No"
+            }
+          ],
+          "allowUnknown": true,
+          "allowDecline": true,
+          "sensitivity": "low",
+          "telemetryEligible": true,
+          "translationKey": "modules.housing_risk.imminent_housing_loss",
+          "readingLevelStatus": "pending",
+          "cognitiveTestingStatus": "pending",
+          "reviewStatus": "placeholder",
+          "wordingProxy": "In the next two weeks, will they lose the place where they are staying?",
+          "helpText": "This means you have to be out within two weeks. Being asked to leave counts, even if nothing is in writing. This is not about a place you can stay in for longer than that.",
+          "helpTextProxy": "This means they have to be out within two weeks. Being asked to leave counts, even if nothing is in writing. This is not about a place they can stay in for longer than that."
+        }
+      ]
+    },
+    {
+      "id": "support_kinds",
+      "title": "What kind of help",
+      "phase": "Health and safety needs",
+      "entryCondition": {
+        "kind": "item",
+        "itemId": "functional_support_need",
+        "op": "eq",
+        "value": "yes"
+      },
+      "insertAfter": "functional_support_need",
+      "items": [
+        {
+          "id": "support_types_needed",
+          "version": "0.2.0",
+          "construct": "intervention_discussion",
+          "purpose": "Unscored planning detail: which kinds of help would make housing work. No rule reads it, no band moves, and it is never a disability profile: it prints on the case manager's planning card as a starting list for a conversation.",
+          "wording": "What kinds of help would make it easier to keep housing? Choose as many as fit.",
+          "wordingProxy": "What kinds of help would make it easier for them to keep housing? Choose as many as fit.",
+          "helpText": "Nothing here is scored and nothing on this list is required. It is a starting point for a talk about support. Any of it can change later.",
+          "easyRead": {
+            "wording": "What help would make keeping housing easier? Pick as many as fit.",
+            "wordingProxy": "What help would make keeping housing easier for them? Pick as many as fit.",
+            "helpText": "Nothing here is scored.\nNothing on this list is required.\nIt is a starting point for a talk about support.\nAny of it can change later.",
+            "mustMention": [
+              {
+                "concept": "nothing here is scored",
+                "any": [
+                  "scored"
+                ],
+                "anyEs": [
+                  "se califica"
+                ]
+              },
+              {
+                "concept": "nothing is required",
+                "any": [
+                  "required"
+                ],
+                "anyEs": [
+                  "nada de esta lista"
+                ]
+              },
+              {
+                "concept": "it starts a talk about support",
+                "any": [
+                  "support"
+                ],
+                "anyEs": [
+                  "apoyo"
+                ]
+              }
+            ]
+          },
+          "responseType": "multi_select",
+          "options": [
+            {
+              "value": "life_skills",
+              "label": "Life skills, like cooking, shopping, or keeping a routine"
+            },
+            {
+              "value": "money_benefits",
+              "label": "Help with money or benefits"
+            },
+            {
+              "value": "work",
+              "label": "Help finding or keeping work"
+            },
+            {
+              "value": "rides",
+              "label": "Rides to appointments"
+            },
+            {
+              "value": "health",
+              "label": "Medical or health support"
+            },
+            {
+              "value": "home_upkeep",
+              "label": "Help keeping up the home"
+            },
+            {
+              "value": "other",
+              "label": "Something else"
+            }
+          ],
+          "allowUnknown": true,
+          "allowDecline": true,
+          "sensitivity": "moderate",
+          "telemetryEligible": false,
+          "translationKey": "core.support_types_needed",
+          "readingLevelStatus": "pending",
+          "cognitiveTestingStatus": "pending",
+          "reviewStatus": "placeholder"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "IA-R1",
+      "rationale": "Reported current danger routes to emergency response immediately; safety items are the one permitted single-item workflow cliff.",
+      "condition": {
+        "kind": "item",
+        "itemId": "safety_danger_now",
+        "op": "eq",
+        "value": "yes"
+      },
+      "effect": "immediate_action:emergency_response_now",
+      "effectiveVersion": "0.1.0-pilot",
+      "testRefs": [
+        "scenario:single_adult_chronic",
+        "test:decline-semantics"
+      ]
+    },
+    {
+      "id": "IA-R2",
+      "rationale": "Currently fleeing violence routes to urgent same-day response and the CoC's DV-specific process per CPD-17-01.",
+      "condition": {
+        "kind": "item",
+        "itemId": "safety_fleeing_violence",
+        "op": "eq",
+        "value": "yes"
+      },
+      "effect": "immediate_action:urgent_same_day",
+      "effectiveVersion": "0.1.0-pilot",
+      "testRefs": [
+        "test:immediate-action"
+      ]
+    },
+    {
+      "id": "IA-R3",
+      "rationale": "Absent affirmative safety answers, no immediate emergency is identified; missing safety answers degrade status to provisional and are never treated as 'no'.",
+      "condition": {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "not",
+            "of": {
+              "kind": "item",
+              "itemId": "safety_danger_now",
+              "op": "eq",
+              "value": "yes"
+            }
+          },
+          {
+            "kind": "not",
+            "of": {
+              "kind": "item",
+              "itemId": "safety_fleeing_violence",
+              "op": "eq",
+              "value": "yes"
+            }
+          }
+        ]
+      },
+      "effect": "immediate_action:no_immediate_emergency_identified",
+      "effectiveVersion": "0.1.0-pilot",
+      "testRefs": [
+        "test:decline-semantics"
+      ]
+    }
+  ],
+  "supportNeedThresholds": {
+    "crisisContactsHigh": 4,
+    "monthsLongExposure": 12,
+    "monthsModerate": 6
+  }
+}

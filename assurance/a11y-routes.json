@@ -1,0 +1,42 @@
+{
+  "site": "housingtriage.org",
+  "$comment": "Post-hydration: the assessment app renders client-side, settle covers it. A host that challenges automated browsers will make every route fail to scan; a failed scan is reported, never counted as a pass.",
+  "routes": [
+    {
+      "id": "home",
+      "url": "https://housingtriage.org/",
+      "ready_selector": "footer",
+      "settle_ms": 2500
+    },
+    {
+      "id": "assessment",
+      "url": "https://housingtriage.org/assessment",
+      "ready_selector": "body",
+      "settle_ms": 3500
+    },
+    {
+      "id": "questions",
+      "url": "https://housingtriage.org/questions",
+      "ready_selector": "footer",
+      "settle_ms": 2500
+    },
+    {
+      "id": "evidence",
+      "url": "https://housingtriage.org/evidence",
+      "ready_selector": "footer",
+      "settle_ms": 2500
+    },
+    {
+      "id": "governance",
+      "url": "https://housingtriage.org/governance",
+      "ready_selector": "footer",
+      "settle_ms": 2500
+    },
+    {
+      "id": "changelog",
+      "url": "https://housingtriage.org/changelog",
+      "ready_selector": "footer",
+      "settle_ms": 2500
+    }
+  ]
+}
