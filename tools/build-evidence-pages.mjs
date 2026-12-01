@@ -141,7 +141,9 @@ ${plainBox("We ran GEAR over real records. This page says what it got right. It 
       nothing about the support planning band, which is mostly unreachable from an HMIS export
       and is reported separately below. It says nothing about housing outcomes. And it is
       silent on the about ${N.unable} sessions where GEAR returned "unable to determine", which is
-      the part of this study a community should read most closely.
+      the part of this study a community should read most closely. These were retrospective
+      runs of instrument versions 0.35.0-pilot and 0.36.0-pilot, so the figure does not test
+      the current release.
     </p>
     <p class="help">
       <b class="lead">Every figure is pooled and rounded.</b>

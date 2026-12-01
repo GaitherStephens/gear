@@ -69,3 +69,24 @@ The licenses allow changes (`NOTICE` says which license covers what), and the
 content license requires that changes be indicated. This page asks for the
 same thing in plain words, because the people a changed copy assesses deserve
 to know.
+
+### A statement you can copy
+
+This is a request from the project, not a license term. Show it before the
+assessment starts and on every printed or exported result:
+
+> Based on GEAR v[version]. This copy was changed by [organization].
+> Changes that affect the assessment or referrals: [short summary].
+> The original GEAR project has not reviewed or endorsed this copy.
+
+### How a reviewer can tell
+
+Anyone checking a copy can do two things:
+
+1. Download the original tagged release from
+   <https://github.com/GaitherStephens/gear/releases> and compare against its
+   `MANIFEST.sha256.json`. Use the manifest from the original release, not one
+   that came with the copy: a changed copy can carry a regenerated manifest.
+2. Ask whether the HMIS or referral workflow around the copy uses GEAR's
+   output to rank or score people anywhere. A copy can leave every GEAR file
+   untouched and still sort people by its output somewhere else.

@@ -102,6 +102,21 @@ into another system is in your community's hands from then on.
       (`docs/BEFORE_YOU_CHANGE_ANYTHING.md`).
 - [ ] `npm run gate` passes on your copy.
 
+## 8. Hand-off check, once the copy is live
+
+Whoever set the copy up does this before handing it over, and leaves the
+answers with the community:
+
+- [ ] The live `/assessment` page loads and walks a made-up household through
+      to a result.
+- [ ] The security headers in `apps/web/_headers` are really applied: check one
+      page's response headers in a browser's developer tools. Some hosts ignore
+      that file, and the site still looks fine without them.
+- [ ] The result page names your local review contact, and that person or
+      office knows they are named.
+- [ ] Your community owns the copy: the repository, the hosting account, the
+      configuration and these instructions.
+
 ## Checking a copy against its manifest
 
 A released copy of GEAR carries `MANIFEST.sha256.json` at its top level: the

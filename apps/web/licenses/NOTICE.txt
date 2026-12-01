@@ -1,0 +1,46 @@
+GEAR (Gaither Entry Assessment Record)
+Copyright 2026 Gaither Stephens
+
+This repository holds two kinds of work under two licenses.
+
+  The software: the engines and schemas (packages/), the build and check
+  tools (tools/, assurance/), and the browser app's code, styles and
+  configuration. Apache License, Version 2.0: LICENSE, and the same text in
+  LICENSES/Apache-2.0.txt.
+
+  The content: the instrument (instruments/), its questions, answers, rules
+  and help, the result and screen wording and its Spanish, the evidence
+  register, the text of the site's pages, and the documents (docs/ and the
+  README). Creative Commons Attribution 4.0 International:
+  LICENSES/CC-BY-4.0.txt.
+
+REUSE.toml names the license of every file.
+
+GEAR is offered as is, with no warranty and no support. The licenses above
+say so in legal terms; the plain version is on the governance page, under
+"Offered as is" (apps/web/governance.html#as-is).
+
+This project includes work by others, under their own licenses:
+
+  zod 3.25.76
+    A data validation library, bundled into the browser app
+    (apps/web/assessment.js).
+    MIT License: LICENSES/MIT.txt
+    Copyright (c) 2025 Colin McDonnell
+
+  Lucide
+    Icon shapes in the icon sprite (tools/sprite.mjs) and in the marks drawn
+    in the pages and the app are taken from, or drawn on, the Lucide icon set.
+    ISC License: LICENSES/ISC.txt
+    Copyright (c) 2026 Lucide Icons and Contributors
+
+  Feather
+    Lucide's icons that derive from Feather, and any Feather shape used here,
+    remain under Feather's license.
+    MIT License: LICENSES/MIT.txt
+    Copyright (c) 2013-2023 Cole Bemis
+
+Federal material. Quoted federal regulations, HUD notices, and the labels and
+value codes of the HMIS Data Standards are works of the United States
+government and are in the public domain (17 U.S.C. 105). This project does
+not claim them, and its licenses do not cover them.

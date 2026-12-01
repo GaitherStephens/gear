@@ -483,6 +483,15 @@ const RETIRED = [
   "Request an accommodation or report an accessibility barrier",
   "Thanks. We will look at it.",
   "the person who maintains GEAR",
+  /* Retired 2026-12-01 (v0.102.2) after the outside review of the first
+     public release: promises of the maker's time and a quality claim made
+     before the review that would support it. A review route belongs to the
+     community that runs GEAR; the Spanish is plain Spanish pending review. */
+  "with no dead ends",
+  "Both routes land in a review queue",
+  "A standing public challenge",
+  "we look for pilot sites",
+  "It is professional-quality plain Spanish",
   /* Retired 2026-09-02 (v0.65.0) with the government-lens audit. HEAT calls
      the human being "the person" everywhere a human reads, and "participant"
      where CPD-17-01's own term is meant; "client" survives only as an HMIS

@@ -19,8 +19,12 @@ You do not need to install anything to try GEAR. Open
 <https://housingtriage.org/assessment> in a browser. That preview runs the same
 code as this repository, and nothing you enter is saved or sent.
 
-To run your own copy you need a computer with Node.js 22 to build it and any
+To run your own copy you need a computer with Node.js 22 to build it and a
 static web host to publish it. There is no server and no database.
+
+If your organization runs GEAR, it owns its copy: the hosting, the local review
+contact, security fixes, and keeping up with changes to HUD's rules. This
+repository is an unsupported beta.
 
 ## Who made it
 
@@ -30,10 +34,10 @@ the old name on purpose.
 
 ## Status
 
-**Status:** v0.102.1, **Pilot Candidate 1**, instrument 0.43.0-pilot. A beta: not
+**Status:** v0.102.2, **Pilot Candidate 1**, instrument 0.43.0-pilot. A beta: not
 validated against housing outcomes, and not approved or endorsed by HUD.
 
-- **Release:** v0.102.1, Pilot Candidate 1. What a candidate version means is in
+- **Release:** v0.102.2, Pilot Candidate 1. What a candidate version means is in
   [`docs/RELEASE_POLICY.md`](docs/RELEASE_POLICY.md).
 - **Instrument:** 0.43.0-pilot. Every question is in
   [`instruments/core/0.1.0-pilot/`](instruments/core/0.1.0-pilot/) and on the
@@ -105,6 +109,10 @@ npm run gate:browser
 
 ## Set up a copy for your community
 
+Try the online preview first, with made-up households. For a local evaluation,
+give this section to the person who manages your website or HMIS. This beta
+is not for production decisions.
+
 1. Copy `configs/example-community/` to `configs/<your-name>/`. In
    `deployment.json` set the folder name, your host, your display name, and
    `"demo": false`. In `local-config.json` set what your community offers,
@@ -120,7 +128,11 @@ npm run gate:browser
    page.
 3. Build it with `node tools/build-deployment.mjs <your-name>`. The result is
    in `dist/<your-name>/`. Look at it with `node tools/serve.mjs dist/<your-name>`,
-   then publish that folder with any static host.
+   then publish that folder with a static host that serves each page at its
+   short address (`/assessment`) and applies the headers in `_headers`
+   (Cloudflare Pages and Netlify do both; other hosts need the headers set by
+   hand). Every built copy carries the license texts and credits in
+   `licenses/`.
 4. Work through [`docs/DEPLOYMENT_CHECKLIST.md`](docs/DEPLOYMENT_CHECKLIST.md)
    before any real use.
 

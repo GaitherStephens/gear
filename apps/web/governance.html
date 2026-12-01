@@ -263,10 +263,10 @@
         <li><b>Automated release gates.</b> An automated suite runs on every change: golden scenarios, a practitioner-reviewable chronicity corpus, simulated people, impossible users, thousands of randomized rule-interaction checks, and a suite proving the factors HUD forbids using to screen people out can never change any determination.</li>
         <li><b>Reading level, gated in three tiers.</b> Everything a person being assessed reads is held below a grade 6 reading level, with no string averaging more than 16 words a sentence; everything a caseworker reads while using the tool is held below grade 8 with no sentence over 20 words; and reference pages like this one are left uncapped so they can say exactly what they mean. All three are checked by the same automated test on every change. The first two tiers were grade 8 and grade 12 until 2026-09-06, when the owner lowered them: grade 8 is the reading level of the middle American adult rather than the floor of it, and both of those surfaces are read under pressure.</li>
         <li><b>A public <a href="/changelog">Changelog</a> that includes our mistakes,</b> with root causes, and an <a href="/evidence">Evidence Register</a> stating why each question exists, what was rejected, and what could go wrong. The repository carries a documented harm analysis for each output: which way a wrong answer fails, what that costs a person, and which error the design is built to minimize.</li>
-        <li><b>Structured disagreement.</b> Professionals can file "I would have decided differently" from any result, and participants can change any answer at any time and see the result recompute. <span data-needs-service="feedback">Every result page carries a route for saying the determination is wrong, with no dead ends: the CoC's own review contact and appeal process where a community has configured one, and the feedback channel built into the tool where it has not. Both routes land in a review queue.</span><span data-shown-when-off="feedback">Every result page names the CoC's own review contact and appeal process where a community has configured one. This copy has no feedback channel connected.</span></li>
-        <li><b>A standing public challenge.</b> Find a scenario where GEAR reaches the wrong determination; accepted cases join the permanent regression suite before any fix is written, credited by the name you choose to leave.</li>
-        <li><b>Planned for pilots:</b> monthly non-punitive expert re-derivation of sampled assessments (the medical M&amp;M model), outcome validation against a published baseline, and disparity monitoring with the pilot community's own data.</li>
-        <li><b>Where this is going.</b> Public beta now. Then shadow mode, beside a CoC's current assessment. After that, GEAR reads what HMIS already knows instead of asking again. Then a full case-conference deployment. Six engines are live today, covering immediate action, HUD homeless category, chronic homelessness, support planning, soft supports and reassessment guidance, and each one is deterministic. Next: we test the question wording with readers, and we look for pilot sites. What is live, and what changed, is in the <a href="/changelog">Changelog</a>.</li>
+        <li><b>Structured disagreement.</b> Professionals can file "I would have decided differently" from any result, and participants can change any answer at any time and see the result recompute. Every result page names the CoC's own review contact and appeal process where a community has configured one. Providing that route, and answering it, is the job of the community that uses GEAR. <span data-needs-service="feedback">This site also has a Feedback button; what is sent there is read, and no reply is promised.</span><span data-shown-when-off="feedback">This copy has no feedback channel connected.</span></li>
+        <li><b>Wrong answers become tests.</b> When a wrong determination is fixed, the case that showed it joins the permanent regression suite first, so the same mistake cannot come back unnoticed. No fix is promised for any report.</li>
+        <li><b>What a community running GEAR should add:</b> its own monthly, non-punitive expert re-derivation of a sample of assessments (the medical M&amp;M model), outcome checks against a baseline it publishes, and disparity monitoring with its own data. These belong to the community, not to GEAR.</li>
+        <li><b>Where this is going.</b> Public beta now. Then shadow mode, beside a CoC's current assessment. After that, GEAR reads what HMIS already knows instead of asking again. Then a full case-conference deployment. Six engines are live today, covering immediate action, HUD homeless category, chronic homelessness, support planning, soft supports and reassessment guidance, and each one is deterministic. What is live, and what changed, is in the <a href="/changelog">Changelog</a>.</li>
       </ul>
     </section>
 
@@ -436,7 +436,7 @@
       </p>
       <p class="help">
         GEAR's Spanish is published as a <b>draft pending certified review</b>, and it says so
-        on the page for as long as that is true. It is professional-quality plain Spanish,
+        on the page for as long as that is true. It is plain Spanish,
         written to the same standards as the English and held by the same automated gates in
         their Spanish forms: a reading-level floor (Fernandez-Huerta 70 or higher, and no
         string averaging more than 18 words a sentence), the administration-mode voice rules
@@ -829,6 +829,8 @@
         is licensed under the Apache License 2.0, and its questions, rules, wording, Spanish and
         documents under Creative Commons Attribution 4.0, both published at
         <a href="https://github.com/GaitherStephens/gear">github.com/<wbr>GaitherStephens/<wbr>gear</a>.
+        The license texts and the credits for others' work included in GEAR travel with every
+        copy of this site: <a href="/licenses/NOTICE.txt">licenses and credits</a>.
       </p>
     </section>
 
@@ -848,11 +850,11 @@
     <p class="attrib">Created by Gaither Stephens · <a href="https://gaitherresearch.org">GaitherResearch.org</a></p>
     <p class="hudnote">GEAR is not approved or endorsed by HUD. It is a beta decision-support tool and is not for production decisions.</p>
     <p class="asisnote"><a href="/governance#as-is">Offered as is: read the limits</a></p>
-    <div>© 2026 Gaither Stephens · <span class="ver">GEAR v0.102.1</span><span class="ver relcand"> · Pilot Candidate 1</span></div>
+    <div>© 2026 Gaither Stephens · <span class="ver">GEAR v0.102.2</span><span class="ver relcand"> · Pilot Candidate 1</span></div>
   </div>
 </footer>
 <button type="button" class="flagfab noprint" data-gd-flag="open" aria-label="Send feedback or flag a problem"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21.5V3.5"/><path d="M5 4.5h13.5l-2.8 4 2.8 4H5z"/></svg>Feedback</button>
-<script id="gd-flag-config" type="application/json">{"site":"housingtriage.org","version":"0.102.1"}</script>
+<script id="gd-flag-config" type="application/json">{"site":"housingtriage.org","version":"0.102.2"}</script>
 <script src="/prefs.js?v=d7de7790" defer></script>
 <script src="/heat-flag.js?v=325e959b" defer></script>
 <script src="/glossary.js?v=06ed6214" defer></script>

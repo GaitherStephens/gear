@@ -207,7 +207,10 @@ byte for byte what it was.
 node tools/build-deployment.mjs <deployment>
 ```
 
-Publish `dist/<deployment>/` with any static host.
+Publish `dist/<deployment>/` with a static host that serves each page at its
+short address (`/assessment` for `assessment.html`) and applies the response
+headers in `_headers`. Cloudflare Pages and Netlify read `_headers` as it is;
+other hosts need the same headers set by hand.
 
 `dist/<deployment>/` is generated output. Never hand-edit it: change the
 configuration, or change the generator.

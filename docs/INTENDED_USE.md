@@ -6,13 +6,13 @@
 > has shown yet that it leads to better housing. HUD has not approved it. It
 > comes as it is, with no help and no promise of updates.
 
-This document says the same things as the governance page's section
-[Offered as is](../apps/web/governance.html) (`/governance#as-is` on the
-site), in the terms someone picking up a copy of this repository needs. Where
-the two could ever differ, the governance page is the one that counts. The
-formal no-warranty and no-liability terms are in that section and in the
-licenses (`LICENSE`, and `LICENSES/` for the content); they are not restated
-here.
+This document stands on its own: it is the notice for this copy of GEAR,
+whatever happens to any website. The published site says the same things in
+its governance section "Offered as is" (`/governance#as-is`). The legal
+no-warranty and no-liability terms are the licenses' own: sections 7 and 8 of
+`LICENSE` (Apache 2.0, for the software) and section 5 of
+`LICENSES/CC-BY-4.0.txt` (for the questions, rules, wording and documents).
+They are not restated here.
 
 ## What GEAR is
 
@@ -73,10 +73,10 @@ decision-support tool and is not for production decisions. The instrument
 version is in `instruments/core/`, and the site version in
 `configs/site-version.json`.
 
-What checking has been done is described on the governance page: an
-automated suite on every change, accessibility checks on every change, outside
-readers, and a look back over real HMIS records whose pooled, rounded results
-are on the study page. None of that is a promise that GEAR is right for a
+Up to this release, the checking done was: an automated suite that ran on
+every change, accessibility checks that ran on every change, outside readers,
+and a look back over real HMIS records using earlier instrument versions, whose
+pooled, rounded results are on the published site's study page. None of that is a promise that GEAR is right for a
 particular person or a particular community.
 
 ## Who is responsible
@@ -92,9 +92,9 @@ particular person or a particular community.
 
 ## No warranty, and no support
 
-GEAR is provided as is. The formal terms are the governance page's
-"No warranty, and no liability" paragraph and the licenses in this
-repository; nothing here adds to them or takes from them.
+GEAR is provided as is. The formal terms are in the licenses in this
+repository (sections 7 and 8 of `LICENSE`, section 5 of
+`LICENSES/CC-BY-4.0.txt`); nothing here adds to them or takes from them.
 
 There is no support. Nobody is promised help setting it up, answers to
 questions, fixes, or new versions.
