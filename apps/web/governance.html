@@ -67,7 +67,7 @@
   <div class="wrap"><div class="col">
     <h1><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M8 21h8"/><path d="m5 7 14 0"/><path d="M5 7 3 12a3 3 0 0 0 6 0L7 7M19 7l-2 5a3 3 0 0 0 6 0l-2-5"/></svg>How GEAR is governed</h1>
     <p class="help">This page sets out how decisions about GEAR are made, where the boundary of what it may do is drawn, and how to disagree with a result.</p>
-    <p><span class="badge"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-st-beta"/></svg><b>Public beta in development.</b> Not for production decision making.</span></p>
+    <p><span class="badge"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-st-beta"/></svg><b>Public beta.</b> Offered as is.</span></p>
     <p class="badgenote">GEAR used to be named HEAT. The name changed on November 30, 2026.</p><!-- rename notice: remove after 2027-01-29 (configs/rename.json noticeUntil; tools/name-check.mjs fails the gate after that date) -->
     <aside class="plain" lang="en" role="note" aria-label="In plain words">
       <p class="plain__label"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M7.5 8.4h9M7.5 12.2h5.5"/></svg>In plain words</p>
@@ -137,7 +137,7 @@
       </aside>
       <ul class="plist">
         <li><b>GEAR establishes facts, and stops there.</b> Principles 1 and 7 above are the whole of the rule; this is what it means in a room. When one opening has six eligible households, the CoC's adopted written standards apply these facts, and there is no number inside GEAR for those standards to compete with (24 CFR 578.7(a)(9); HUD Notice CPD-17-01 II.B.3 requires prioritization to follow documented, publicly available policy).</li>
-        <li><b>GEAR is not for production use without the community's adopted written standards and a working appeals contact.</b> Every result page says that the order is set by the community's adopted written standards (24 CFR 578.7(a)(9); HUD Notice CPD-17-01 II.B.3) and offers a route to ask for a review of the result under the CoC's own grievance and appeal process (CPD-17-01 II.B.3, which requires a CoC's written policies and procedures to include a process for appealing coordinated entry decisions). Those sentences were prose until v0.69.0, and prose is not a condition. The build tooling now refuses to produce a community deployment whose configuration names neither the written standards nor an appeals contact, unless that deployment declares itself to be scenario testing, in which case it builds and prints exactly what is still missing.</li>
+        <li><b>A community should not use GEAR for real decisions without its adopted written standards and a working appeals contact.</b> Every result page says that the order is set by the community's adopted written standards (24 CFR 578.7(a)(9); HUD Notice CPD-17-01 II.B.3) and offers a route to ask for a review of the result under the CoC's own grievance and appeal process (CPD-17-01 II.B.3, which requires a CoC's written policies and procedures to include a process for appealing coordinated entry decisions). Those sentences were prose until v0.69.0, and prose is not a condition. The build tooling now refuses to produce a community deployment whose configuration names neither the written standards nor an appeals contact, unless that deployment declares itself to be scenario testing, in which case it builds and prints exactly what is still missing.</li>
         <li><b>Who answered is recorded on every result.</b> GEAR runs in three modes: a person answering for themselves, an assessor working with the person present, or someone answering on their behalf. Question wording follows the mode, and the mode is printed on the result and carried in the record. What runs on this site is a public preview anyone can open. It is not a coordinated entry assessment of record for any community, and no community has adopted it.</li>
       </ul>
     </section>
@@ -769,7 +769,7 @@
         Its status is the one in the badge at the top of this page, and nothing in this section
         changes it. It has not been validated against housing outcomes: nobody has yet shown
         that people assessed with GEAR end up better housed than they would have otherwise.
-        GEAR is not approved or endorsed by HUD. It is a beta decision-support tool and is not for production decisions.
+        GEAR is not approved or endorsed by HUD. It is a beta decision-support tool. Each community decides how to use it.
       </p>
 
       <h3>What checking has been done</h3>
@@ -848,13 +848,13 @@
       <li><a href="/changelog"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/><path d="M12 7.4V12l3.4 2"/></svg>Changelog</a></li>
     </ul></nav>
     <p class="attrib">Created by Gaither Stephens · <a href="https://gaitherresearch.org">GaitherResearch.org</a></p>
-    <p class="hudnote">GEAR is not approved or endorsed by HUD. It is a beta decision-support tool and is not for production decisions.</p>
+    <p class="hudnote">GEAR is not approved or endorsed by HUD. It is a beta decision-support tool. Each community decides how to use it.</p>
     <p class="asisnote"><a href="/governance#as-is">Offered as is: read the limits</a></p>
-    <div>© 2026 Gaither Stephens · <span class="ver">GEAR v0.102.2</span><span class="ver relcand"> · Pilot Candidate 1</span></div>
+    <div>© 2026 Gaither Stephens · <span class="ver">GEAR v0.103.0</span><span class="ver relcand"> · Pilot Candidate 1</span></div>
   </div>
 </footer>
 <button type="button" class="flagfab noprint" data-gd-flag="open" aria-label="Send feedback or flag a problem"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21.5V3.5"/><path d="M5 4.5h13.5l-2.8 4 2.8 4H5z"/></svg>Feedback</button>
-<script id="gd-flag-config" type="application/json">{"site":"housingtriage.org","version":"0.102.2"}</script>
+<script id="gd-flag-config" type="application/json">{"site":"housingtriage.org","version":"0.103.0"}</script>
 <script src="/prefs.js?v=d7de7790" defer></script>
 <script src="/heat-flag.js?v=325e959b" defer></script>
 <script src="/glossary.js?v=06ed6214" defer></script>

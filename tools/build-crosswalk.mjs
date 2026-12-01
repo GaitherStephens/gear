@@ -323,7 +323,7 @@ const html = `<!doctype html>
   <div class="col">
     <h1><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="6" height="5" rx="1"/><rect x="15.5" y="4" width="6" height="5" rx="1"/><rect x="2.5" y="15" width="6" height="5" rx="1"/><rect x="15.5" y="15" width="6" height="5" rx="1"/><path d="M8.5 6.5h7M8.5 17.5h7"/></svg>How GEAR lines up with HUD coordinated entry requirements</h1>
     <p class="help">This page is GEAR's own reading of the HUD coordinated entry rules, requirement by requirement, with what GEAR does about each one and where to check it.</p>
-    <p><span class="badge"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-st-beta"/></svg><b>Public beta in development.</b> Not for production decision making.</span></p>
+    <p><span class="badge"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-st-beta"/></svg><b>Public beta.</b> Offered as is.</span></p>
     <p class="badgenote">GEAR used to be named HEAT. The name changed on November 30, 2026.</p><!-- rename notice: remove after 2027-01-29 (configs/rename.json noticeUntil; tools/name-check.mjs fails the gate after that date) -->
 ${plainBox("page")}
     <p class="help">
@@ -379,7 +379,7 @@ ${plainBox("appeals")}
       <li><a href="/changelog"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/><path d="M12 7.4V12l3.4 2"/></svg>Changelog</a></li>
     </ul></nav>
     <p class="attrib">Created by Gaither Stephens · <a href="https://gaitherresearch.org">GaitherResearch.org</a></p>
-    <p class="hudnote">GEAR is not approved or endorsed by HUD. It is a beta decision-support tool and is not for production decisions.</p>
+    <p class="hudnote">GEAR is not approved or endorsed by HUD. It is a beta decision-support tool. Each community decides how to use it.</p>
     <p class="asisnote"><a href="/governance#as-is">Offered as is: read the limits</a></p>
     <div>© 2026 Gaither Stephens · <span class="ver">GEAR v${ver}</span>${relCand}</div>
   </div>

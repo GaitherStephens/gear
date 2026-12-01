@@ -2,7 +2,7 @@
   "name": "heat",
   "private": true,
   "version": "0.1.0",
-  "description": "GEAR (Gaither Entry Assessment Record): reference implementation of the GEAR Standard. Pilot instrument; not validated; not for production coordinated entry decisions.",
+  "description": "GEAR (Gaither Entry Assessment Record): reference implementation of the GEAR Standard. Pilot instrument; not validated; offered as is.",
   "license": "Apache-2.0 AND CC-BY-4.0 AND ISC AND MIT",
   "type": "module",
   "workspaces": [

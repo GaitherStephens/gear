@@ -255,7 +255,7 @@ an allowlist of the places one may appear.
 | `i-pr-hud` | HUD's rules, named (the HUD alignment nav mark) | Principle 8 |
 | `i-pr-plain` | Plain words (the plain-words label's own bubble) | Principle 9 |
 | `i-pr-private` | Your answers stay with you | Principle 10 |
-| `i-st-beta` | Public beta in development | The beta badge, on every page |
+| `i-st-beta` | Public beta, offered as is | The beta badge, on every page |
 | `i-st-offered` | This community offers this | Community settings |
 | `i-st-not-offered` | This community does not offer this | Community settings |
 | `i-st-record` | This answer came from a record and is not confirmed yet | The review screen |
@@ -952,7 +952,7 @@ a page.
 
 | Concept | The sentence | Where |
 |---|---|---|
-| **Beta status** | `<b>Public beta in development.</b> Not for production decision making.` | The badge, on all seven readable pages |
+| **Beta status** | `<b>Public beta.</b> Offered as is.` | The badge, on all seven readable pages |
 | **Privacy** | Your answers stay on your device. They are never saved and never sent, and closing the page erases them. GEAR sends two bare counts: one that the assessment page was opened, one that it was finished. No answers are in them. Anything you print or save is your own copy and outlives the page. | Landing, governance |
 | **No score** | No vulnerability score, no rank, and no queue position exists anywhere in GEAR. | Landing, governance |
 | **The community decides** | Your community's adopted written standards decide who is prioritized, and in what order. | Landing, governance |

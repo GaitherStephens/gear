@@ -16,7 +16,7 @@ const page = () => `<!doctype html><html><head>
 </head><body>
 <header class="site"><div class="wrap headrow"><span class="brandname">Gaither Entry Assessment Record</span></div></header>
 <footer class="site"><div class="wrap">
-<p class="hudnote">GEAR is not approved or endorsed by HUD. It is a beta decision-support tool and is not for production decisions.</p>
+<p class="hudnote">GEAR is not approved or endorsed by HUD. It is a beta decision-support tool. Each community decides how to use it.</p>
 <p class="asisnote"><a href="/governance#as-is">Offered as is: read the limits</a></p>
 <div>© 2026 Gaither Stephens · <span class="ver">GEAR v0.69.2</span><span class="ver relcand"> · Pilot Candidate 1</span></div>
 </div></footer>
@@ -72,7 +72,7 @@ describe("build-deployment transformPage", () => {
 
   it("carries the statement through unchanged, on every real page", () => {
     const want = '<p class="hudnote">GEAR is not approved or endorsed by HUD. ' +
-      'It is a beta decision-support tool and is not for production decisions.</p>';
+      'It is a beta decision-support tool. Each community decides how to use it.</p>';
     for (const f of ["index.html", "assessment.html", "governance.html", "changelog.html", "questions.html", "evidence.html", "register.html", "crosswalk.html", "revision.html"]) {
       const html = readFileSync(new URL(`../../../apps/web/${f}`, import.meta.url), "utf8");
       expect(html, f).toContain(want);

@@ -88,7 +88,7 @@ describe("the payload says what it is not for", () => {
        that nobody at HUD approved any of it. */
     const notice = /notice: "[^"]*"/.exec(appSource)?.[0] ?? "";
     expect(notice).toMatch(/GEAR is not approved or endorsed by HUD/);
-    expect(notice).toMatch(/is not for production decisions/);
+    expect(notice).toMatch(/Each community decides how to use it/);
     expect(notice).toMatch(/Unsigned self-generated record/);
     expect(notice).toMatch(/never a reason to give someone less/);
     expect(notice).toMatch(/eligibility review/);

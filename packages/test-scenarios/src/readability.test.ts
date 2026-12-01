@@ -895,24 +895,7 @@ const ALL: Str[] = [
    in an emergency can read. Keep it empty if you can.
 --------------------------------------------------------------------------- */
 const EXEMPT: { text: string; reason: string }[] = [
-  {
-    text: "Public beta in development. Not for production decision making.",
-    reason:
-      "The beta badge, and it is not this page's writing to change. It is one " +
-      "of the four canonical phrasings in docs/DESIGN_SYSTEM.md section 6, it " +
-      "appears byte for byte in the opening of all seven readable pages, and " +
-      "tools/coherence-check.mjs check 6 fails the build if any page states it " +
-      "differently while check 2 fails on every variant it has ever replaced. " +
-      "It scores 11.1 on nine words because 'production decision making' is " +
-      "four long words in a row, which is what Flesch-Kincaid measures and " +
-      "almost all it measures on a string this short. It became scorable here " +
-      "on 2026-09-22 only because the register's opening moved to tier 1, " +
-      "where the fragment floor is six words rather than fourteen; the same " +
-      "sentence sits unscored in the opening of six other pages. Rewording it " +
-      "for this one page is the one thing a canonical phrasing forbids, and " +
-      "rewording it everywhere is a decision about what GEAR promises rather " +
-      "than about reading level."
-  }
+  /* Empty since v0.103.0: the badge that needed the one exemption was reworded. */
 ];
 
 const exemptText = new Set(EXEMPT.map((e) => e.text));
@@ -2096,7 +2079,7 @@ describe("plain words: the box set is the one this gate claims to cover", () => 
         /* The badge row may carry one quiet notice line under the badge
            (configs/rename.json, v0.100.0), and the page opening still ends
            there. */
-        const closesThePageOpening = /Not for production decision making\.<\/span><\/p>(?:\s*<p class="badgenote">[^<]*<\/p>(?:<!--[^>]*-->)?)?$/.test(before);
+        const closesThePageOpening = /Offered as is\.<\/span><\/p>(?:\s*<p class="badgenote">[^<]*<\/p>(?:<!--[^>]*-->)?)?$/.test(before);
         if (!afterHeading && !closesThePageOpening) {
           stray.push(`${page}: ${stripTags(before.slice(-90))}`.slice(0, 120));
         }

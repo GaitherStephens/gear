@@ -8,7 +8,8 @@ rank, and it does not decide who gets housing. A person can skip any question.
 The answers stay on the device: they are never saved and never sent.
 
 GEAR is a beta. It has not been validated against housing outcomes, and it is
-not approved or endorsed by HUD. It is not for production decisions.
+not approved or endorsed by HUD. It is offered as is, and each community
+decides how to use it.
 
 It is offered as is, with no support. Read [`docs/INTENDED_USE.md`](docs/INTENDED_USE.md)
 and the notice at <https://housingtriage.org/governance#as-is> before you use it.
@@ -34,10 +35,10 @@ the old name on purpose.
 
 ## Status
 
-**Status:** v0.102.2, **Pilot Candidate 1**, instrument 0.43.0-pilot. A beta: not
+**Status:** v0.103.0, **Pilot Candidate 1**, instrument 0.43.0-pilot. A beta: not
 validated against housing outcomes, and not approved or endorsed by HUD.
 
-- **Release:** v0.102.2, Pilot Candidate 1. What a candidate version means is in
+- **Release:** v0.103.0, Pilot Candidate 1. What a candidate version means is in
   [`docs/RELEASE_POLICY.md`](docs/RELEASE_POLICY.md).
 - **Instrument:** 0.43.0-pilot. Every question is in
   [`instruments/core/0.1.0-pilot/`](instruments/core/0.1.0-pilot/) and on the
@@ -110,8 +111,8 @@ npm run gate:browser
 ## Set up a copy for your community
 
 Try the online preview first, with made-up households. For a local evaluation,
-give this section to the person who manages your website or HMIS. This beta
-is not for production decisions.
+give this section to the person who manages your website or HMIS. Your
+community decides when to use it for real, after its own testing.
 
 1. Copy `configs/example-community/` to `configs/<your-name>/`. In
    `deployment.json` set the folder name, your host, your display name, and

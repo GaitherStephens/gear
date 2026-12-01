@@ -69,7 +69,8 @@ guess.
 GEAR is a beta. It has not been validated against housing outcomes: nobody
 has yet shown that people assessed with GEAR end up better housed than they
 would have otherwise. GEAR is not approved or endorsed by HUD. It is a beta
-decision-support tool and is not for production decisions. The instrument
+decision-support tool, offered as is. Each community decides how to use it,
+after its own testing. The instrument
 version is in `instruments/core/`, and the site version in
 `configs/site-version.json`.
 

@@ -1812,7 +1812,7 @@ function showIntro(modeError = false, proxyFieldErrors: string[] = []) {
   const escape = englishEscape();
   if (escape) c.append(escape);
   c.append(
-    el("p", "", t("This is a beta preview of GEAR, the Gaither Entry Assessment Record. The questions are placeholders. It is for testing and feedback only. It is not for real coordinated entry decisions.")),
+    el("p", "", t("This is GEAR, the Gaither Entry Assessment Record. It is a beta, offered as it is. The questions are real. GEAR does not decide who gets housing. Your community decides that.")),
     /* THE NAME CHANGE NOTICE (v0.100.0). One quiet line for the pilot group who
        knew the old name. REMOVE AFTER 2027-01-29: configs/rename.json holds the
        date and tools/name-check.mjs fails the gate once it has passed. */
@@ -4302,8 +4302,8 @@ function buildParticipantCard(payload: AssessmentResultPayload): HTMLDivElement 
      determination, and no identifying information is added. */
   c.append(el("p", "fine", ti`GEAR assessment · ${buildInput().asOf} · instrument ${payload.instrumentVersion} · ${t(MODE_LABELS[payload.mode])}. Suggested reassessment by ${payload.reassessment.staleAfter}. Treat it as private: it describes personal circumstances. Nothing typed on this page is saved or sent anywhere.`));
   c.append(el("p", "warn", isSample
-    ? t("Sample answers, with draft questions. Nothing here is about a real person.")
-    : t("Beta preview with draft questions. This is not a decision about housing, and it does not hold a place in any line. A person decides what happens next.")));
+    ? t("Sample answers. Nothing here is about a real person.")
+    : t("GEAR is a beta. This is not a decision about housing, and it does not hold a place in any line. A person decides what happens next.")));
   /* THE HUD NON-ENDORSEMENT, ON THE PAGE A PERSON CARRIES.
      It is in the site footer on all eight pages, and a footer is not where
      somebody handing this across a desk reads it. Same sentence, three short
@@ -5511,8 +5511,8 @@ function showResults() {
   }
   const head = buildClientCard(payload);
   head.append(el("p", "warn", isSample
-    ? "Sample answers, with draft questions. Every number, chip, and reasoning step below was worked out by the real engines from the example answers."
-    : "Beta preview with draft questions. Not for real coordinated entry decisions. A person must review any real decision."));
+    ? "Sample answers. Every number, chip, and reasoning step below was worked out by the real engines from the example answers."
+    : "GEAR is a beta, offered as is. Your written standards set priority. A person reviews every real decision."));
   // The same HUD non-endorsement sentence the participant card carries. One
   // string, both views: a claim that is only on one of two documents built
   // from one assessment is a claim that drifts.
@@ -6184,7 +6184,7 @@ function showResults() {
       const includeSensitive = sensitiveOptIn.checked;
       const record = {
         artifact: "GEAR unsigned assessment record",
-        notice: "GEAR is not approved or endorsed by HUD. It is a beta decision-support tool and is not for production decisions. Unsigned self-generated record. Raw answers are not included. A valid record proves nothing about accuracy; documentation rules still apply. A GEAR result is never a reason to give someone less. It must not reduce access, a referral, an eligibility review, or prioritization. That holds when the result is missing, when it was declined, and when it is a no. GEAR is offered as is. It comes with no warranty of any kind and no promise of support. The full notice: " + `${location.origin || "https://housingtriage.org"}/governance#as-is`,
+        notice: "GEAR is not approved or endorsed by HUD. It is a beta decision-support tool. Each community decides how to use it. Unsigned self-generated record. Raw answers are not included. A valid record proves nothing about accuracy; documentation rules still apply. A GEAR result is never a reason to give someone less. It must not reduce access, a referral, an eligibility review, or prioritization. That holds when the result is missing, when it was declined, and when it is a no. GEAR is offered as is. It comes with no warranty of any kind and no promise of support. The full notice: " + `${location.origin || "https://housingtriage.org"}/governance#as-is`,
         sensitiveSafetyFieldsIncluded: includeSensitive,
         /* PRESENTATION, RECORDED ONCE. Beside the sensitive-fields tick
            because it is the same kind of fact: a decision somebody made about

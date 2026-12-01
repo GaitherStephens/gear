@@ -590,7 +590,7 @@ const html = `<!doctype html>
     <p class="help">This page is for reviewing the Spanish GEAR ships today, one short piece at a time. It is not in the site navigation, and search engines are asked to skip it.</p>
     <p class="rv-first" lang="es" data-needs-service="spanishReview"><b>Si tiene poco tiempo:</b> haga las primeras ${priorityCount} partes, las que dicen «${esc(PRIORITY_ES)}», que son las preguntas que se le hacen a la persona y las pantallas de seguridad, y llevan unos ${priorityMinutes} minutos en total.</p>
     <p class="help" data-needs-service="spanishReview">In English: if your time is short, do the first ${priorityCount} parts, the ones marked "${esc(PRIORITY_ES)}" (${esc(PRIORITY_EN)}), which are the questions a person is asked and the safety wording, about ${priorityMinutes} minutes in total.</p>
-    <p><span class="badge"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-st-beta"/></svg><b>Public beta in development.</b> Not for production decision making.</span></p>
+    <p><span class="badge"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-st-beta"/></svg><b>Public beta.</b> Offered as is.</span></p>
     <p class="badgenote">GEAR used to be named HEAT. The name changed on November 30, 2026.</p><!-- rename notice: remove after 2027-01-29 (configs/rename.json noticeUntil; tools/name-check.mjs fails the gate after that date) -->
     <aside class="plain" lang="en" role="note" aria-label="In plain words">
       <p class="plain__label">${PLAIN_GLYPH}In plain words</p>
@@ -642,7 +642,7 @@ const html = `<!doctype html>
       <li><a href="/changelog"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/><path d="M12 7.4V12l3.4 2"/></svg>Changelog</a></li>
     </ul></nav>
     <p class="attrib">Created by Gaither Stephens · <a href="https://gaitherresearch.org">GaitherResearch.org</a></p>
-    <p class="hudnote">GEAR is not approved or endorsed by HUD. It is a beta decision-support tool and is not for production decisions.</p>
+    <p class="hudnote">GEAR is not approved or endorsed by HUD. It is a beta decision-support tool. Each community decides how to use it.</p>
     <p class="asisnote"><a href="/governance#as-is">Offered as is: read the limits</a></p>
     <div>© 2026 Gaither Stephens · <span class="ver">GEAR v${esc(site.version)}</span><span class="ver relcand"> · ${esc(site.releaseLabel)}</span></div>
   </div>

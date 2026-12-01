@@ -483,6 +483,15 @@ const RETIRED = [
   "Request an accommodation or report an accessibility barrier",
   "Thanks. We will look at it.",
   "the person who maintains GEAR",
+  /* Retired 2026-12-01 (v0.103.0), owner decision "A1": the online version is
+     for anyone to use as is. The badge, the HUD line, the assessment's opening
+     screen and the result pages no longer say "not for production" or that
+     the questions are placeholders; each community decides how to use GEAR. */
+  "Not for production decision making.",
+  "is not for production decisions.",
+  "The questions are placeholders.",
+  "Beta preview with draft questions.",
+  "Once your written standards adopt it, GEAR is used directly.",
   /* Retired 2026-12-01 (v0.102.2) after the outside review of the first
      public release: promises of the maker's time and a quality claim made
      before the review that would support it. A review route belongs to the
@@ -1401,7 +1410,7 @@ const mains = new Map(contentPages.map((p) => [p, mainOf(p)]));
    packages/test-scenarios/src/readability.test.ts instead. */
 const CANONICAL = [
   { concept: "beta status",
-    text: "<b>Public beta in development.</b> Not for production decision making.",
+    text: "<b>Public beta.</b> Offered as is.",
     on: contentPages },
   { concept: "privacy",
     text: "Your answers stay on your device. They are never saved and never sent, and closing the page erases them. GEAR sends two bare counts: one that the assessment page was opened, one that it was finished. No answers are in them. The other pages record that a page was opened, when, and whether anyone read it. None of that says who you are. Anything you print or save is your own copy and outlives the page.",
@@ -1512,7 +1521,7 @@ for (const [page, main] of mains) {
    same thing in plain words. Only after those four does content start. This
    is the check that answers the owner's question directly: can each page be
    summarised in one sentence, and does its first screen say that sentence. */
-const BADGE = '<span class="badge">' + uicon("st-beta") + '<b>Public beta in development.</b>';
+const BADGE = '<span class="badge">' + uicon("st-beta") + '<b>Public beta.</b>';
 for (const [page, main] of mains) {
   const h1 = main.indexOf("<h1");
   /* index.html's opening sentence is its hero .lede; every other page's is a

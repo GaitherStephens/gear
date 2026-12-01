@@ -179,9 +179,8 @@ the two random ids in it that die with the page and with the tab, is set out on
 It is not a claim to be unbiased. No instrument can honestly make that one, and
 `/governance` says so in the same words it has since v0.55.
 
-It is not a claim that GEAR is validated. It is a public beta in development,
-not for production decision making, and the badge on every page says that
-before anything else on the page does.
+It is not a claim that GEAR is validated. It is a public beta, offered as is,
+and the badge on every page says that before anything else on the page does.
 
 It is not a settlement. A principle here can be argued with through the public
 register like any other change, and a change to one of these ten is a `network`
