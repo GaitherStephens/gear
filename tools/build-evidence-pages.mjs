@@ -381,7 +381,7 @@ const pages = [
    before it can run honestly.
 --------------------------------------------------------------------------- */
 const AUTHORED_NAME_LITERALS = [
-  '<p class="attrib">Created by Gaither Stephens · <a href="https://gaitherresearch.org">GaitherResearch.org</a></p>',
+  '<p class="attrib">Created by Gaither Stephens · <a href="https://gaitherdyn.com">GaitherDyn.com</a> · <a href="https://gaitherresearch.org">GaitherResearch.org</a> · <a href="https://gaitherstephens.com">GaitherStephens.com</a></p>',
   "<div>© 2026 Gaither Stephens · ",
   /* The name spelled out in the header logo, on every page (v0.105.1). */
   '<span class="brandfull">Gaither Entry Assessment Record</span>',
