@@ -356,7 +356,6 @@ function page({ file, label, description, canonical, main }) {
   one(/<title>[^<]*<\/title>/, `<title>${label} · GEAR (formerly HEAT)</title>`, "the title");
   one(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${description}">`, "the description");
   one(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="https://housingtriage.org/${canonical}">`, "the canonical");
-  one(/<span class="brandname">[^<]*<\/span>/, `<span class="brandname">${label}</span>`, "the header label");
   /* These two pages are NOT in the seven nav slots, by the standing rule, so
      they mark nothing current. Both navs lose the attribute together, which is
      what check 5 compares. */

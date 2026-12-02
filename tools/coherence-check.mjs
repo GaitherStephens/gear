@@ -13,8 +13,8 @@
       register joined them 2026-08-07; it was the one live page no gate
       watched, and it is the newest, which is where drift starts). Only
       aria-current is allowed to differ (it names the current page), and only
-      the page label in .brandname and the <title> are allowed to be about the
-      page. This exists because the banner had silently forked into two
+      the <title> is allowed to be about the page (the header page label left
+      with v0.105.1). This exists because the banner had silently forked into two
       wordings and two pages had lost rum.js and analytics.js, and no one
       reading one page at a time can see either.
    Add every retired phrase to RETIRED when wording changes. */
@@ -507,6 +507,9 @@ const RETIRED = [
   "Pilot it with Gaither",
   "Book a virtual meeting about piloting",
   "Want help to start",
+  /* Retired 2026-12-02 (v0.105.1): the header page label beside the logo,
+     and the last "beta preview" wording left from before v0.103.0. */
+  "Assessment · beta preview",
   /* Retired 2026-09-02 (v0.65.0) with the government-lens audit. HEAT calls
      the human being "the person" everywhere a human reads, and "participant"
      where CPD-17-01's own term is meant; "client" survives only as an HMIS
@@ -1261,8 +1264,8 @@ if (!assessFoot.includes(`instrument ${inst.instrumentVersion}`) && !assessFoot.
    index.html, which is the reference simply because it is the page the owner
    reads most. The only normalisation is stripping aria-current, because that
    attribute is supposed to differ. Two blocks are deliberately NOT compared:
-   .brandname (it names the page) and <title> (same), and the footer's version
-   line, which check 1 already proves identical.
+   <title> (it names the page), and the footer's version line, which check 1
+   already proves identical.
    When this fails, do not "fix" it by loosening the comparison: copy the
    reference block verbatim into the page (or into the generator that emits
    it, for questions.html and evidence.html).
@@ -1588,21 +1591,13 @@ for (const [page, main] of mains) {
   }
 }
 
-/* 11. THE HEADER SAYS WHERE YOU ARE, IN THE WORDS THE NAV USED.
-   Check 4 proves the header is byte-identical everywhere except two things,
-   and those two things are exactly the ones that are ABOUT the page: the label
-   beside the wordmark, and the <title>. Nothing was holding them, and two
-   pages had drifted: the label read "Every question, for review" on a page the
-   nav calls Questions, and one <title> was a whole sentence while the other
-   seven were a label. A reader who clicks Questions should land somewhere that
-   says Questions, and their browser tab should say it too.
-
-   Three exemptions, all stated. index.html's label is the wordmark's own
-   expansion, because "Home" is not the name of the site. evidence.html has no
-   nav slot at all (it is reached from /questions, item by item), so it names
-   itself. revision.html has no nav slot either, on purpose: the seven slots
-   are a standing rule and this is a private review page reached by a link, so
-   it names itself too, in the language its readers read. */
+/* 11. THE TAB SAYS WHERE YOU ARE, IN THE WORDS THE NAV USED.
+   A reader who clicks Questions should land somewhere their browser tab calls
+   Questions. Until v0.105.1 a label beside the wordmark said the same thing;
+   it left (owner: the page label next to the logo "seems weird"), because the
+   logo now spells out the name and the nav marks the current page. Every
+   page's <title> is "<page name> · GEAR" plus the rename suffix; a page in a
+   nav slot uses that slot's words. index.html is exempt: it is the site. */
 const NAV_LABEL_OF = {
   "assessment.html": "Assessment",
   "questions.html": "Questions",
@@ -1610,19 +1605,18 @@ const NAV_LABEL_OF = {
   "about.html": "About",
 };
 for (const page of pages) {
+  if (page === "index.html") continue;
   const src = read(`apps/web/${page}`);
-  const label = /<span class="brandname">([^<]*)<\/span>/.exec(src)?.[1] ?? "";
+  if (/class="brandname"/.test(src)) {
+    fail.push(`${page}: carries a header page label (.brandname). It left in v0.105.1; the nav marks the page.`);
+  }
   const title = /<title>([^<]*)<\/title>/.exec(src)?.[1] ?? "";
   const navLabel = NAV_LABEL_OF[page];
-  if (navLabel && !label.startsWith(navLabel)) {
-    fail.push(`${page}: the header label is "${label}" but its nav slot says "${navLabel}". ` +
-      "The label names the page in the words the reader clicked (docs/DESIGN_SYSTEM.md).");
-  }
-  /* The title suffix " (formerly HEAT)" rides along for the 60-day notice
-     (configs/rename.json); tools/name-check.mjs makes it go on time. */
-  if (page !== "index.html" && title !== `${label} · GEAR${RENAME.titleSuffix}`) {
-    fail.push(`${page}: <title> is "${title}" but the header label is "${label}". ` +
-      `A page's title is its header label plus " · GEAR${RENAME.titleSuffix}".`);
+  const suffix = ` · GEAR${RENAME.titleSuffix}`;
+  if (!title.endsWith(suffix) || title.length <= suffix.length) {
+    fail.push(`${page}: <title> is "${title}"; a page's title is its name plus "${suffix}".`);
+  } else if (navLabel && !title.slice(0, -suffix.length).startsWith(navLabel)) {
+    fail.push(`${page}: <title> is "${title}" but its nav slot says "${navLabel}". The tab names the page in the words the reader clicked.`);
   }
 }
 
@@ -1957,7 +1951,7 @@ console.log(`coherence check passed: ${pages.length} pages at v${[...versions][0
   `${NAV_DESTINATIONS.length} nav slots, ` +
   `${CANONICAL.length} canonical phrasings verbatim, ${plainBoxes} plain-words boxes on ${contentPages.length} pages, ` +
   `${iconChecked} h1/h2 marks, 0 inline styles in any <main>, ${SECTION_CLASSES.length} allowed section containers, ` +
-  `${Object.keys(NAV_LABEL_OF).length} header labels matching their nav slot, ` +
+  `${Object.keys(NAV_LABEL_OF).length} page titles matching their nav slot, ` +
   `${prNames.length} principles identical on ${PRINCIPLE_PAGES.length} pages and in docs/PRINCIPLES.md, ` +
   `${spriteIds.length} sprite symbols documented and ${uiconsChecked} icon instances inside ${slotNames.length} allowed slots, ` +
   `${mapRows.length} canonical concepts written out once on their home page and nowhere else (${mapChecked} page checks), ` +

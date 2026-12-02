@@ -19,7 +19,7 @@
 <meta name="twitter:image" content="https://housingtriage.org/og-image.jpg?v=4">
 <script src="/theme-init.js?v=b6cc9f29"></script>
 <script src="/services.js"></script>
-<link rel="stylesheet" href="/heat.css?v=6aebf5c4">
+<link rel="stylesheet" href="/heat.css?v=a16f74a1">
 <link rel="stylesheet" href="/heat-flag.css?v=6c788e9c">
 <script src="/rum.js?v=01f85bf9" defer></script>
 <script src="/analytics.js?v=05be95f9" defer></script>
@@ -33,7 +33,6 @@
 </div></div>
 <header class="site"><div class="wrap headrow">
   <a class="brandmark" href="/"><svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3.6 21 11"/><path d="M5 9.9V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.9"/><path fill="currentColor" fill-rule="evenodd" stroke-width=".5" d="M11.32 11.38L11.47 10.29L12.53 10.29L12.68 11.38L13.52 11.73L14.40 11.06L15.14 11.80L14.47 12.68L14.82 13.52L15.91 13.67L15.91 14.73L14.82 14.88L14.47 15.72L15.14 16.60L14.40 17.34L13.52 16.67L12.68 17.02L12.53 18.11L11.47 18.11L11.32 17.02L10.48 16.67L9.60 17.34L8.86 16.60L9.53 15.72L9.18 14.88L8.09 14.73L8.09 13.67L9.18 13.52L9.53 12.68L8.86 11.80L9.60 11.06L10.48 11.73ZM13.25 14.20a1.25 1.25 0 1 0 -2.5 0a1.25 1.25 0 1 0 2.5 0Z"/></svg><span class="brandword"><span class="brandgear">GEAR</span><span class="brandfull">Gaither Entry Assessment Record</span></span></a>
-  <span class="brandname">About</span>
   <div class="prefs">
     <fieldset>
       <legend>Language</legend>
@@ -117,7 +116,7 @@
       <p class="help">The short list is on the <a href="/">front page</a>.</p>
       <ul class="plist plist--pri">
         <li class="pri"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-pr-noscore"/></svg><b class="pri__n">Placement, not a score.</b> You are never turned into a number. No vulnerability score, no rank, and no queue position exists anywhere in GEAR.<span class="pri__m"><b class="lead">What keeps it.</b> No scoring code exists, and the build fails if a scoring word appears in the engines.</span></li>
-        <li class="pri"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-pr-person"/></svg><b class="pri__n">Person-centered.</b> You choose what to answer, and you can stop at any time.<span class="pri__m"><b class="lead">What keeps it.</b> Every one of the 38 questions takes "I do not know" and "I prefer not to answer", and a decline is never read as "no" (CPD-17-01 II.B.11).</span></li>
+        <li class="pri"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-pr-person"/></svg><b class="pri__n">Person-centered.</b> You choose what to answer, and you can stop at any time.<span class="pri__m"><b class="lead">What keeps it.</b> Every question takes "I do not know" and "I prefer not to answer", and a decline is never read as "no" (CPD-17-01 II.B.11).</span></li>
         <li class="pri"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-pr-safety"/></svg><b class="pri__n">Trauma-informed.</b> Safety answers stay off the printed page, and an emergency gets live help first.<span class="pri__m"><b class="lead">What keeps it.</b> The safety screen runs first, and a test on every release proves safety fields stay off paper unless someone ticks the box.</span></li>
         <li class="pri"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-pr-explain"/></svg><b class="pri__n">Every determination explains itself.</b> Ask why, and the page tells you. Every rule it uses is published.<span class="pri__m"><b class="lead">What keeps it.</b> A result with no reasoning trace is not valid, and a question with no Evidence Register entry fails the build.</span></li>
         <li class="pri"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-pr-doubt"/></svg><b class="pri__n">Honest about doubt.</b> When the answers cannot settle it, GEAR says so instead of guessing.<span class="pri__m"><b class="lead">What keeps it.</b> "Unable to determine" is a real result, and a missing fact is named as declined, unknown or not asked.</span></li>
@@ -138,7 +137,7 @@
       <ul class="irows">
         <li class="irow"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-pr-private"/></svg><span><b>Your answers.</b> The assessment runs in your browser, with no account, no server and no database. Principle 10 above is the promise.</span></li>
         <li class="irow" data-needs-service="counter"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-ab-send"/></svg><span><b>Two bare counts.</b> The assessment page sends <code>{"kind":"visit"}</code> when it opens and <code>{"kind":"completed"}</code> when a result is reached, and nothing else: no identifier, no address, no cookie, no answer. A release test fails if either carries more.</span></li>
-        <li class="irow" data-needs-service="visits"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-ab-send"/></svg><span><b>Which pages were opened.</b> Every other page keeps one line per view: the time, site, first part of the address, screen size, language, release and referring site, then time on screen, whether anything was tapped, and scroll depth. No IP address, cookie or name; two random numbers that end with the tab tie it together. Cloudflare adds a robot guess and the network name. Deleted after 180 days.</span></li>
+        <li class="irow" data-needs-service="visits"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-ab-send"/></svg><span><b>Which pages were opened.</b> Every other page keeps one line per view: the time, site, first part of the address, screen size, language, release and referring site, then time on screen, whether anything was tapped, and scroll depth. No IP address, cookie or name is kept. Two random numbers, which are gone when the tab closes, link the lines from one visit. Cloudflare adds its guess of whether the visitor is a robot, and the name of the visitor's network. Each line is deleted after 180 days.</span></li>
         <li class="irow"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-st-record"/></svg><span><b>What you print or save.</b> A result you print, save as a PDF or download is your own copy. It outlives the page, and whoever holds it can read it.</span></li>
       </ul>
       <p class="help" data-shown-when-off="feedback counter visits speed errorReporting analytics">
@@ -167,17 +166,12 @@
         <li class="irow"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-ab-language"/></svg><span><b>Language access.</b> The assessment is in English and Spanish. The Spanish is a draft with no certified review yet, and says so. Interpretation in other languages is the community's job (Title VI; Executive Order 13166; 72 FR 2732).</span></li>
         <li class="irow"><svg class="uicon" width="18" height="18" aria-hidden="true"><use href="#i-ab-access"/></svg><span><b>Accessibility.</b> The target is WCAG 2.1 AA. Every page is scanned in four color palettes on every change. Nothing relies on color alone, a keyboard is enough, and pages fit 320 pixels. No screen-reader user has tested GEAR yet (<span class="mono">docs/ACCESSIBILITY_STATUS_REPORT.md</span>).</span></li>
       </ul>
-      <p class="help" data-shown-when-off="feedback">
+      <p class="help">
         <b class="lead">Reporting a barrier.</b>
-        This copy of GEAR has no feedback tool connected, so there is no form here to send a
-        barrier through. The community that is giving an assessment is the one to ask for it
-        in a different way.
-      </p>
-      <p class="help" data-needs-service="feedback">
-        <b class="lead">Reporting a barrier.</b>
-        If any part of this site is not usable for you, say so with the feedback tool. It asks for
-        no name. No reply or fix is promised: GEAR is <a href="#as-is">offered as is</a>. For an
-        assessment given a different way, ask the community giving it.
+        <span data-needs-service="feedback">If any part of this site is not usable for you, say so with the
+        feedback tool. It asks for no name. No reply or fix is promised: GEAR is <a href="#as-is">offered as is</a>.</span>
+        <span data-shown-when-off="feedback">This copy has no feedback form.</span>
+        For an assessment given a different way, ask the community giving it.
       </p>
       <p data-needs-service="feedback">
         <button type="button" class="cta cta--quiet" data-gd-flag="open" data-gd-flag-kind="accessibility">Report an accessibility barrier</button>
@@ -247,6 +241,6 @@
 <script id="gd-flag-config" type="application/json">{"site":"housingtriage.org","version":"0.105.1"}</script>
 <script src="/prefs.js?v=7b468793" defer></script>
 <script src="/heat-flag.js?v=bba48388" defer></script>
-<script src="/glossary.js?v=06ed6214" defer></script>
+<script src="/glossary.js?v=d65bcfa6" defer></script>
 </body>
 </html>

@@ -106,14 +106,13 @@ page-level box, above its first `h2`).
 
 ### The header says where you are
 
-The page shell is byte-identical on every page except the three things that
-are *about* the page: the label beside the wordmark, the `<title>`, and which
-nav slot is marked current.
+The page shell is byte-identical on every page except the two things that
+are *about* the page: the `<title>`, and which nav slot is marked current.
+The header has no page label beside the logo since v0.105.1: the logo spells
+out "Gaither Entry Assessment Record" under GEAR, and the nav marks the page.
 
-- **The label is the words the reader clicked.** If they clicked a nav slot
-  called Questions they land on a page whose header says Questions. It may add
-  to that ("Assessment &middot; beta preview") and may not replace it.
-- **The title is that label plus `· GEAR`.** Nothing else, except that until
+- **The title is the words the reader clicked, plus `· GEAR`.** A reader who
+  clicked the nav slot called Questions gets a tab that says Questions. Nothing else, except that until
   2027-01-29 every title also ends `(formerly HEAT)`, read from
   `configs/rename.json` (v0.100.0).
 - Two exemptions, both stated: the landing page's label is the wordmark's own

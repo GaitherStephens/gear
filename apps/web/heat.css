@@ -208,7 +208,9 @@ html[data-heat-item="sample"] .wrap--narrow { max-width: 1080px; }
 header.site { padding: 10px 0; border-bottom: 1px solid var(--line); }
 .headrow { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .brandmark { font-weight: 800; letter-spacing: 0.04em; color: var(--cyan); font-size: 1.2rem; text-decoration: none; }
-.brandname { color: var(--muted); font-size: 0.85rem; margin-right: auto; }
+/* The header carries no page label since v0.105.1: the logo spells out the
+   name and the nav marks the page. The logo takes the free space instead. */
+.brandmark { margin-right: auto; }
 .prefs { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .prefs fieldset { border: 0; padding: 0; display: flex; align-items: center; }
 .prefs legend { position: absolute; left: -9999px; }
@@ -1229,9 +1231,9 @@ footer.site a { display: inline-flex; align-items: center; min-height: 24px; }
 .brandmark .mark { width: 24px; height: 24px; color: var(--cyan); flex: none; }
 /* The name spelled out under the wordmark, on every page (v0.105.1, owner:
    "in the main logo on page it should spell out what GEAR stands for"). */
-.brandword { display: inline-flex; flex-direction: column; line-height: 1.05; }
+.brandword { display: inline-flex; flex-direction: column; line-height: 1.05; min-width: 0; }
 .brandgear { font-weight: 800; letter-spacing: 0.04em; }
-.brandfull { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.01em; color: var(--muted); white-space: nowrap; }
+.brandfull { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.01em; color: var(--muted); }
 .brandmark .mark { width: 30px; height: 30px; }
 .hicon { width: 1.25rem; height: 1.25rem; color: var(--cyan); vertical-align: -4px; margin-right: 8px; flex: none; }
 h2 > .hicon { width: 1.375rem; height: 1.375rem; }

@@ -464,7 +464,7 @@
            clicking the term also toggled the drawer or the radio it sat in.
            This was the only nested-interactive finding on the site and it
            appeared on every drawer heading that happened to contain a term. */
-        if (p.closest(".gloss, .heattip, [data-tip], button, a, h1, summary, label, input, textarea, .brandname")) return NodeFilter.FILTER_REJECT;
+        if (p.closest(".gloss, .heattip, [data-tip], button, a, h1, summary, label, input, textarea")) return NodeFilter.FILTER_REJECT;
         // Never split a text node that is a direct child of a flex or grid
         // container: the wrap turns one text node into [text, button, text]
         // siblings and flex/grid swallows the whitespace between them

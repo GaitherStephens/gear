@@ -174,8 +174,8 @@ for (const page of LIVE_PAGES) {
       row names the phrase that states the fact, so a phrase that stops
       existing fails here rather than passing silently. */
 const STATED = [
-  { file: "apps/web/about.html", re: /Every one of the (\d+) questions takes/g,
-    want: String(totalItems), what: "the item count" },
+  /* The About page no longer states the item count (v0.105.1): beside the
+     home page's "never more than 37 asked" it read as a contradiction. */
   /* The About page's version line is a data-fact span the writer above
      owns, so it is not restated here. */
   { file: "docs/PRINCIPLES.md", re: /Every one of the (\d+) items in the instrument/g,
