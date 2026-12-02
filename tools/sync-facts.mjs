@@ -34,9 +34,12 @@ const FACTS = {
   "question-cap": String(instrument.questionCap),
   "support-bands": String(instrument.supportNeedBands.length),
   "instrument-version": instrument.instrumentVersion,
+  /* The adoption page's version line (v0.104.0): the version a reader is
+     looking at, beside the instrument, never typed by hand. */
+  "site-version": site.version,
 };
 
-const STATIC_PAGES = ["index.html", "assessment.html", "governance.html", "changelog.html", "register.html"];
+const STATIC_PAGES = ["index.html", "assessment.html", "governance.html", "changelog.html", "register.html", "adopt.html"];
 /* README.md is written too, further down: its version lines are the same fact. */
 const problems = [];
 let changed = 0;
@@ -144,7 +147,7 @@ const NUMBER_WORD = ["zero", "one", "two", "three", "four", "five", "six", "seve
     All three state the CURRENT version too, and coherence-check checks 1 and 3
     hold that half. */
 const LIVE_PAGES = ["index.html", "assessment.html", "governance.html",
-  "register.html", "crosswalk.html", "revision.html"];
+  "register.html", "crosswalk.html", "revision.html", "adopt.html"];
 
 const disagree = [];
 const say = (file, what, got, want) =>

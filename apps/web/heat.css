@@ -1090,12 +1090,74 @@ footer.site a { display: inline-flex; align-items: center; min-height: 24px; }
 /* One concrete line per output card, set apart from the description above it
    so a reader can tell the claim from the example without reading both. */
 
-/* The participant card is the one block on the page addressed to the person
-   answering the questions rather than to the people running the assessment,
-   so it is quieter: the safe-green top rule the results page gives their own
-   copy of the record, and no cyan anywhere. */
-.calmcard { border-top: 4px solid var(--ok); margin: 22px 0 0; }
-.calmcard h2 { margin-top: 0; }
+/* THE FRONT DOOR (v0.104.0). The participant card and the pilot section
+   were folded into one row of four doors under the hero, each a .card holding
+   one action: who the door is for, as a link, and one line saying what is
+   behind it. The whole card is the target (the title link's ::after covers
+   it), and a second link inside a door sits above that layer so it stays its
+   own target. Two across on a wide window, one on a phone. The person's door
+   keeps the safe-green top rule the participant card had: it is still the one
+   block on the page addressed to the person answering. */
+.doors { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 760px) { .doors { grid-template-columns: repeat(2, 1fr); } }
+.door { position: relative; margin: 0; display: flex; flex-direction: column; border-top-width: 4px; }
+.door--person { border-top-color: var(--ok); }
+.door:hover, .door:focus-within { border-color: var(--cyan); }
+.door__t { display: flex; align-items: center; margin: 0 0 6px; font-size: 1.05rem; }
+.door__t a { color: var(--fg); text-decoration: none; }
+.door__t a::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+.door__t a:hover { text-decoration: underline; }
+.door__t a:focus-visible { outline: none; }
+.door:focus-within { box-shadow: 0 0 0 3px #ffdd00; }
+.door__t .uicon { width: 1.375rem; height: 1.375rem; margin-right: 10px; }
+.door p { margin: 0 0 6px; font-size: 0.93rem; }
+.door p:last-child { margin-bottom: 0; }
+.door p a { position: relative; z-index: 1; }
+
+/* THE ADOPTION PAGE (v0.104.0). The ways are .cards in a grid, each holding
+   one action; a row inside a card is a labelled fact (.irow), not a box. */
+.ways { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 16px; }
+@media (min-width: 900px) { .ways { grid-template-columns: repeat(2, 1fr); } }
+/* A copy without the published site's fourth way (a public copy leaves it
+   out; a copy with no pilotMeeting service hides it) has three ways, and three
+   in a two-column grid leave a hole. Three across instead. */
+@media (min-width: 900px) {
+  .ways:not(:has(> .way:nth-child(4))),
+  html[data-services-off~="pilotMeeting"] .ways { grid-template-columns: repeat(3, 1fr); }
+}
+.way { margin: 0; display: flex; flex-direction: column; }
+.way__t { display: flex; align-items: center; margin: 0 0 4px; font-size: 1.05rem; }
+.way__t .uicon { width: 1.375rem; height: 1.375rem; margin-right: 10px; }
+.way__who { font-size: 0.85rem; color: var(--accent-ink); font-weight: 650; margin-bottom: 10px; }
+/* The action sits on the card's floor, so the buttons of two cards in a row
+   line up whatever the length of the rows above them. */
+.way > p:last-child { margin: auto 0 0; }
+.irows { list-style: none; padding: 0; margin: 0 0 14px; }
+.irows li.irow { display: flex; align-items: baseline; gap: 0; font-size: 0.93rem; margin-bottom: 8px; max-width: var(--measure); }
+.irow .uicon { width: 1rem; height: 1rem; margin-right: 9px; vertical-align: -2px; position: relative; top: 2px; }
+.irow b { color: var(--fg); }
+/* The comparison. A table is a list with columns, not a container: hairlines
+   between rows like a .sect, no box around it. Below 700px it stops being a
+   grid and becomes one block per way, each cell carrying its column's name,
+   so nothing scrolls sideways at 320px (WCAG 1.4.10). */
+.cmp { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 30px 0 4px; }
+.cmp caption { caption-side: top; text-align: left; margin-bottom: 8px; color: var(--fg); font-weight: 650; font-size: 0.98rem; }
+.cmp th, .cmp td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+.cmp thead th { color: var(--muted); font-size: 0.82rem; font-weight: 650; border-bottom: 2px solid var(--line-strong); white-space: nowrap; }
+.cmp tbody th { color: var(--fg); font-weight: 650; }
+.tabh .uicon { width: 1rem; height: 1rem; margin-right: 7px; vertical-align: -3px; }
+@media (max-width: 700px) {
+  .cmp thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .cmp, .cmp tbody, .cmp tr, .cmp th, .cmp td { display: block; width: 100%; }
+  .cmp caption { display: block; }
+  .cmp tr { border-top: 1px solid var(--line); padding: 8px 0; }
+  .cmp th, .cmp td { border: 0; padding: 3px 0; }
+  .cmp td::before { content: attr(data-col) ": "; color: var(--muted); font-weight: 650; }
+}
+/* The credit line. A .card holding one thing, which is the line; one click
+   selects all of it, so it can be copied without a script. */
+.creditcard { padding: 14px 16px; margin: 4px 0 0; }
+.credit { margin: 0; max-width: none; font-size: 0.88rem; user-select: all; -webkit-user-select: all; overflow-wrap: anywhere; color: var(--fg); }
 /* ---------- media ---------- */
 @media (prefers-contrast: more) {
   .card, .radio, .textinput, .seg, .cbtoggle, .tszbtn { border-width: 3px; }

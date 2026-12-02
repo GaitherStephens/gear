@@ -1161,6 +1161,17 @@ const RETIRED = [
      no feedback service connected. */
   "The software itself is proprietary.",
   "It says how to tell us a result is wrong.",
+  /* Retired v0.104.0, the front door. The hero had two buttons and a note
+     where a start point has one; the card written to the person being
+     assessed became the first of four doors; the shadow-pilot section moved
+     to /adopt, where the pilot offer and the ways to adopt GEAR now live. The
+     claims are all still made, once, in their new homes (docs/CONTENT_MAP.md,
+     "What v0.104.0 folded into what"). */
+  "Try the assessment preview",
+  "See how a pilot works",
+  "Are you taking a GEAR assessment?",
+  "There is nothing to pass.",
+  "works out chronic homelessness status",
 ];
 /* The tool was renamed GEAR on 2026-11-30 (v0.100.0). Every retired phrase
    that named it HEAT is retired under its new name too, so a rename cannot
@@ -1173,6 +1184,8 @@ const RENAME = JSON.parse(read("configs/rename.json"));
 const liveSurfaces = [
   "apps/web/index.html", "apps/web/assessment.html", "apps/web/governance.html",
   "apps/web/questions.html", "apps/web/register.html", "apps/web/crosswalk.html",
+  /* adopt.html joined with v0.104.0, when it was written. */
+  "apps/web/adopt.html",
   "apps/web/src/app.ts",
   "apps/web/prefs.js", "apps/web/glossary.js", "apps/web/register.js",
   "apps/web/register-count.js", "apps/web/revision.js",

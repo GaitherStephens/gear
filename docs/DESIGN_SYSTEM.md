@@ -5,7 +5,8 @@ parts again.
 
 GEAR is one product. A reader moves between the landing page, the assessment,
 the questions, the evidence behind them, the governance page, the HUD
-alignment page, the register and the changelog in a single sitting, and every
+alignment page, the register, the changelog and the adoption page (`/adopt`,
+v0.104.0) in a single sitting, and every
 one of those has to feel like the same thing made by the same people. Up to
 v0.75.0 it did not: the same page section was written four different ways, one
 per page; the plain-words box existed on four pages and not on the other four;
@@ -33,12 +34,18 @@ argument made here first.
 |---|---|---|
 | `.sect` | **A section of a page.** One hairline above it, one rhythm. The only divider any reference page uses. | Every page |
 | `.sect--entry` | The one modifier: a section that is a **record in a list of records** rather than part of an argument. Tighter, because ninety of them at the full rhythm is a page of air. | `changelog.html` only |
-| `.card` | **A bordered box holding one thing**: one output, one question, one proposal, one action. Modifiers exist (`.calmcard`, `.dcard`, `.qitem`, `.evd`, `.scard`) and each adds one edge or one accent, never a new shape. | Landing, questions, evidence, results |
+| `.card` | **A bordered box holding one thing**: one output, one question, one proposal, one action. Modifiers exist (`.door`, `.way`, `.creditcard`, `.dcard`, `.qitem`, `.evd`, `.scard`) and each adds one edge or one accent, never a new shape. `.door--person` carries the safe-green top rule the participant card had (v0.104.0). | Landing, questions, evidence, results, adoption page |
 | `.plain` | **The plain-words box.** One rule down the left, the label "In plain words", one short paragraph. Nothing else is ever drawn this way. | Every page |
 | `.warn` | **A boxed notice inside a card.** Amber. The record is incomplete or waiting on something, or the reader is being told a limit of the tool. | Results, and once on a reference page: the formal no-warranty paragraph at `/governance#as-is`, which opens with its label in bold (v0.101.0). A limit of the tool is exactly what this container says, so it is the existing container and not a sixth one, and it is conspicuous without a wall of capitals |
 
 Everything else on a page is prose, a list, a chip or a heading. Those are not
 containers and do not get an edge.
+
+**A table is a list with columns, not a container (v0.104.0).** The adoption
+page's comparison (`table.cmp`) has hairlines between its rows, the same line a
+`.sect` draws, and no box around it. Below 700px it stops being a grid and
+becomes one block per row, each cell carrying its column's name, so nothing
+scrolls sideways at 320px. A second table anywhere takes the same class.
 
 Six landing-only shapes were removed in v0.78.0 with the four sections they
 drew (`.cardgrid`, `.twocol` with `.tside` and `.tlist`, `.plist--four`,
@@ -235,7 +242,7 @@ an allowlist of the places one may appear.
   13d compares them and fails the build if one of the four surfaces starts
   drawing chronic homelessness as something other than the calendar.
 
-**The set.** Thirty symbols, and a symbol with no row here does not exist.
+**The set.** Fifty-four symbols, and a symbol with no row here does not exist.
 
 | Symbol | What it means | Where it is drawn |
 |---|---|---|
@@ -269,6 +276,30 @@ an allowlist of the places one may appear.
 | `i-iv-prevention` | Prevention or diversion conversation | The options-to-discuss list |
 | `i-iv-outreach` | Street outreach engagement | The options-to-discuss list |
 | `i-ui-textsize` | The size of the text on the page | The header's text size button, once per page (v0.82.0) |
+| `i-door-help` | A person who needs help with housing (a house with a heart) | The home page's first door (v0.104.0) |
+| `i-door-assessor` | Someone who assesses people (a clipboard with a person) | The home page's second door |
+| `i-door-coc` | A CoC or an agency (a group of people) | The home page's third door, and the adoption page's `h1` |
+| `i-door-build` | Someone who builds or studies tools (code brackets) | The home page's fourth door |
+| `i-way-online` | Use GEAR online now (a browser window) | Way 1 on the adoption page, its card and its table row |
+| `i-way-host` | Host your own copy (an upload to a cloud) | Way 2, card and table row |
+| `i-way-setup` | Set it up for your CoC (settings sliders) | Way 3, card and table row |
+| `i-way-pilot` | Pilot it with the maker (a video meeting) | Way 4, card and table row, on the published site only |
+| `i-row-way` | Which way (a signpost) | The comparison table's first column head, and the ways section's `h2` |
+| `i-row-fits` | Who a way fits | A way card's first row, and its column head |
+| `i-row-takes` | What a way takes: time, tools, setup (a clock) | A way card's second row, and the Setup column head |
+| `i-row-change` | What a copy may change, and saying that a copy was changed (a pencil) | A way card's third row, its column head, and reuse rule 3 |
+| `i-row-fixed` | What stays the same (a lock) | A way card's fourth row |
+| `i-row-cost` | What a way costs (a price tag) | The Cost column head |
+| `i-kit-checklist` | The deployment checklist | The adoption kit |
+| `i-kit-template` | The written standards template (a page of blanks) | The adoption kit |
+| `i-kit-training` | Assessor training | The adoption kit |
+| `i-kit-hmis` | GEAR and HMIS (a database) | The adoption kit |
+| `i-kit-print` | The questions, to print | The adoption kit |
+| `i-kit-use` | Intended use (a target) | The adoption kit |
+| `i-kit-caution` | Before you change anything (a caution triangle, in cyan, never a status colour) | The adoption kit |
+| `i-rule-free` | Free to use, no permission needed (an open lock) | Reuse rule 1 |
+| `i-rule-credit` | Give credit (quotation marks) | Reuse rule 2, and the reuse section's `h2` |
+| `i-release` | A released version of GEAR (a package) | The adoption page's version line and its `h2` |
 
 **One mark, at one size (v0.81.1), and now on one button (v0.82.0).** The
 control used to draw a bare wire letter A on each of three radio options at 11,
@@ -305,6 +336,10 @@ being a one-line change.
 | `.ansg` | The neutral yes / no mark beside a person's own answer. The one entry where the class is on the MARK rather than on a container, because the pair is a mark and not a box (v0.80.0) |
 | `.chip` | A determination pill whose colour says which KIND, or says nothing at all. The mark names which output it is and replaces the pill's generic dot, so one pill never draws two glyphs (v0.81.0). A pill whose colour says which STATE keeps its family's own glyph and takes no mark |
 | `.dval` | A value the person GAVE rather than a determination GEAR reached, where that value was a yes or a no (v0.81.0) |
+| `.door__t` | The title of one of the home page's four doors, naming who the door is for (v0.104.0) |
+| `.way__t` | The title of one way to use GEAR on the adoption page (v0.104.0) |
+| `.irow` | One labelled row in a list on the adoption page: a fact about a way, a kit item, a reuse rule, the version line (v0.104.0) |
+| `.tabh` | A heading cell of the adoption page's comparison table: a column head, or a row's way (v0.104.0) |
 
 **Four places that were considered and left alone**, because the point of a
 list like this is what it excludes:

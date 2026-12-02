@@ -714,10 +714,15 @@ function personaBanners(): Str[] {
    them with Fernandez-Huerta like every other Spanish sentence that ships. */
 const ES_SPAN = /<span[^>]*\blang="es"[^>]*>([\s\S]*?)<\/span>/g;
 
+/* v0.104.0: the participant card became the first of the home page's four
+   doors, the one for a person who needs help with housing. It is still the one
+   block on the page written to the person answering, so it is still read here,
+   at tier 1. A door is a card of one heading and two short lines; it ends at
+   its own closing </div>, since nothing inside it is a <div>. */
 function landingParticipantBlock(): string {
-  const open = landing.indexOf('<div class="card calmcard">');
-  expect(open, "the participant card is not on the landing page").toBeGreaterThan(-1);
-  return landing.slice(open, landing.indexOf("</section>", open));
+  const open = landing.indexOf('<div class="card door door--person">');
+  expect(open, "the person's door is not on the landing page").toBeGreaterThan(-1);
+  return landing.slice(open, landing.indexOf("</div>", open));
 }
 
 const flattenHtml = (raw: string): string => raw
@@ -729,7 +734,7 @@ const flattenHtml = (raw: string): string => raw
 function landingParticipantStrings(): Str[] {
   const block = landingParticipantBlock();
   const out: Str[] = [];
-  for (const m of block.matchAll(/<(h2|li|p)\b[^>]*>([\s\S]*?)<\/\1>/g)) {
+  for (const m of block.matchAll(/<(h2|h3|li|p)\b[^>]*>([\s\S]*?)<\/\1>/g)) {
     const text = flattenHtml(m[2]!.replace(ES_SPAN, " "));
     if (text) out.push({ key: "index.html participant block", text });
   }
@@ -919,7 +924,10 @@ describe("reading level: the string set is the one this gate claims to cover", (
     expect(ALL.length).toBeGreaterThan(120);
     expect(instrumentStrings().length).toBeGreaterThan(80);
     expect(personaBanners().length).toBe(4);
-    expect(landingParticipantStrings().length).toBeGreaterThan(3);
+    /* Three since v0.104.0: the door's title, its promise and its Spanish
+       line. It was four bullets and a pointer line before the card became a
+       door. */
+    expect(landingParticipantStrings().length).toBeGreaterThan(2);
     /* The bilingual bullet, both halves. If the extractor ever stops finding
        the Spanish, the English half silently absorbs it and is scored with the
        wrong formula, which is exactly the failure this split exists to stop. */
@@ -1256,6 +1264,15 @@ function landingMainStrings(): Str[] {
   return htmlProse(block, "index.html main");
 }
 
+/* (f2) The adoption page's <main> (v0.104.0). Written to the people who run
+   coordinated entry, so it is tier 2 like the landing page. */
+const adoptHtml = readFileSync(new URL("../../../apps/web/adopt.html", import.meta.url), "utf8");
+function adoptMainStrings(): Str[] {
+  const open = adoptHtml.indexOf("<main");
+  expect(open, "adopt.html has no <main>").toBeGreaterThan(-1);
+  return htmlProse(adoptHtml.slice(open, adoptHtml.indexOf("</main>", open)), "adopt.html main");
+}
+
 /* (g) The register page, both halves. */
 function registerStrings(): Str[] {
   const open = registerHtml.indexOf("<main");
@@ -1318,6 +1335,7 @@ const TIER1_TEXT = new Set(ALL.map((s) => s.text));
 const WORKER_ALL: Str[] = [
   ...workerAppStrings(),
   ...landingMainStrings(),
+  ...adoptMainStrings(),
   ...registerStrings(),
   ...questionsGenStrings(),
   ...glossaryDefinitions()
@@ -1374,6 +1392,7 @@ describe("reading level, tier 2: the caseworker string set is the one this gate 
     // breaks, its source drops to zero rather than passing silently.
     expect(workerAppStrings().length).toBeGreaterThan(40);
     expect(landingMainStrings().length).toBeGreaterThan(25);
+    expect(adoptMainStrings().length).toBeGreaterThan(25);
     expect(registerStrings().length).toBeGreaterThan(15);
     expect(questionsGenStrings().length).toBeGreaterThan(10);
     expect(glossaryDefinitions().length).toBeGreaterThan(30);
@@ -1429,6 +1448,15 @@ describe(`reading level, tier 2: no caseworker string is above grade ${MAX_GRADE
   it("the landing page", () => {
     const fails = workerScored
       .filter((s) => s.key.startsWith("index.html"))
+      .map((s) => ({ s, m: measure(s.text) }))
+      .filter(({ m }) => m.grade > MAX_GRADE_WORKER)
+      .sort((a, b) => b.m.grade - a.m.grade);
+    expect(fails.length, `\n${workerReport(fails)}\n`).toBe(0);
+  });
+
+  it("the adoption page", () => {
+    const fails = workerScored
+      .filter((s) => s.key.startsWith("adopt.html"))
       .map((s) => ({ s, m: measure(s.text) }))
       .filter(({ m }) => m.grade > MAX_GRADE_WORKER)
       .sort((a, b) => b.m.grade - a.m.grade);
@@ -1910,9 +1938,10 @@ const MAX_SENTENCE_WORDS_PLAIN = 16;
    They are reference tier and every box on them is tier 1 like every other
    page's, for the reason revision.html joined: a page nobody arrives at by
    accident is the page that quietly loses its plain words. */
+/* v0.104.0: adopt.html, the adoption page, joined the day it was written. */
 const REFERENCE_PAGES = ["index.html", "questions.html", "governance.html", "evidence.html",
   "crosswalk.html", "register.html", "changelog.html", "revision.html",
-  "study.html", "hmis.html"] as const;
+  "study.html", "hmis.html", "adopt.html"] as const;
 const referenceHtml = new Map<string, string>(
   REFERENCE_PAGES.map((f) => [f, readFileSync(new URL(`../../../apps/web/${f}`, import.meta.url), "utf8")])
 );
@@ -2007,6 +2036,7 @@ describe("plain words: the box set is the one this gate claims to cover", () => 
     expect(plainBoxesIn(mainOf("questions.html"), "q").length).toBe(1);
     expect(plainBoxesIn(mainOf("register.html"), "r").length).toBe(1);
     expect(plainBoxesIn(mainOf("revision.html"), "v").length).toBe(1);
+    expect(plainBoxesIn(mainOf("adopt.html"), "a").length).toBe(1);
     /* 1 page + 9 sections. One of the nine is "This community's settings"
        (v0.76.0), which is GENERATED into the page from the deployment's own
        local-config.json by tools/build-community-settings.mjs and by the

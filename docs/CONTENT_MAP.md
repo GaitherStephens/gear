@@ -51,12 +51,12 @@ the two.
 
 | Concept | Full wording lives on | Pointers allowed on |
 |---|---|---|
-| beta status | `index.html, governance.html, changelog.html, questions.html, evidence.html, register.html, crosswalk.html, revision.html, study.html, hmis.html` | `assessment.html`, whose badge is in the shell rather than in a `<main>` this check can read, and the app's own intro screen |
-| privacy | `index.html, governance.html` | the participant card on the landing page, `/questions`, the assessment's own intro screen (its own plain register, held by `readability.test.ts`) |
+| beta status | `index.html, governance.html, changelog.html, questions.html, evidence.html, register.html, crosswalk.html, revision.html, study.html, hmis.html, adopt.html` | `assessment.html`, whose badge is in the shell rather than in a `<main>` this check can read, and the app's own intro screen |
+| privacy | `index.html, governance.html` | the start note under the landing page's one button and the person's door (v0.104.0; it was the participant card), `/questions`, `/adopt` way 1, the assessment's own intro screen (its own plain register, held by `readability.test.ts`) |
 | no score | `index.html, governance.html` | `/crosswalk`, the result page's boundary line |
 | the community decides | `index.html, governance.html` | `/crosswalk`, every result page (in the result's own words) |
 | Placement, not a score | `index.html, governance.html` | none |
-| Person-centered | `index.html, governance.html` | the participant card on the landing page |
+| Person-centered | `index.html, governance.html` | the person's door on the landing page (the participant card until v0.104.0) |
 | Trauma-informed | `index.html, governance.html` | none |
 | Every determination explains itself | `index.html, governance.html` | the hero signature line, which is the principle's NAME and not its sentence |
 | Honest about doubt | `index.html, governance.html` | none |
@@ -64,7 +64,7 @@ the two.
 | The community decides | `index.html, governance.html` | `/governance` "Where the line is", by number |
 | HUD's rules, named | `index.html, governance.html` | `/crosswalk`, which is the mapping itself |
 | Plain words | `index.html, governance.html` | none |
-| Your answers stay with you | `index.html, governance.html` | the participant card on the landing page, by name |
+| Your answers stay with you | `index.html, governance.html` | the start note under the landing page's one button |
 | as is | `governance.html` | the footer link "Offered as is: read the limits" on every page; one sentence on the result page, which prints, in both languages ("GEAR is offered as it is; read the limits at ..."); one sentence at the end of the downloaded record's `notice`. None of them repeats the formal paragraph, and check 14b fails the build if anything but governance.html carries it |
 
 Two of those rows have the same name on purpose: **the community decides** is a
@@ -93,9 +93,11 @@ starts growing: *does this already have a home?*
 | Determinism, no AI, the bias statement, the published-software and license note | `/governance` "Two statements we will defend" | `/governance#as-is` "Changed copies" names the two licenses and the repository in one sentence |
 | What the site loads and what it counts | `/governance#rights`, "What this site knows about you" | the assessment intro screen, for the person answering |
 | Release gates, versioning, the standing challenge, the roadmap | `/governance` "The standing controls" | `/changelog` is the live answer to "what is true today" |
-| Rights, nondiscrimination, survivor safety, language access, accessibility, proxy | `/governance#rights` | the participant card points at it |
+| Rights, nondiscrimination, survivor safety, language access, accessibility, proxy | `/governance#rights` | the "Where to look next" list on the landing page points at it |
 | This community's configuration | `/governance` "This community's settings", generated from `configs/<deployment>/` | `docs/DEPLOYMENTS.md` is the schema |
-| How to pilot GEAR | the landing page, "Do not replace your assessment" | none |
+| Who this site is for, and where each reader starts | the landing page, "What brings you here?": four doors, one line each (v0.104.0) | none; each door points at the page that holds its subject |
+| How to get GEAR: the ways to adopt it sorted by technical help, the comparison, the adoption kit, the rules for reusing its name and words, the credit line (v0.104.0) | `/adopt` | the landing page's third door; the public README's "Set up a copy for your community", which is the step-by-step for way 3 that `/adopt` links to. The licenses themselves stay on `/governance#as-is`, which `/adopt` points at and does not restate |
+| How to pilot GEAR: the four shadow-pilot steps, and the published site's own pilot offer | `/adopt`, "Before real use, test it beside your current tool", and way 4 (the published site's own offer: a public copy leaves it out) | none. It was on the landing page, "Do not replace your assessment", until v0.104.0 |
 | Proposed changes, open for comment | `/register` | the landing register callout, which carries the live count when a register service is connected |
 | How the register works (where proposals come from, what a vote does, who decides, the reopen rule, what is kept about a device) | `/register`, the folded "How this works" section BELOW the proposals (v0.94.0) | the five tests themselves live on `/governance`, which that section links to; the plain-words box above the list says only what a reader needs to act |
 | The short form of a proposal (its plain title, what happened, one reason each way, what a vote does) | a connected register service (none in a copy that connects none); the fields are `plain_title`, `plain_context`, `plain_for`, `plain_against`, `plain_vote`, written by hand per row | `packages/test-scenarios/fixtures/register-plain.json`, a copy the reading-level gate scores against grade 6 and the 35/20 word budgets. The long form (`title`, `body`, `analysis`) is unchanged and is what the card's one drawer shows |
@@ -119,6 +121,20 @@ starts growing: *does this already have a home?*
 | Landing: a 212-word pilot section | 106 words: the four steps and the meeting |
 | Governance: five "Where the line is" bullets | three; the screening-out list and the missingness vocabulary moved into the two rights bullets that already made the same promise with the citations |
 | Result page: the record card's "Next steps" band | the action plan card that follows it, which was already building the same four orders from the same four inputs. The HUD citation came with it |
+
+---
+
+## What v0.104.0 folded into what
+
+| Was | Is now |
+|---|---|
+| Landing: two hero buttons ("Try the assessment preview", "See how a pilot works") and a sample-results note | one button, "Start the assessment", with how many questions there are, that answers are never saved or sent, and the printable questions as the other way in (the GOV.UK start-page pattern) |
+| Landing: the participant card, four bullets and a line of pointers | the person's door, one line and the Spanish line, still tier 1. Privacy and declining are in the start note above it; "nothing to pass" is the plain-words box and principle 1 |
+| Landing: the shadow-pilot section, four steps and the meeting link | `/adopt`, the same four steps word for word, and the meeting as way 4 (the published site's own offer) |
+| Landing: "GEAR is free to use and to change: get the code and the questions" | the fourth door, and `/adopt` "Using GEAR's name and words" |
+| Landing: "Questions" in "Where to look next" | the hero's second link and the nav slot it already had |
+
+Visible text in the landing page's `<main>`, measured as rendered at 1440 with every service connected, went from 6,691 characters (1,164 words) to 5,702 (998 words), and the page from 3,837 to 3,524 pixels tall at 1440 and from 6,903 to 6,253 at 390. The rule this repeats is the one at the top of this document: a section a reader has to DO something with gets a door; everything else is a pointer.
 
 ---
 

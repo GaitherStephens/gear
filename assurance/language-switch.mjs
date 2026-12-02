@@ -88,7 +88,7 @@ const INTRO = { en: "Before you start", es: "Antes de empezar" };
     that offered to "switch" a bilingual comparison page into one language
     would be offering to remove half of what the page is for. */
 const REFERENCE = ["/", "/governance", "/questions", "/evidence", "/register", "/crosswalk",
-  "/changelog", "/revision", "/study", "/hmis"];
+  "/changelog", "/revision", "/study", "/hmis", "/adopt"];
 
 const MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css",
   ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".json": "application/json" };

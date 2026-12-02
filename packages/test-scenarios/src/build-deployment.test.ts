@@ -73,7 +73,7 @@ describe("build-deployment transformPage", () => {
   it("carries the statement through unchanged, on every real page", () => {
     const want = '<p class="hudnote">GEAR is not approved or endorsed by HUD. ' +
       'It is a beta decision-support tool. Each community decides how to use it.</p>';
-    for (const f of ["index.html", "assessment.html", "governance.html", "changelog.html", "questions.html", "evidence.html", "register.html", "crosswalk.html", "revision.html"]) {
+    for (const f of ["index.html", "assessment.html", "governance.html", "changelog.html", "questions.html", "evidence.html", "register.html", "crosswalk.html", "revision.html", "adopt.html"]) {
       const html = readFileSync(new URL(`../../../apps/web/${f}`, import.meta.url), "utf8");
       expect(html, f).toContain(want);
       expect(transformPage(html, dep, f), f).toContain(want);
@@ -81,7 +81,7 @@ describe("build-deployment transformPage", () => {
   });
 
   it("every real page carries every anchor the transform needs", () => {
-    for (const f of ["index.html", "assessment.html", "governance.html", "changelog.html", "questions.html", "evidence.html", "register.html", "crosswalk.html", "revision.html"]) {
+    for (const f of ["index.html", "assessment.html", "governance.html", "changelog.html", "questions.html", "evidence.html", "register.html", "crosswalk.html", "revision.html", "adopt.html"]) {
       const html = readFileSync(new URL(`../../../apps/web/${f}`, import.meta.url), "utf8");
       const out = transformPage(html, dep, f);
       expect(out, f).toContain("deployment-band");

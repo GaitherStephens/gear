@@ -150,7 +150,49 @@ export const CHROME_ICONS = {
   "ui-textsize": '<path d="M2.4 20 7 3.8 11.6 20"/><path d="M4.1 14.6h5.8"/><circle cx="17.6" cy="16.2" r="3.6"/><path d="M21.2 12.6v7.4"/>'
 };
 
-export const ICONS = { ...OUTPUT_ICONS, ...PRINCIPLE_ICONS, ...STATE_ICONS, ...ANSWER_ICONS, ...INTERVENTION_ICONS, ...CHROME_ICONS };
+/* THE FRONT DOOR AND THE ADOPTION PAGE (v0.104.0). Owner: "many small outline
+   icons", and a home page that works as a start point with a row of doors.
+   Each mark below names ONE idea and is drawn wherever that idea is, with its
+   words beside it every time:
+     door-*   who a reader is, on the home page's four doors
+     way-*    one way to use GEAR, on the adoption page's cards and table rows
+     row-*    one kind of fact about a way (who it fits, what it takes, what
+              can change, what stays the same, what it costs), on the cards'
+              rows and the comparison table's column heads alike
+     kit-*    one item in the adoption kit
+     rule-*   one rule for reusing GEAR's name and words
+     release  a released version of GEAR, with its notes and its download
+   A mark that already meant the same thing is reused rather than redrawn:
+   "never turn the results into a score" is pr-noscore, and "a changed copy
+   says so" is row-change. */
+export const ADOPT_ICONS = {
+  "door-help": '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.6V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.6"/><path d="M12 17.6s-3.3-1.9-3.3-4a1.65 1.65 0 0 1 3.3-.5 1.65 1.65 0 0 1 3.3.5c0 2.1-3.3 4-3.3 4z"/>',
+  "door-assessor": '<rect x="5" y="4" width="14" height="17.5" rx="2"/><path d="M9.2 4V2.6h5.6V4"/><circle cx="12" cy="10.6" r="2.6"/><path d="M7.8 18c.6-2.1 2.2-3.2 4.2-3.2s3.6 1.1 4.2 3.2"/>',
+  "door-coc": '<circle cx="12" cy="7" r="3"/><circle cx="4.8" cy="10" r="2.2"/><circle cx="19.2" cy="10" r="2.2"/><path d="M6.6 20.5c0-3.3 2.4-5.4 5.4-5.4s5.4 2.1 5.4 5.4"/><path d="M1.5 19.5c0-2.5 1.5-4.1 3.6-4.1M22.5 19.5c0-2.5-1.5-4.1-3.6-4.1"/>',
+  "door-build": '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.6 4.2l-3.2 15.6"/>',
+  "way-online": '<rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 8.6h19"/><path d="M5.8 6.3h.01M8.4 6.3h.01"/><path d="m10.2 13.2 2.6 2.6-2.6 2.6"/>',
+  "way-host": '<path d="M7 18.5a4.5 4.5 0 0 1-.7-8.9 6 6 0 0 1 11.6 1.4 3.8 3.8 0 0 1-.4 7.5"/><path d="M12 12v9M9 15l3-3 3 3"/>',
+  "way-setup": '<path d="M4 6h9.5M18.5 6H20M4 12h3.5M12.5 12H20M4 18h11.5"/><circle cx="16" cy="6" r="2.4"/><circle cx="10" cy="12" r="2.4"/><circle cx="18" cy="18" r="2.4"/>',
+  "way-pilot": '<rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="m15.5 10.6 6-3.6v10l-6-3.6"/>',
+  "row-way": '<path d="M12 3v18"/><path d="M12 5.5h6.5l2.3 2.5-2.3 2.5H12M12 12.5H5.5L3.2 15l2.3 2.5H12"/>',
+  "row-fits": '<circle cx="9" cy="8" r="3.6"/><path d="M2.5 20.5c0-3.7 2.9-6.2 6.5-6.2s6.5 2.5 6.5 6.2"/><path d="m16 11 2 2 4-4"/>',
+  "row-takes": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
+  "row-change": '<path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/><path d="m14.5 5.5 3 3"/>',
+  "row-fixed": '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>',
+  "row-cost": '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.6" cy="7.6" r="1.6"/>',
+  "kit-checklist": '<rect x="3" y="4" width="6.5" height="6.5" rx="1"/><path d="m4.6 7.3 1.2 1.2 2.2-2.2"/><path d="M12.5 7.3H21"/><rect x="3" y="13.5" width="6.5" height="6.5" rx="1"/><path d="M12.5 16.8H21"/>',
+  "kit-template": '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 13h1.5M12.5 13h3M8.5 17h1.5M12.5 17h3"/>',
+  "kit-training": '<path d="M2 9.5 12 5l10 4.5L12 14z"/><path d="M6 11.3V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.7"/><path d="M22 9.5V15"/>',
+  "kit-hmis": '<ellipse cx="12" cy="5.5" rx="8" ry="2.6"/><path d="M4 5.5v13c0 1.4 3.6 2.6 8 2.6s8-1.2 8-2.6v-13"/><path d="M4 12c0 1.4 3.6 2.6 8 2.6s8-1.2 8-2.6"/>',
+  "kit-print": '<path d="M6.5 9V3h11v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6.5 14h11v7h-11z"/>',
+  "kit-use": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+  "kit-caution": '<path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4M12 17h.01"/>',
+  "rule-free": '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 7.7-1.6"/>',
+  "rule-credit": '<path d="M3.5 18c2.8 0 4.5-2 4.5-5V6.5H3.5V12H8"/><path d="M14.5 18c2.8 0 4.5-2 4.5-5V6.5h-4.5V12H19"/>',
+  "release": '<path d="m12 2.5 8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z"/><path d="m3.5 7.25 8.5 4.75 8.5-4.75M12 12v9.5"/>'
+};
+
+export const ICONS = { ...OUTPUT_ICONS, ...PRINCIPLE_ICONS, ...STATE_ICONS, ...ANSWER_ICONS, ...INTERVENTION_ICONS, ...CHROME_ICONS, ...ADOPT_ICONS };
 
 /* WHERE A .uicon MAY APPEAR. The value is the class (or tag, for a bare one)
    of the element that holds it, and check 13 refuses a .uicon anywhere else.
@@ -166,7 +208,11 @@ export const SLOTS = {
   ivrow: "one intervention type in the options-to-discuss list (v0.80.0)",
   ansg: "the neutral yes / no mark beside a person's own answer, which carries the class on the mark itself (v0.80.0)",
   chip: "a determination pill whose colour says which kind, or says nothing: the mark names WHICH output and replaces the pill's generic dot, so one pill never carries two glyphs (v0.81.0)",
-  dval: "a value the person gave rather than a determination HEAT reached, where the value was a yes or a no (v0.81.0)"
+  dval: "a value the person gave rather than a determination HEAT reached, where the value was a yes or a no (v0.81.0)",
+  door__t: "the title of one of the home page's four doors, which names who the door is for (v0.104.0)",
+  way__t: "the title of one way to use GEAR on the adoption page (v0.104.0)",
+  irow: "one labelled row in a list on the adoption page: a fact about a way, an item in the kit, a reuse rule, the version line (v0.104.0)",
+  tabh: "a heading cell of the adoption page's comparison table, a column head or a row's way (v0.104.0)"
 };
 
 const symbol = (id, paths) =>
