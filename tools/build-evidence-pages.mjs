@@ -384,6 +384,8 @@ const pages = [
 const AUTHORED_NAME_LITERALS = [
   '<p class="attrib">Created by Gaither Stephens · <a href="https://gaitherresearch.org">GaitherResearch.org</a></p>',
   "<div>© 2026 Gaither Stephens · ",
+  /* The name spelled out in the header logo, on every page (v0.105.1). */
+  '<span class="brandfull">Gaither Entry Assessment Record</span>',
 ];
 /* Every real community deployment's own name (configs/<name>/deployment.json,
    demos excluded), as patterns. Read rather than typed, so no community is
