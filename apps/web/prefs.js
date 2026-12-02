@@ -68,7 +68,6 @@
    | heat.gaitherdyn:textsize       | localStorage   | display only: the text size step, 100 / 125 / 150 (v0.80.0) |
    | heat.gaitherdyn:lang           | sessionStorage | THE WORDS. Per visit. |
    | heat.gaitherdyn:easyread       | sessionStorage | THE WORDS: Easy Read wording (apps/web/src/app.ts) |
-   | heat:register:voted            | localStorage   | not words and not a mode: it is the record that THIS device already rated a proposal, and its whole job is to survive a visit (apps/web/register.js) |
    | heat.gaitherdyn:tab            | sessionStorage | NOT A PREFERENCE. Twelve random hex characters that group several page views into one sitting, so the visit record can tell "one person read three pages" from "three fetchers took one page each". It has to die when the tab dies, and sessionStorage is the only shelf that guarantees that, so the rule above does not decide this one: the lifetime does. Never sent with anything that could name a person, never written on /assessment (v0.90.0) |
 
    And the four that are deliberately stored NOWHERE, listed so the rule is not
@@ -115,6 +114,14 @@
   function apply() {
     if (window.__heatApplyTheme) window.__heatApplyTheme();
   }
+  /* Two keys the removed pages left on a device (v0.105.0, D-178): the
+     register's record of which proposals this device rated, and the Spanish
+     review page's saved progress. Nothing reads either any more, so they are
+     cleared once here rather than left on a shared computer for good. */
+  try {
+    localStorage.removeItem("heat:register:voted");
+    localStorage.removeItem("heat:revision:progress");
+  } catch (_) {}
 
   var themePref = get("heat.gaitherdyn:theme", "system");
   var inputs = document.querySelectorAll("#themeSeg input");

@@ -10,9 +10,7 @@
    page generators in tools/, whose output is a served page tomorrow.
 
    WHAT MAY STILL SAY "HEAT", and nothing else:
-     (a) history: a changelog entry dated before configs/rename.json renamedOn,
-         the one permanent changelog line saying the old name stopped there,
-         and an Evidence Register alternative whose reason is dated before the
+     (a) history: an Evidence Register alternative whose reason is dated before the
          rename (the register's own dated record);
      (b) the 60-day notice: the notice sentence (English or Spanish) and the
          page-title suffix, both read from configs/rename.json, and only until
@@ -69,16 +67,6 @@ function allowedOutside(s) {
   for (const t of NOTICE_TEXTS) for (const e of encodings(t)) s = blank(s, e);
   for (const id of R.internalIdentifiers) s = blank(s, id.text);
   return s;
-}
-
-/** Changelog: entries dated before the rename are history and keep the name. */
-function blankChangelogHistory(s) {
-  s = blank(s, R.changelogLine);
-  /* Blank to spaces but keep the newlines, so a line number stays real. */
-  return s.replace(/<section class="sect sect--entry"[^>]*>[\s\S]*?<\/section>/g, (sec) => {
-    const d = /<h2[^>]*>(\d{4}-\d{2}-\d{2})/.exec(sec)?.[1];
-    return d && d < R.renamedOn ? sec.replace(/[^\n]/g, " ") : sec;
-  });
 }
 
 /** The Evidence Register's history: an alternative whose reason opens with a
@@ -144,7 +132,6 @@ for (const p of surfaces) {
   let s = read(p);
   /* A bundler writes "ó" as \xF3 or \u00F3; read the text a person sees. */
   if (p.endsWith(".js")) s = s.replace(/\\x([0-9A-Fa-f]{2})|\\u([0-9A-Fa-f]{4})/g, (_m, x, u) => String.fromCharCode(parseInt(x ?? u, 16)));
-  if (p.endsWith("/changelog.html")) s = blankChangelogHistory(s);
   if (p.endsWith("/evidence.html")) for (const h of EVIDENCE_HISTORY) s = blank(s, h);
   s = allowedOutside(s);
   for (const h of hits(s)) fail.push(`${p}:${h.line}: "${OLD}" outside history, the notice and the identifier allowlist: ...${h.ctx}...`);

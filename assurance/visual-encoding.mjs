@@ -57,9 +57,8 @@ await new Promise((r) => server.listen(PORT, r));
 
 const ROUTES = [
   ["home", "/"], ["assessment", "/assessment"], ["questions", "/questions"],
-  ["evidence", "/evidence"], ["governance", "/governance"],
-  ["changelog", "/changelog"], ["register", "/register"], ["crosswalk", "/crosswalk"],
-  ["revision", "/revision"],
+  ["evidence", "/evidence"], ["about", "/about"], ["adopt", "/adopt"],
+  ["crosswalk", "/crosswalk"], ["study", "/study"], ["hmis", "/hmis"],
   ["sample-worker", "/assessment#sample=chronic"],
 ];
 const STEPS = ["100", "125", "150"];

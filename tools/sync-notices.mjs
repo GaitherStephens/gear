@@ -7,7 +7,7 @@
    asks that NOTICE travel with a distribution, and CC BY 4.0 asks that its
    license go with the content, so a copy of the site must carry both. This
    tool copies them into apps/web/licenses/, which every build then copies
-   along with the rest of the site. The governance page links to
+   along with the rest of the site. The About page links to
    /licenses/NOTICE.txt.
 
      node tools/sync-notices.mjs           write the copies

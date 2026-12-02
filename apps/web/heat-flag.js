@@ -164,8 +164,8 @@
           '<div class="gd-flag-note-wrap">' +
             '<label class="gd-flag-check"><input type="checkbox" name="creditok">' +
               "<span>" + esc(t(
-                "Put my name on the changelog if this is used",
-                "Ponga mi nombre en el registro de cambios si se usa"
+                "Put my name in the release notes if this is used",
+                "Ponga mi nombre en las notas de la versión si se usa"
               )) + "</span></label>" +
             '<div class="gd-flag-credit" hidden>' +
               '<label class="gd-flag-label" for="gd-flag-credit">' +

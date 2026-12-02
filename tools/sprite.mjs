@@ -29,7 +29,7 @@
    set is small: a mark NEVER carries meaning on its own (WCAG 1.1.1 / 1.4.1,
    so the words are always beside it), and no mark is ever drawn in a
    traffic-light colour. Status colour is a separate contract and it belongs to
-   the four status words on /governance, not to a glyph in a list.
+   the status colors (docs/DESIGN_SYSTEM.md), not to a glyph in a list.
 --------------------------------------------------------------------------- */
 
 /* The six OUTPUT marks. Path data copied FROM the engines' own SECT_ICONS,
@@ -191,7 +191,26 @@ export const ADOPT_ICONS = {
   "release": '<path d="m12 2.5 8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z"/><path d="m3.5 7.25 8.5 4.75 8.5-4.75M12 12v9.5"/>'
 };
 
-export const ICONS = { ...OUTPUT_ICONS, ...PRINCIPLE_ICONS, ...STATE_ICONS, ...ANSWER_ICONS, ...INTERVENTION_ICONS, ...CHROME_ICONS, ...ADOPT_ICONS };
+/* THE ABOUT PAGE (v0.105.0, D-178). Five marks for the rows of /about that no
+   existing mark already meant. Everything else on that page reuses a mark that
+   names the same idea (the principles' own marks, kit-hmis for HMIS, release
+   for the version history, the reuse rules' marks for the licenses).
+     ab-check     check GEAR's work: a published reference page
+     ab-send      something this site sends, and what is in it
+     ab-language  language access
+     ab-access    accessibility
+     ab-maker     who makes GEAR
+     ab-about     the About page itself, where another page points at it */
+export const ABOUT_ICONS = {
+  "ab-check": '<circle cx="11" cy="11" r="6.5"/><path d="m20.5 20.5-4.9-4.9"/><path d="m8.4 11 1.8 1.8 3.4-3.4"/>',
+  "ab-send": '<path d="M21.5 2.5 11 13"/><path d="m21.5 2.5-6.6 19-3.9-8.5-8.5-3.9z"/>',
+  "ab-language": '<circle cx="12" cy="12" r="9"/><path d="M3.2 9.5h17.6M3.2 14.5h17.6"/><path d="M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/>',
+  "ab-access": '<circle cx="12" cy="4.6" r="1.9"/><path d="M4.5 8.6 12 10l7.5-1.4"/><path d="M12 10v4.6l-3.4 6.4M12 14.6l3.4 6.4"/>',
+  "ab-about": '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6h.01"/>',
+  "ab-maker": '<path d="M12 20.5s-8-4.6-8-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 8 2.3c0 5.6-8 10.2-8 10.2z"/>'
+};
+
+export const ICONS = { ...OUTPUT_ICONS, ...PRINCIPLE_ICONS, ...STATE_ICONS, ...ANSWER_ICONS, ...INTERVENTION_ICONS, ...CHROME_ICONS, ...ADOPT_ICONS, ...ABOUT_ICONS };
 
 /* WHERE A .uicon MAY APPEAR. The value is the class (or tag, for a bare one)
    of the element that holds it, and check 13 refuses a .uicon anywhere else.
@@ -210,7 +229,7 @@ export const SLOTS = {
   dval: "a value the person gave rather than a determination HEAT reached, where the value was a yes or a no (v0.81.0)",
   door__t: "the title of one of the home page's four doors, which names who the door is for (v0.104.0)",
   way__t: "the title of one way to use GEAR on the adoption page (v0.104.0)",
-  irow: "one labelled row in a list on the adoption page: a fact about a way, an item in the kit, a reuse rule, the version line (v0.104.0)",
+  irow: "one labelled row in a list on the adoption page (a fact about a way, an item in the kit, a reuse rule, the version line; v0.104.0) or on the About page (a reference page, a thing that is sent, a right, a license, a part of the as-is notice; v0.105.0)",
   tabh: "a heading cell of the adoption page's comparison table, a column head or a row's way (v0.104.0)"
 };
 

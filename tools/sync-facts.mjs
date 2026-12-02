@@ -39,7 +39,7 @@ const FACTS = {
   "site-version": site.version,
 };
 
-const STATIC_PAGES = ["index.html", "assessment.html", "governance.html", "changelog.html", "register.html", "adopt.html"];
+const STATIC_PAGES = ["index.html", "assessment.html", "about.html", "adopt.html"];
 /* README.md is written too, further down: its version lines are the same fact. */
 const problems = [];
 let changed = 0;
@@ -123,8 +123,9 @@ console.log(CHECK
 
      - A FACT HAS ONE SOURCE. Every expectation below is computed from
        configs/site-version.json or from the instrument, never typed.
-     - HISTORY IS NOT A CLAIM. changelog.html and evidence.html quote old
-       versions on purpose and are never scanned. Everywhere else, a version
+     - HISTORY IS NOT A CLAIM. evidence.html quotes old versions on purpose
+       and is never scanned (the changelog page did too, until v0.105.0
+       removed it; its history is an archive the publisher keeps, not served). Everywhere else, a version
        string is a statement about what is running now.
      - IF IT CANNOT BE COMPUTED, IT IS NOT STATED. The test total is the
        standing example: it cannot be computed without running the suite, so
@@ -141,13 +142,12 @@ const NUMBER_WORD = ["zero", "one", "two", "three", "four", "five", "six", "seve
   "eight", "nine", "ten"];
 
 /** Pages whose every version string is a statement about what is running now.
-    Three of the eight are left out and each for the same reason: changelog.html
-    and evidence.html quote old versions on purpose, and questions.html carries
-    the generator's own notes about which instrument release changed a question.
-    All three state the CURRENT version too, and coherence-check checks 1 and 3
-    hold that half. */
-const LIVE_PAGES = ["index.html", "assessment.html", "governance.html",
-  "register.html", "crosswalk.html", "revision.html", "adopt.html"];
+    Two are left out and each for the same reason: evidence.html quotes old
+    versions on purpose, and questions.html carries the generator's own notes
+    about which instrument release changed a question. Both state the CURRENT
+    version too, and coherence-check checks 1 and 3 hold that half. */
+const LIVE_PAGES = ["index.html", "assessment.html", "about.html",
+  "crosswalk.html", "adopt.html"];
 
 const disagree = [];
 const say = (file, what, got, want) =>
@@ -174,10 +174,10 @@ for (const page of LIVE_PAGES) {
       row names the phrase that states the fact, so a phrase that stops
       existing fails here rather than passing silently. */
 const STATED = [
-  { file: "apps/web/governance.html", re: /Every one of the (\d+) questions takes/g,
+  { file: "apps/web/about.html", re: /Every one of the (\d+) questions takes/g,
     want: String(totalItems), what: "the item count" },
-  /* The governance page's own cap and item counts are data-fact spans the
-     writer above owns, so they are not restated here. */
+  /* The About page's version line is a data-fact span the writer above
+     owns, so it is not restated here. */
   { file: "docs/PRINCIPLES.md", re: /Every one of the (\d+) items in the instrument/g,
     want: String(totalItems), what: "the item count" },
   { file: "docs/DESIGN_SYSTEM.md", re: /Register's (\d+) entries/g,
@@ -224,6 +224,30 @@ for (const row of STATED) {
 /* C. The candidate label, in the two files that hold it. */
 if (label && !fs.readFileSync(path.join(ROOT, "README.md"), "utf8").includes(label)) {
   disagree.push(`README.md: does not name the release label "${label}" from configs/site-version.json`);
+}
+
+/* D. THE RELEASE NOTES (v0.105.0, D-178). The changelog page is gone; a
+      release now writes its plain-words notes to
+      configs/release-notes/<version>.md, which the site shows nowhere and the
+      publisher pastes as the GitHub release body (gh release create ...
+      --notes-file). The notes for the version this tree says it is must exist,
+      open with "# GEAR v<version>", and say something in words a person reads:
+      no em-dash and never the word "call", the two rules that have crept back
+      everywhere else. */
+{
+  const rel = `configs/release-notes/${site.version}.md`;
+  const fp = path.join(ROOT, rel);
+  if (!fs.existsSync(fp)) {
+    disagree.push(`${rel}: missing. Every release writes its notes there before it ships (docs/RELEASE_POLICY.md section 7).`);
+  } else {
+    const notes = fs.readFileSync(fp, "utf8");
+    const first = notes.split("\n")[0];
+    if (first !== `# GEAR v${site.version}`) say(rel, "its first line", first, `# GEAR v${site.version}`);
+    const body = notes.split("\n").slice(1).join(" ").replace(/<!--[\s\S]*?-->/g, " ").trim();
+    if (body.split(/\s+/).filter(Boolean).length < 20) disagree.push(`${rel}: fewer than 20 words of notes.`);
+    if (/\u2014/.test(notes)) disagree.push(`${rel}: an em-dash. Use a comma, a colon or a period.`);
+    if (/\bcall(s|ed|ing)?\b/i.test(body)) disagree.push(`${rel}: the word "call". Say meeting, or name, or ask.`);
+  }
 }
 
 if (disagree.length) {

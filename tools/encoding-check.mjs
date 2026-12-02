@@ -202,7 +202,7 @@ if (!cssRules.some((r) => r.selector.includes("details[open]") && r.selector.inc
 /* Every <details> in the shipped source is built by one of the three builders
    that attach the pattern, or it carries the toggle markup itself. */
 let disclosures = 0;
-for (const [file, src] of [["apps/web/src/app.ts", app], ["apps/web/register.js", read("apps/web/register.js")]]) {
+for (const [file, src] of [["apps/web/src/app.ts", app]]) {
   /* Constructions only: a <details> mentioned in a comment is prose, and a
      gate that fails on its own documentation is a gate people delete. */
   for (const m of src.matchAll(/createElement\("details"\)|<details class="/g)) {
@@ -214,7 +214,8 @@ for (const [file, src] of [["apps/web/src/app.ts", app], ["apps/web/register.js"
     }
   }
 }
-if (disclosures < 3) fail.push(`only ${disclosures} disclosure(s) found in the source; this check has stopped matching.`);
+/* Two since v0.105.0: register.js, which built the third, was removed. */
+if (disclosures < 2) fail.push(`only ${disclosures} disclosure(s) found in the source; this check has stopped matching.`);
 counts.disclosures = disclosures;
 
 /* -------------------------------------------------------------------------

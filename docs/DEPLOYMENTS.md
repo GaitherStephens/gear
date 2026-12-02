@@ -9,9 +9,11 @@ GEAR is a static tool. There is no admin screen, no login and no hidden switch,
 and there is not going to be one, because a setting a single account can flip in
 private is a setting nobody can audit. A community's settings live in ONE
 configuration file that ships with the build, they are changed by the maintainer
-under the same review as any other change, and they are **printed on the public
-governance page**, read-only, so the community and the people it assesses can
-both see what is on and what is off.
+under the same review as any other change, and they are **printed on the
+community's own About page** (`/about#community-settings`, v0.105.0; it was the
+governance page), read-only, so the community and the people it assesses can
+both see what is on and what is off. The public site configures no community
+and shows no settings section.
 
 That page section is generated, never hand-written, in both directions:
 `tools/build-deployment.mjs` renders it from the deployment's own
@@ -108,7 +110,7 @@ it did: a community that never sees how often the fitting intervention was one
 it does not run cannot plan for it, and that count is planning data no
 assessment otherwise produces. The worker view carries one quiet line, "This
 community's configuration hides N intervention types", linking to the settings
-section on the governance page.
+section on the About page.
 
 `localName` and `localNote` are display only. Every rule reasons in
 `projectType`, which is HUD's vocabulary, and a test asserts that the rule half
@@ -154,8 +156,8 @@ What the deployment shows instead, all generated from this one setting:
   `CFG-HIDDEN`, saying the answer choice was hidden in this community per
   configuration, so a choice never offered never reads as a choice refused;
 - a note on that question's card on the questions page;
-- the "Answer choices hidden here" list in the governance page's settings
-  section. The public site's copy says none are.
+- the "Answer choices hidden here" list in the About page's settings
+  section, on that community's build.
 
 ## `hiddenTerms`: the help text about that kind of place
 
@@ -172,8 +174,8 @@ every form it takes in the instrument, in English and Spanish ("safe haven",
 "safe havens", "refugio seguro", "refugios seguros"), and the continuation
 sentences that only finish a dropped one ("It is for people coming from the
 street."). `apps/web/src/hidden-terms.mjs` is the one filter, used by the
-question screen at render time and by the build for `/questions` and
-`/revision`, so all three drop the same sentences:
+question screen at render time and by the build for `/questions`, so both
+drop the same sentences (`/revision` did too, until it was removed in v0.105.0):
 
 - whole sentences only, split after ". ", "? " or "! " and on line breaks,
   never part of one;
@@ -184,8 +186,8 @@ question screen at render time and by the build for `/questions` and
 
 The build REFUSES a term the table does not have (a typo), a term listed twice,
 and a term none of whose forms occurs in the instrument's help. It prints how
-many sentences it dropped per language, and it fails if `/questions` or
-`/revision` still names the term anywhere but the guidance line. The instrument
+many sentences it dropped per language, and it fails if `/questions` still
+names the term anywhere but the guidance line. The instrument
 is not edited; the public site passes no terms and every sentence there is
 byte for byte what it was.
 

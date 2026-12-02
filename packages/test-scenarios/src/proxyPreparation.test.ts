@@ -468,8 +468,8 @@ describe("the HUD non-endorsement statement is on every surface", () => {
     'It is a beta decision-support tool. Each community decides how to use it.</p>';
 
   it("all eight served pages carry the identical footer sentence", () => {
-    for (const f of ["index.html", "assessment.html", "governance.html", "changelog.html",
-      "questions.html", "evidence.html", "register.html", "crosswalk.html", "revision.html"]) {
+    for (const f of ["index.html", "assessment.html", "about.html", "adopt.html",
+      "questions.html", "evidence.html", "crosswalk.html", "study.html", "hmis.html"]) {
       const html = readFileSync(new URL(`../../../apps/web/${f}`, import.meta.url), "utf8");
       expect(html, f).toContain(FOOTER);
     }
@@ -562,10 +562,12 @@ describe("the policy document is the one the code points at", () => {
     expect(doc).toContain("What would change this");
   });
 
-  it("the governance page carries the same reasoning where a reader will meet it", () => {
-    const gov = readFileSync(new URL("../../../apps/web/governance.html", import.meta.url), "utf8");
-    expect(gov).toContain("Answering on somebody else's behalf");
-    expect(gov).toContain("576.500(e)(5)");
-    expect(gov).toContain("PROXY_MODE_POLICY.md");
+  /* v0.105.0 (D-178): the long reasoning left the site with /governance. The
+     About page keeps the one line a reader needs, in the as-is notice, and
+     the full reasoning is this document, in the repository. */
+  it("the About page names the misuse in one line, and the document carries the reasoning", () => {
+    const about = readFileSync(new URL("../../../apps/web/about.html", import.meta.url), "utf8");
+    expect(about).toContain("deciding anything from a session the person was not part of");
+    expect(doc).toContain("576.500(e)(5)");
   });
 });

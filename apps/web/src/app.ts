@@ -1613,7 +1613,7 @@ function hiddenOptionGuidance(item: Item): string | null {
    that one counts, in standard words, Easy Read and Spanish, on five
    questions. localConfig.hiddenTerms names the term; hidden-terms.mjs drops
    every sentence that names it, whole sentences only, and the build drops the
-   same sentences from the questions page and /revision with the same code.
+   same sentences from the questions page with the same code.
    The instrument is untouched and the public beta passes no terms, so every
    string there is returned exactly as written.
 
@@ -4315,7 +4315,8 @@ function buildParticipantCard(payload: AssessmentResultPayload): HTMLDivElement 
 
 /* OFFERED AS IS, ONE SENTENCE, ON THE PAGE A PERSON CARRIES (v0.101.0).
    The notice itself has ONE home,
-   /governance#as-is, and it is reference-tier English. What reaches the result
+   /about#as-is (it was /governance#as-is until v0.105.0), and it is
+   reference-tier English. What reaches the result
    is a pointer of one sentence, appended to the paragraph that already carries
    the HUD non-endorsement, so the person's page gains no new block. It is
    written to Easy Read length (ten words) and tier 1 because the Easy Read
@@ -4324,13 +4325,13 @@ function buildParticipantCard(payload: AssessmentResultPayload): HTMLDivElement 
    because a link does not survive the printer; it is the host this page was
    served from, so a community deployment points at its own copy. */
 function offeredAsIs(p: HTMLElement): HTMLElement {
-  const where = `${location.host || "housingtriage.org"}/governance`;
+  const where = `${location.host || "housingtriage.org"}/about`;
   const s = ti`GEAR is offered as it is; read the limits at ${where}.`;
   const at = s.indexOf(where);
   p.append(document.createTextNode(" "));
   if (at < 0) { p.append(document.createTextNode(s)); return p; }
   const a = el("a", "", where);
-  a.href = "/governance#as-is";
+  a.href = "/about#as-is";
   p.append(document.createTextNode(s.slice(0, at)), a, document.createTextNode(s.slice(at + where.length)));
   return p;
 }
@@ -6004,7 +6005,7 @@ function showResults() {
     hp.append(document.createTextNode(
       `This community's configuration hides ${hidden.length} intervention type${hidden.length === 1 ? "" : "s"}. `));
     const hl = el("a", "", "See this community's settings") as HTMLAnchorElement;
-    hl.href = "/governance#community-settings";
+    hl.href = "/about#community-settings";
     hp.append(hl);
     hp.append(document.createTextNode(". The audit trail below names each one and why."));
     ds.append(hp);

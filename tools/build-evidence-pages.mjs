@@ -33,7 +33,7 @@
    Run: node tools/build-evidence-pages.mjs
 --------------------------------------------------------------------------- */
 import { readFileSync, writeFileSync } from "node:fs";
-import { communityDirectory } from "./build-register-communities.mjs";
+import { communityDirectory } from "./communities.mjs";
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 const pooled = JSON.parse(read("tools/study-pooled.json")).figures;
@@ -237,7 +237,7 @@ ${plainBox("No one person's record left the owner's machine. Every number is a r
       something, is published at <a href="/hmis">GEAR and HMIS</a>. Why each question exists is
       on the <a href="/evidence">Evidence Register</a>, question by question. How GEAR reads the
       HUD coordinated entry rules is at <a href="/crosswalk">HUD alignment</a>, and what GEAR
-      claims the authority to do is on <a href="/governance">Governance</a>. Disagree with
+      claims the authority to do is on the <a href="/about">About page</a>. Disagree with
       anything here? Use the Feedback button, bottom left. A study nobody can argue with is a
       claim, not a check.
     </p>

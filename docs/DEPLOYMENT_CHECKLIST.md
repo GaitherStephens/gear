@@ -51,7 +51,7 @@ Spanish review form.
 - [ ] For each one you connect, add its host to the security rule in
       `apps/web/_headers` (`connect-src`, and `script-src` for a loaded
       script), and nothing else.
-- [ ] Rewrite the privacy section on the governance page so it says exactly
+- [ ] Rewrite the privacy section on the About page (`/about#privacy`) so it says exactly
       what your copy sends, to whom, and for how long it is kept. The page's
       own text assumes nothing is connected.
 - [ ] Keep `/assessment` sending nothing but what you have written down. The

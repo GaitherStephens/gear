@@ -6,7 +6,7 @@ This document answers one question: **when is GEAR allowed to change under a
 community's feet, and what has to happen when it does.** It applies to the
 instrument, to the engines that read it, and to the rules that produce any
 determination on a result page. It does not apply to typography, copy that
-carries no rule, or anything the changelog would describe as a fix to a page.
+carries no rule, or anything the release notes would describe as a fix to a page.
 
 ## 1. Why a policy and not a habit
 
@@ -34,7 +34,7 @@ what they are looking at is a proposal rather than a settlement.
 While a version is a candidate:
 
 - rules, wording and questions may change on any release, under the ordinary
-  gates and with a changelog entry;
+  gates and with release notes (section 7);
 - no community should be making real decisions with it. The deployment builder
   enforces the governance half of that: a deployment that does not name its
   adopted written standards and an appeals contact does not build unless its
@@ -99,8 +99,7 @@ nobody recorded.
 ## 6. Two piles of feedback: "all GEAR" and "this community only"
 
 Adopted 2026-09-07. Every item of feedback is sorted into one of two piles as it
-arrives, and every register and changelog entry says which pile it came from
-with a `scope` field:
+arrives, and the release notes say which pile a change came from:
 
 - **`scope: network`.** A change to GEAR itself. The instrument, any engine, any
   rule, the reading-level tiers, the colour contract, the privacy behaviour, the
@@ -124,11 +123,25 @@ not a community-only change, whatever pile it arrived in, and it goes back
 through the network pile with the rest. The configuration schema and the exact
 list of what a community can and cannot change is `docs/DEPLOYMENTS.md`.
 
-**A public register, where a site connects one, keeps the same split (v0.93.0):** `network` items appear on every GEAR site, `community:<deployment>` items on that community's site only, and each card says in plain words which it is. Where the feedback came from does not decide the pile: a flag raised by one community's reviewer that changes a question every community asks is a `network` proposal.
+(The public register of proposed changes kept the same split from v0.93.0 until it was removed in v0.105.0, D-178.)
 
-## 7. What a reader can check
+## 7. What a reader can check, and what every release writes
 
 - The footer of every page: the version and, while it is one, the candidate
   label.
-- `apps/web/changelog.html`: what changed, when, and why.
+- The release notes: what changed, when, and why. Every release writes its
+  notes, in plain words, to `configs/release-notes/<version>.md` before it
+  ships: what a visitor will notice, and what did not change. The site shows
+  them nowhere; the publisher uses that file as the body of the GitHub release
+  (`gh release create v<version> --notes-file configs/release-notes/<version>.md`),
+  and they are read at https://github.com/GaitherStephens/gear/releases. The
+  gate (`tools/sync-facts.mjs`, part D) fails if the file for the version in
+  `configs/site-version.json` is missing, does not open with
+  `# GEAR v<version>`, is near empty, or carries an em-dash or the word "call".
 - `configs/site-version.json`: the version and label the release tooling holds.
+
+Until v0.105.0 a release added an entry to the changelog page,
+`apps/web/changelog.html`, and that history was treated as immutable. The page
+was removed (D-178, which supersedes that rule for the served site); its full
+history is kept unchanged by the publisher as an archive file, which is not
+served and not part of a public copy.

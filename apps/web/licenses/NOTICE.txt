@@ -17,8 +17,8 @@ This repository holds two kinds of work under two licenses.
 REUSE.toml names the license of every file.
 
 GEAR is offered as is, with no warranty and no support. The licenses above
-say so in legal terms; the plain version is on the governance page, under
-"Offered as is" (apps/web/governance.html#as-is).
+say so in legal terms; the plain version is on the About page, under
+"Offered as is" (apps/web/about.html#as-is).
 
 This project includes work by others, under their own licenses:
 

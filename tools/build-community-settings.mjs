@@ -1,7 +1,12 @@
 #!/usr/bin/env node
 /**
- * Renders the "This community's settings" section on the PUBLIC governance
- * page from configs/beta-public/local-config.json.
+ * Keeps the "This community's settings" block on the PUBLIC About page
+ * EMPTY (v0.105.0, D-178). The public site configures no community, so its
+ * About page carries no settings section; tools/build-deployment.mjs fills
+ * the same marked block from a community's own configuration on that
+ * community's build. Until v0.105.0 the public page rendered the section from
+ * configs/beta-public/local-config.json and said "no CoC configured" in seven
+ * rows, which a new community reading the page did not need.
  *
  * The section is generated output inside a hand-written page, marked by
  * <!-- community-settings:start --> and <!-- community-settings:end -->.
@@ -24,8 +29,7 @@ import { fileURLToPath } from "node:url";
 import { replaceCommunitySettings } from "./build-deployment.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const PAGE = path.join(ROOT, "apps", "web", "governance.html");
-const local = JSON.parse(fs.readFileSync(path.join(ROOT, "configs", "beta-public", "local-config.json"), "utf8"));
+const PAGE = path.join(ROOT, "apps", "web", "about.html");
 
 /* The public site is not a deployment and has no deployment.json. It is not
    scenario testing either: it is a public beta anyone can open, which the beta
@@ -34,10 +38,10 @@ const local = JSON.parse(fs.readFileSync(path.join(ROOT, "configs", "beta-public
 const PUBLIC_DEPLOYMENT = { scenarioTesting: false };
 
 const before = fs.readFileSync(PAGE, "utf8");
-const after = replaceCommunitySettings(before, local, PUBLIC_DEPLOYMENT, "apps/web/governance.html");
+const after = replaceCommunitySettings(before, null, PUBLIC_DEPLOYMENT, "apps/web/about.html");
 if (after !== before) {
   fs.writeFileSync(PAGE, after);
-  console.log("build-community-settings: apps/web/governance.html updated from configs/beta-public/local-config.json");
+  console.log("build-community-settings: apps/web/about.html settings block emptied (the public site configures no community)");
 } else {
-  console.log("build-community-settings: apps/web/governance.html already current");
+  console.log("build-community-settings: apps/web/about.html already current");
 }

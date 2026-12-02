@@ -13,7 +13,7 @@ So each principle below is written three ways, and the third one is the point:
 1. **A name.** Short enough to say in a meeting.
 2. **Plain words.** One or two short sentences, held to the reading level the
    rest of the site is held to, and they appear on the landing page and on
-   `/governance` byte for byte, in both places. Where a principle restates one
+   `/about` (it was `/governance` until v0.105.0) byte for byte, in both places. Where a principle restates one
    of the four canonical phrasings in `docs/DESIGN_SYSTEM.md` it uses that
    sentence and does not invent a fifth wording for the same promise. Three of
    them do, and each of those three opens with a plainer sentence first,
@@ -36,7 +36,7 @@ copies of it.
 reference pages generally: GEAR's Spanish covers the assessment and the page
 written to the person being assessed, and `tools/i18n-check.mjs` holds parity
 over the UI string tables that produce those two. The landing page and
-`/governance` are read by the people who RUN coordinated entry, and neither has
+`/about` are read by the people who RUN coordinated entry, and neither has
 a translation table to be short by one. When the reference pages are
 translated, these ten sentences are part of that work and not a special case.
 
@@ -170,14 +170,14 @@ loads at all when a browser sends Global Privacy Control. From v0.90.0 the
 page-view record the rest of the site keeps is named in that gate too, and one
 request to it from `/assessment` fails the release. What that record holds, and
 the two random ids in it that die with the page and with the tab, is set out on
-`/governance` under "What this site knows about you". CPD-17-01 II.B.12.
+`/about#privacy`. CPD-17-01 II.B.12.
 
 ---
 
 ## What this list is not
 
 It is not a claim to be unbiased. No instrument can honestly make that one, and
-`/governance` says so in the same words it has since v0.55.
+`/about` says so, in "What GEAR is".
 
 It is not a claim that GEAR is validated. It is a public beta, offered as is,
 and the badge on every page says that before anything else on the page does.

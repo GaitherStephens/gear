@@ -3,7 +3,7 @@
    A LOCAL PREVIEW SERVER, NOTHING MORE.
 
    Serves a folder of GEAR pages the way a static host does: "/" is
-   index.html, "/governance" is governance.html, and a missing page is the
+   index.html, "/about" is about.html, and a missing page is the
    site's own 404.html. It listens on 127.0.0.1 only, sends nothing anywhere,
    and is not meant to face the internet.
 

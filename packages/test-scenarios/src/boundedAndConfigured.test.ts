@@ -305,7 +305,7 @@ describe("a community's configuration decides which interventions GEAR may name"
   it("the worker view says how many types the configuration hides, and links to the settings", () => {
     const app = readFileSync(new URL("../../../apps/web/src/app.ts", import.meta.url), "utf8");
     expect(app).toContain("This community's configuration hides ");
-    expect(app).toContain("/governance#community-settings");
+    expect(app).toContain("/about#community-settings");
   });
 
   it("the demo community names an appeals contact, as a role to fill in", () => {

@@ -1,0 +1,12 @@
+# Old addresses, sent somewhere useful (v0.105.0, D-178). Cloudflare Pages
+# reads this file; each line is: old path, new address, status. A browser
+# keeps the #part of an address across a redirect, so /governance#as-is lands
+# on /about#as-is, and #principles and #rights land the same way.
+/governance        /about                                          301
+/governance.html   /about                                          301
+/changelog         https://github.com/GaitherStephens/gear/releases 301
+/changelog.html    https://github.com/GaitherStephens/gear/releases 301
+/register          /adopt                                          301
+/register.html     /adopt                                          301
+/revision          /                                               301
+/revision.html     /                                               301

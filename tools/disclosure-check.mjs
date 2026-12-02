@@ -44,11 +44,11 @@ const FIXED = new Map([
   ["20,000", "the size of a synthetic simulated population"],
 ]);
 
-/** Changelog history is immutable. Pooled figures published in entries
-    dated before v0.100.1 may stay there and nowhere else. A NEW entry may not
-    add to this list. */
-const LEGACY = new Map([
-]);
+/** Figures a served page may carry for a historical reason. Empty since
+    v0.105.0: the only entries were old changelog entries, and the changelog
+    page is no longer served (its history is an archive the publisher keeps,
+    which a public copy does not carry). A new entry needs a reason. */
+const LEGACY = new Map([]);
 
 const pooled = JSON.parse(readFileSync(join(ROOT, "tools/study-pooled.json"), "utf8")).figures;
 const sigFigs = (s) => String(Number(s.replace(/,/g, ""))).replace(/0+$/, "").length;

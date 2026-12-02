@@ -2,7 +2,7 @@
    READ AND WRITE apps/web/services.js FROM NODE (v0.102.0).
 
    apps/web/services.js is the one file that names this copy's outside
-   services (feedback, counters, register, error reporting and the rest). The
+   services (feedback, counters, error reporting and the rest). The
    browser reads it as window.GEAR_SERVICES; the build tools and the browser
    gates read it through this module, so no tool carries a second copy of an
    address. Values are plain double-quoted strings, one key per line, and
@@ -17,8 +17,7 @@ export const SERVICES_FILE = join(ROOT, "apps", "web", "services.js");
 
 /** The keys a services file must carry, in order. */
 export const SERVICE_KEYS = [
-  "feedback", "counter", "visits", "speed", "register", "spanishReview",
-  "errorReporting", "analytics",
+  "feedback", "counter", "visits", "speed", "errorReporting", "analytics",
 ];
 
 const LINE = /^(\s*)([A-Za-z]+): "([^"\\]*)"(,?)\s*$/;

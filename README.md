@@ -12,7 +12,7 @@ not approved or endorsed by HUD. It is offered as is, and each community
 decides how to use it.
 
 It is offered as is, with no support. Read [`docs/INTENDED_USE.md`](docs/INTENDED_USE.md)
-and the notice at <https://housingtriage.org/governance#as-is> before you use it.
+and the notice at <https://housingtriage.org/about#as-is> before you use it.
 
 ## Try it first
 
@@ -35,10 +35,10 @@ the old name on purpose.
 
 ## Status
 
-**Status:** v0.104.1, **Pilot Candidate 1**, instrument 0.43.0-pilot. A beta: not
+**Status:** v0.105.0, **Pilot Candidate 1**, instrument 0.43.0-pilot. A beta: not
 validated against housing outcomes, and not approved or endorsed by HUD.
 
-- **Release:** v0.104.1, Pilot Candidate 1. What a candidate version means is in
+- **Release:** v0.105.0, Pilot Candidate 1. What a candidate version means is in
   [`docs/RELEASE_POLICY.md`](docs/RELEASE_POLICY.md).
 - **Instrument:** 0.43.0-pilot. Every question is in
   [`instruments/core/0.1.0-pilot/`](instruments/core/0.1.0-pilot/) and on the
@@ -125,14 +125,14 @@ community decides when to use it for real, after its own testing.
    named in one file, [`apps/web/services.js`](apps/web/services.js), and in
    this copy every value is empty, so it sends nothing to anybody. If you fill
    one in, add that service's host to the security rule in
-   [`apps/web/_headers`](apps/web/_headers) and say so on your own governance
-   page.
+   [`apps/web/_headers`](apps/web/_headers) and say so in the privacy section
+   of your own About page (`apps/web/about.html#privacy`).
 3. Build it with `node tools/build-deployment.mjs <your-name>`. The result is
    in `dist/<your-name>/`. Look at it with `node tools/serve.mjs dist/<your-name>`,
    then publish that folder with a static host that serves each page at its
-   short address (`/assessment`) and applies the headers in `_headers`
-   (Cloudflare Pages and Netlify do both; other hosts need the headers set by
-   hand). Every built copy carries the license texts and credits in
+   short address (`/assessment`) and applies the headers in `_headers` and
+   the redirects in `_redirects` (Cloudflare Pages and Netlify do all three;
+   other hosts need the headers and redirects set by hand). Every built copy carries the license texts and credits in
    `licenses/`.
 4. Work through [`docs/DEPLOYMENT_CHECKLIST.md`](docs/DEPLOYMENT_CHECKLIST.md)
    before any real use.

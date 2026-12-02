@@ -14,7 +14,7 @@
    stylesheet can hide a control before the page is painted. A copy of GEAR
    run by somebody else starts with every value empty, which means it sends
    nothing to anybody until whoever runs it decides otherwise, and says so on
-   its own governance page.
+   its own About page.
 
    The keys, and what each one turns on:
      feedback        the Feedback button and panel on every page, the quick
@@ -25,12 +25,13 @@
                      was finished) and the totals in the home page footer
      visits          the page-view record on every page but /assessment
      speed           the page-speed beacon on every page but /assessment
-     register        the public register of proposed changes, and the count
-                     of open proposals on the home page
-     spanishReview   the Spanish review form at /revision
      errorReporting  the error reporter's loader script (full URL)
      analytics       the analytics loader script (full URL, with the
                      measurement ID as its id parameter)
+
+   Two keys were removed in v0.105.0 with the pages that used them (D-178):
+   register (the public register of proposed changes) and spanishReview (the
+   Spanish review form at /revision).
 
    A community build (tools/build-deployment.mjs) may override a value from
    its own configs/<name>/deployment.json; nothing else edits this file.
@@ -41,8 +42,6 @@
     counter: "",
     visits: "",
     speed: "",
-    register: "",
-    spanishReview: "",
     errorReporting: "",
     analytics: ""
   };

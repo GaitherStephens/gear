@@ -229,10 +229,10 @@ hardware component.
 
 | Requirement | Conformance level | Remarks |
 |---|---|---|
-| **602.2 Accessibility and Compatibility Features** | Supports | The Governance page states the conformance target, how it is tested, and what is not yet true, in that order, and links this report. The assessor training package documents the modes, the missingness vocabularies and the accommodations a worker can offer. |
+| **602.2 Accessibility and Compatibility Features** | Supports | The About page states the conformance target, how it is tested, and what is not yet true, in that order, and links this report. The assessor training package documents the modes, the missingness vocabularies and the accommodations a worker can offer. |
 | **602.3 Electronic Support Documentation** | Supports | All documentation is Markdown in the public repository or HTML on the public site, and the HTML is covered by every check in this report. The Word builds produced for community use are generated from the same Markdown with a heading structure, real heading styles and no images of text. |
 | **602.4 Alternate Formats for Non-Electronic Support Documentation** | Not Applicable | There is no printed documentation. |
-| **603.2 Information on Accessibility and Compatibility Features** | Supports | The Governance page carries it, and, where a site connects a feedback service, the same feedback control that reports a wrong determination reports an accessibility barrier. |
+| **603.2 Information on Accessibility and Compatibility Features** | Supports | The About page carries it, and, where a site connects a feedback service, the same feedback control that reports a wrong determination reports an accessibility barrier. |
 | **603.3 Accommodation of Communication Needs** | Partially Supports | A route for reporting a barrier exists where a site connects a feedback service (`apps/web/services.js`), through a control that needs no account and asks for no name; with none connected the control is hidden. It carries no response commitment since v0.101.1 (GEAR is offered as is, with no support), and an accommodation during an assessment is the administering community's to provide. **What remains:** there is no field in the assessment to record that an accommodation was made or that an interpreter took part, which is what a monitoring visit looks for in the record.  |
 
 ---

@@ -1129,6 +1129,9 @@ footer.site a { display: inline-flex; align-items: center; min-height: 24px; }
 .irows li.irow { display: flex; align-items: baseline; gap: 0; font-size: 0.93rem; margin-bottom: 8px; max-width: var(--measure); }
 .irow .uicon { width: 1rem; height: 1rem; margin-right: 9px; vertical-align: -2px; position: relative; top: 2px; }
 .irow b { color: var(--fg); }
+/* A request body named on /about (v0.105.0) is one unbroken token; at 320px
+   and 150% text it was 2px wider than the column. It may wrap anywhere. */
+.irow code { overflow-wrap: anywhere; }
 /* The comparison. A table is a list with columns, not a container: hairlines
    between rows like a .sect, no box around it. Below 700px it stops being a
    grid and becomes one block per way, each cell carrying its column's name,
@@ -1711,287 +1714,6 @@ a.stopcall, .stopcall { display: block; text-align: center; background: var(--er
   text-decoration: line-through; text-decoration-color: var(--line-strong, var(--line));
 }
 
-/* ---- Public comment register (/register, 2026-08-05) ----------------
-   Proposed changes go up here before anything is decided. Cards carry the
-   vote tally so the page reads as a tally, not a suggestion box. */
-/* WCAG 1.4.10 reflow. A grid item's default min-width is auto, which means it
-   refuses to shrink below the widest unbreakable thing inside it, and one
-   no-wrap vote label was enough to push every register card 34px past a 320px
-   viewport. minmax(0, 1fr) on the track plus min-width: 0 on the card is the
-   pair that actually holds; either one alone does not. Found 2026-09-02 by
-   measuring document scrollWidth against clientWidth at 320px, which is what
-   1.4.10 means by "no horizontal scrolling at 320 CSS pixels". */
-.rg-list { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-.rg-card { min-width: 0; overflow-wrap: anywhere; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; background: var(--card-bg, transparent); }
-.rg-card--detail { margin-bottom: 22px; }
-.rg-card-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
-.rg-chip { display: inline-flex; align-items: center; gap: 5px;
-  font-size: 0.75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
-  padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
-.rg-chip .picon { width: 0.8125rem; height: 0.8125rem; }
-/* var(--ok), not a raw hex: green means "this is settled" everywhere else
-   in the system, and a hand-placed #1f7a4d followed neither the dark theme
-   nor the colour-vision variant. "Adopted" is exactly what settled means. */
-.rg-chip--adopted { color: var(--ok); border-color: var(--ok); }
-.rg-chip--declined { color: var(--muted); border-style: dashed; }
-/* THE THIRD STATE (v0.88.0). Amber, which on this site means "look here: the
-   record is waiting on something" (/governance, the colour vocabulary), and
-   what a reopened proposal is waiting on is a reader. It is deliberately not
-   the adopted green, not the declined grey and not a hue of its own: this is
-   workflow state, so it may take a status colour, and it may not say anything
-   about whether the idea is good. --warn-ink and --warn-line are the tokens
-   tools/contrast-check.mjs already measures as ink and as a rule on a card,
-   in all four palettes, so the chip is legible where a raw amber would not
-   be. The word and the mark carry the meaning either way. */
-.rg-chip--reopened { color: var(--warn-ink); border-color: var(--warn-line); }
-/* WHICH PILE A PROPOSAL IS IN (v0.93.0). Deliberately NOT a fourth status
-   pill: the chip beside it is workflow state, and this is a different kind of
-   fact (who the proposal is for), so giving it a border and a colour of its
-   own would put two things that look like status in one row and make a
-   reader decide which one is the status. Muted ink, the token already
-   measured on a card in all four palettes by tools/contrast-check.mjs, and
-   the shape and the sentence do the work. */
-.rg-scope { display: inline-flex; align-items: center; gap: 5px;
-  font-size: 0.75rem; font-weight: 600; letter-spacing: .03em; color: var(--muted); }
-.rg-scope .picon { width: 0.8125rem; height: 0.8125rem; flex: none; }
-/* A permalink to a proposal that belongs to another community's site. */
-.rg-card--elsewhere .rg-elsewhere-do { margin: 14px 0 10px; }
-.rg-ref { font-size: 0.75rem; color: var(--muted); }
-.rg-title { font-size: 1.1875rem; line-height: 1.3; margin: 0 0 6px; }
-.rg-title a { text-decoration: none; }
-.rg-title a:hover, .rg-title a:focus-visible { text-decoration: underline; }
-.rg-body { margin: 0 0 10px; }
-/* NOW IT SAYS / IT WOULD SAY (v0.94.0). Replaced .rg-current, which held one
-   quotation labelled "Today it asks". A reader comparing two wordings should
-   see them stacked and labelled, not one of them here and the other buried in
-   a paragraph. The second row carries the cyan rule, because it is the thing
-   being proposed; the first is the state of the world and takes the hairline. */
-.rg-wording { margin: 0 0 12px; }
-.rg-word { margin: 0 0 6px; padding: 8px 12px; border-left: 3px solid var(--line);
-  background: rgba(127,127,127,.06); }
-.rg-word:last-child { margin-bottom: 0; }
-.rg-word--new { border-left-color: var(--cyan); }
-.rg-word-l { display: block; font-size: 0.6875rem; font-weight: 700; letter-spacing: .06em;
-  text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
-.rg-word-t { display: block; }
-
-/* ONE REASON EACH WAY (v0.94.0). Same two hues the long panel already uses
-   for its two lists, so the short form and the long form agree about which
-   side is which; the hue is on the LABEL, never on the sentence, because the
-   sentence is body text a reader has to be able to read. */
-.rg-case { margin: 0 0 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
-@media (min-width: 720px) { .rg-case { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-.rg-case-p { min-width: 0; margin: 0; padding: 10px 12px; border: 1px solid var(--line);
-  border-radius: 10px; }
-.rg-case-l { display: flex; align-items: center; gap: 5px; margin-bottom: 4px;
-  font-size: 0.6875rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-.rg-case-l .picon { width: 0.8125rem; height: 0.8125rem; flex: none; }
-.rg-case--for .rg-case-l { color: var(--ok); }
-.rg-case--against .rg-case-l { color: var(--err); }
-
-/* WHAT HAPPENED, AND WHAT YOUR VOTE DOES (v0.94.1). Owner, on the card
-   v0.94.0 shipped: "I like how simple the language is, but maybe a little
-   more context to help the person know what to do or what they are trying to
-   decide...without being more complex." Two paragraphs, no new container
-   type, no box and no rule: the card already has three bordered shapes on it
-   and a fourth would be the complexity the ruling forbids. They borrow the
-   label of the wording pair they sit beside, so the card front has ONE label
-   voice. The vote line is the last thing above the buttons on purpose, so the
-   sentence saying what a yes does is the sentence a reader finishes on. */
-.rg-context { margin: 0 0 10px; }
-.rg-vote-says { margin: 0 0 8px; }
-.rg-context-l, .rg-vote-says-l { display: block; font-size: 0.6875rem; font-weight: 700;
-  letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
-
-/* REOPENED, THE ONE VISIBLE SENTENCE (v0.94.0). Amber, the same token the
-   chip uses, because amber is this site's word for "waiting on something".
-   It says nothing about whether the idea is good. */
-.rg-reopen { display: flex; align-items: center; gap: 6px; margin: 0 0 10px;
-  font-weight: 600; color: var(--warn-ink); }
-.rg-reopen .picon { width: 0.8125rem; height: 0.8125rem; flex: none; }
-
-/* The verdict and the change-control class, which were chips on the summary
-   row until v0.94.0 and are now sentences inside the drawer. */
-.rg-an-line { margin: 0 0 8px; }
-.rg-decision { margin: 0 0 10px; }
-.rg-credit { margin: 0 0 10px; color: var(--muted); font-size: 0.875rem; }
-.rg-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.rg-votes { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-/* 44px targets: this is voted on from a phone. */
-.rg-vote { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px;
-  border: 1px solid var(--line); border-radius: 999px; background: none; color: inherit;
-  font: inherit; font-weight: 600; cursor: pointer; text-align: left; }
-.rg-vote svg { width: 1rem; height: 1rem; flex: none; }
-/* The label is the control now (the arrow was a shape a reader had to
-   translate, on a page whose whole subject is wording), so it never wraps to
-   a second line inside a pill.
-
-   Except at 320px, where it must (2026-09-02). "Do not adopt this change" plus
-   its count is 296px of unbreakable text in a 280px content box, so the
-   no-wrap kept the pill intact and pushed the whole page 34px sideways
-   instead. WCAG 1.4.10 asks for no horizontal scrolling at 320 CSS pixels,
-   and a two-line pill on the narrowest phone is a smaller cost than a page
-   that scrolls sideways. */
-.rg-vote-label { white-space: nowrap; }
-@media (max-width: 400px) {
-  .rg-vote-label { white-space: normal; }
-  .rg-vote { padding: 8px 12px; }
-}
-.rg-vote .rg-count { padding-left: 8px; margin-left: 2px; border-left: 1px solid var(--line);
-  color: var(--muted); font-weight: 700; }
-.rg-vote.is-on .rg-count { color: inherit; }
-.rg-vote--yes.is-on { color: var(--ok); }
-.rg-vote--no.is-on { color: var(--err); }
-.rg-vote-hint { font-size: 0.8125rem; color: var(--muted); }
-.rg-vote:hover, .rg-vote:focus-visible { border-color: currentColor; }
-.rg-vote.is-on { border-color: currentColor; box-shadow: inset 0 0 0 1px currentColor; }
-.rg-count { font-variant-numeric: tabular-nums; }
-/* THE INVITATION ON A CARD (v0.87.0). It read "0 comments" until now, which
-   is a count where an offer belongs. 2.5.8: 23px before this rule existed.
-   A standalone link in a card footer, so the whole row is the target. */
-.rg-open { text-decoration: none; font-weight: 600; gap: 8px;
-  display: inline-flex; align-items: center; min-height: 44px; }
-.rg-open__go { font-size: 1.125rem; line-height: 1; }
-/* The arrow on a call to action that moves DOWN THIS PAGE rather than to
-   another one (v0.87.0). Two identical-looking buttons side by side, one of
-   which navigates and one of which scrolls, is a change of page state with
-   nothing on the screen saying which happened. */
-.cta__down { margin-left: 8px; font-size: 1.125rem; line-height: 1; }
-.rg-back { margin: 16px 0 4px; }
-/* The register's own section headings, rendered by register.js rather than
-   served, so they carry the site's h2 treatment from here. */
-.rg-h2 { margin: 26px 0 8px; font-size: 1.1875rem; display: flex; align-items: center; }
-.rg-h2:first-child { margin-top: 10px; }
-/* One item's own page. The eyebrow says which page this is before the title
-   says which item, because a shared link can land a reader here cold. */
-.rg-eyebrow { margin: 0 0 6px; font-size: 0.75rem; text-transform: uppercase;
-  letter-spacing: .06em; color: var(--muted); font-weight: 700; }
-.rg-single #rgIntro, .rg-single #rgAbout { display: none; }
-/* While the proposals load, the placeholder holds a screen of room (2026-10-15).
-   The list arrives from the API and was drawn into a one-line placeholder, so
-   "How this works" and the footer sat on screen and then jumped about 1,800px
-   down: layout shift 0.6 to 0.98 on every desktop visit to the pilot's
-   register (good is under 0.1). Below the fold, the jump does not count. */
-#registerLoading { min-height: 100vh; }
-/* The confirmation after a comment posts. It replaces focus as well as the
-   silence: the re-render used to wipe the "Posted." message it was confirming. */
-.rg-posted { margin: 18px 0 0; padding: 12px 14px; border: 1px solid var(--ok);
-  border-left-width: 4px; border-radius: 10px; font-weight: 600; }
-/* HELD IS NOT POSTED, AND IT MAY NOT LOOK POSTED (v0.88.0). Same block, same
-   focus, same announcement, amber edge: the comment is waiting on a person,
-   which is exactly what amber means here. Green would tell somebody their
-   words are on the page when they are not. */
-.rg-posted--held { border-color: var(--warn-line); }
-/* The empty queue. A state, said plainly, with the one thing left to do. */
-.rg-empty { margin: 14px 0 0; padding: 16px 18px; border: 1px solid var(--line);
-  border-radius: 12px; background: var(--card-bg, transparent); }
-.rg-empty p { margin: 0 0 10px; }
-.rg-empty-do { margin: 0 !important; }
-/* A decided proposal is a record, not a ballot: no vote row, no assessment
-   panel, and a quieter card so the queue above it stays the loud thing. */
-.rg-card--decided { padding: 14px 16px; }
-.rg-card--decided .rg-title { font-size: 1.0625rem; }
-.rg-list--decided { margin: 14px 0 0; }
-.rg-more { color: var(--muted); }
-.rg-comments-list { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 10px; }
-.rg-comment { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
-.rg-comment p { margin: 0; }
-.rg-when { margin-top: 6px !important; font-size: 0.75rem; color: var(--muted); }
-.rg-form { border-top: 1px solid var(--line); padding-top: 16px; }
-.rg-label { display: block; font-weight: 700; margin-bottom: 4px; }
-.rg-label--sm { margin-top: 14px; font-size: 0.875rem; }
-.rg-form textarea, .rg-form input[type=text] { width: 100%; box-sizing: border-box; padding: 10px 12px;
-  border: 1px solid var(--line); border-radius: 8px; background: transparent; color: inherit; font: inherit; }
-.rg-actions { display: flex; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
-.rg-status { color: var(--muted); font-size: 0.875rem; }
-.rg-consent { margin-top: 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; }
-.rg-check { display: flex; align-items: flex-start; gap: 10px; font-weight: 700; cursor: pointer; }
-/* 20px box, not the 13px default: this is a consent control and it has to be
-   easy to hit and easy to see the state of. */
-.rg-check input { width: 1.25rem; height: 1.25rem; margin: 1px 0 0; flex: 0 0 auto; }
-.rg-consent .help { margin: 8px 0 0; }
-.rg-consent input[type=text][disabled] { opacity: .55; cursor: not-allowed; }
-.rg-callout { display: flex; align-items: center; gap: 16px; padding: 16px 18px;
-  border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: inherit; }
-.rg-callout:hover, .rg-callout:focus-visible { border-color: currentColor; }
-.rg-callout-icon { flex: 0 0 auto; display: inline-flex; }
-.rg-callout-icon svg { width: 26px; height: 26px; }
-.rg-callout-text { display: block; }
-.rg-callout-text strong { display: block; margin-bottom: 2px; }
-.rg-callout-text .help { margin: 0; }
-.rg-callout-go { margin-left: auto; flex: 0 0 auto; font-size: 1.25rem; }
-@media (max-width: 560px) { .rg-callout-go { display: none; } }
-
-/* Assessment block on a register proposal (2026-08-05). Collapsed in the
-   list so the cards stay scannable, open on the detail page where someone
-   has come to actually weigh it up. */
-.rg-analysis, .rg-decided { margin: 0 0 12px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-.rg-decided { margin-bottom: 22px; }
-.rg-decided > ul { padding: 0 12px 12px; }
-.rg-analysis > summary, .rg-decided > summary { display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-  padding: 10px 12px; cursor: pointer; font-weight: 600; list-style: revert; }
-.rg-an-tag { display: inline-flex; align-items: center; gap: 5px; flex: none;
-  font-size: 0.6875rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
-  padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
-.rg-an-tag .picon { width: 0.75rem; height: 0.75rem; }
-.rg-an-verdict { font-weight: 700; }
-.rg-an-body { padding: 0 12px 12px; }
-.rg-an-summary { margin: 0 0 12px; }
-.rg-an-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-@media (min-width: 720px) { .rg-an-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-.rg-an-h { margin: 0 0 6px; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: .05em; }
-.rg-an-h.is-for { color: var(--ok); }
-.rg-an-h.is-against { color: var(--err); }
-/* One column of the pros-and-cons pair. min-width:0 is the rule a grid child
-   holding a bulleted list of long sentences actually needs: without it the
-   track refuses to shrink below its content and the panel overflows the card
-   on a narrow phone. The class was on the element and defined nowhere. */
-.rg-an-col { min-width: 0; }
-.rg-an-cols ul { margin: 0; padding-left: 18px; }
-.rg-an-cols li { margin-bottom: 6px; }
-.rg-an-note { margin: 14px 0 0; padding: 10px 12px; border-left: 3px solid var(--line);
-  background: rgba(127,127,127,.06); }
-.rg-an-caveat { margin: 12px 0 0; font-size: 0.8125rem; color: var(--muted); }
-/* THE DECISION A REOPENED PROPOSAL IS ASKING TO BE ARGUED WITH (v0.88.0).
-   No new container: it is .rg-an-note's treatment, a left rule and a wash,
-   with the amber of its own chip on the rule so the block is findable from a
-   scroll. Not a drawer. The ruling under challenge may not be the one thing
-   on the card behind a tap while the assessment written before it sits open
-   underneath. */
-.rg-prior { margin: 0 0 12px; padding: 10px 12px; border-left: 3px solid var(--warn-line);
-  background: rgba(127,127,127,.06); }
-.rg-prior-h { display: flex; align-items: center; gap: 5px; margin: 0 0 6px;
-  font-size: 0.6875rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
-  color: var(--warn-ink); }
-.rg-prior-h .picon { width: 0.75rem; height: 0.75rem; flex: none; }
-.rg-prior-note { margin: 0; }
-.rg-prior .rg-when { margin-top: 8px !important; }
-/* Change-control class (2026-08-07). Sits with the verdict because the two
-   answer different questions: the verdict is whether the idea is right, the
-   class is how carefully it would have to be made. */
-.rg-an-class { margin-left: auto; font-size: 0.6875rem; font-weight: 700; letter-spacing: .04em;
-  text-transform: uppercase; padding: 2px 8px; border-radius: 999px;
-  border: 1px dashed var(--line); color: var(--muted); }
-.rg-an-classnote { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--line);
-  background: rgba(127,127,127,.06); font-size: 0.875rem; }
-
-/* Register page intro (2026-08-07). The page asked people to vote without ever
-   saying what a vote does, so the explanation is now part of the page rather
-   than something a reader is expected to infer.
-   .rg-sec and .rg-sech were retired in v0.75.0: they were this page's private
-   copy of .sect and of an h2, one release older and 3px smaller, and the only
-   thing they bought was that the register looked like a different site. */
-/* HOW THIS WORKS, FOLDED, BELOW THE PROPOSALS (v0.94.0). It borrows the
-   analysis panel's shell so the page has one disclosure treatment and not
-   two. .rg-steps and its seven numbered steps came out with the introduction
-   they were part of. */
-.rg-how { margin: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-.rg-how > summary { display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-  padding: 10px 12px; cursor: pointer; font-weight: 600; list-style: revert; }
-.rg-how-body { padding: 0 12px 12px; }
-.rg-how-body h3 { margin: 14px 0 4px; font-size: 1rem; }
-.rg-how-body .help { margin: 0 0 8px; }
-
 /* ---------------------------------------------------------------------------
    THE FOOTER NAV (v0.80.0). Owner: "navigation menu should also be available
    at bottom of page in footer."
@@ -2143,14 +1865,12 @@ details[open] > summary .dtoggle__c { transform: rotate(45deg); }
 /* Every disclosure on the site, not only the result drawers: the ad-hoc folds
    inside the drawers, and the register's analysis panels. */
 details > summary { min-height: 44px; }
-.dfold > summary, .rg-analysis > summary {
+.dfold > summary {
   display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
   list-style: none; cursor: pointer;
 }
 .dfold > summary::-webkit-details-marker,
-.rg-analysis > summary::-webkit-details-marker { display: none; }
-.dfold > summary .dtoggle, .rg-analysis > summary .dtoggle,
-.rg-decided > summary .dtoggle { margin-left: auto; }
+.dfold > summary .dtoggle { margin-left: auto; }
 @media print { .dtoggle { display: none; } }
 
 /* ---------------------------------------------------------------------------
@@ -2210,80 +1930,13 @@ html[data-textsize="125"] .tszbtn .picon, html[data-textsize="150"] .tszbtn .pic
    a kind and not a determination. */
 h3.ivrow { display: flex; align-items: center; gap: 8px; }
 h3.ivrow .uicon { color: var(--accent-ink); margin-right: 0; flex: none; }
-.rg-analysis > summary { padding: 6px 0; }
 @media (max-width: 520px) {
   /* At the narrowest widths, and at the largest text step, the toggle takes
      its own line rather than squeezing the title to two characters. */
-  .dcard > summary .dtoggle, .dfold > summary .dtoggle, .rg-analysis > summary .dtoggle,
-  .rg-decided > summary .dtoggle {
+  .dcard > summary .dtoggle, .dfold > summary .dtoggle {
     margin-left: 0; order: 3; flex-basis: 100%;
   }
   .dcard > summary .dhint { order: 2; }
-}
-
-/* ---------------------------------------------------------------------------
-   THE SPANISH REVIEW PAGE (v0.83.0, /revision).
-
-   Two columns of text at 1440 and one at 390, because the whole job is reading
-   the Spanish against the English and a reviewer on a phone should not have to
-   scroll between the two halves of one comparison. No new container: a chunk is
-   a .sect and a line is a list item inside it, so section 1 of the design
-   system still has five containers. No new colour: the page's only accent is
-   the cyan every other control uses.
---------------------------------------------------------------------------- */
-.rv-steps { padding-left: 22px; }
-.rv-steps li { margin-bottom: 8px; }
-.rv-bar { display: block; width: 100%; max-width: 34rem; height: 0.75rem; margin: 4px 0 10px; }
-.rv-meta { font-size: 0.95rem; margin: 0 0 14px; }
-.rv-lines { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; }
-.rv-line { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: var(--card-bg); min-width: 0; }
-.rv-where { font-size: 0.8rem; color: var(--muted); margin: 0 0 10px; }
-.rv-where__en { opacity: .8; }
-.rv-where__en::before { content: "· "; }
-.rv-pair { display: grid; gap: 12px; margin-bottom: 12px; }
-.rv-side { min-width: 0; }
-.rv-tag { font-size: 0.72rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin: 0 0 3px; font-weight: 700; }
-.rv-es { margin: 0; font-size: 1.05rem; white-space: pre-line; overflow-wrap: anywhere; }
-.rv-en { margin: 0; color: var(--muted); white-space: pre-line; overflow-wrap: anywhere; }
-.rv-easy { border-left: 3px solid var(--line-strong); padding-left: 12px; margin: 0 0 12px; }
-.rv-rate { border: none; padding: 0; margin: 0 0 10px; min-width: 0; }
-.rv-rate legend { font-weight: 700; font-size: 0.9rem; padding: 0; margin-bottom: 8px; }
-.rv-opt { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 12px; margin-bottom: 6px;
-  border: 1px solid var(--line-strong); border-radius: 10px; cursor: pointer; flex-wrap: wrap; }
-.rv-opt input { width: 1.25rem; height: 1.25rem; flex: 0 0 auto; }
-.rv-opt:hover { border-color: var(--cyan); }
-.rv-opt__en { font-size: 0.78rem; color: var(--muted); }
-.rv-check { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding: 6px 0; cursor: pointer; font-size: 0.9rem; }
-.rv-check input { width: 1.25rem; height: 1.25rem; margin: 2px 0 0; flex: 0 0 auto; }
-.rv-label { display: block; font-weight: 700; margin-bottom: 4px; }
-.rv-label--sm { margin-top: 10px; font-size: 0.85rem; }
-.rv-ta, .rv-input { width: 100%; box-sizing: border-box; padding: 10px 12px; font: inherit;
-  border: 1px solid var(--line-strong); border-radius: 8px; background: transparent; color: inherit; }
-.rv-form { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 16px; }
-.rv-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 12px; }
-.rv-actions .primary { width: auto; margin-top: 0; padding: 13px 22px; }
-.rv-status { color: var(--muted); font-size: 0.9rem; margin: 0; }
-.rv-picks { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-/* The one sentence a reviewer with limited time needs, and the heading over
-   the priority set. Both take the cyan rule the rest of the site uses for
-   "read this first"; neither carries a categorical hue, because a priority is
-   an order and DESIGN_SYSTEM 4c does not let an order wear one. */
-.rv-first { border-left: 3px solid var(--cyan); padding: 2px 0 2px 12px; margin: 0 0 14px; }
-.rv-group { font-size: 0.95rem; margin: 20px 0 6px; }
-.rv-group__en { font-weight: 400; font-size: 0.8rem; color: var(--muted); }
-.rv-group__en::before { content: "· "; }
-.rv-pick__b { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%;
-  min-height: 44px; padding: 10px 14px; text-align: left; background: transparent; color: inherit;
-  border: 1px solid var(--line); }
-.rv-pick__b:hover { border-color: var(--cyan); }
-.rv-pick__t { font-weight: 650; }
-.rv-pick__m { font-size: 0.8rem; color: var(--muted); }
-.rv-pick.is-sent .rv-pick__b { border-style: dashed; }
-.rv-pick.is-here .rv-pick__b { border-color: var(--cyan); border-width: 2px; }
-.rv-thanks p { max-width: 34rem; }
-@media (min-width: 900px) {
-  .rv-pair { grid-template-columns: 1fr 1fr; gap: 20px; }
-  .rv-opt { display: inline-flex; margin-right: 8px; }
 }
 
 /* ---------- services this copy is not connected to (v0.102.0) ----------
@@ -2304,23 +1957,17 @@ html[data-services-off~="feedback"] [data-needs-service~="feedback"],
 html[data-services-off~="counter"] [data-needs-service~="counter"],
 html[data-services-off~="visits"] [data-needs-service~="visits"],
 html[data-services-off~="speed"] [data-needs-service~="speed"],
-html[data-services-off~="register"] [data-needs-service~="register"],
-html[data-services-off~="spanishReview"] [data-needs-service~="spanishReview"],
 html[data-services-off~="errorReporting"] [data-needs-service~="errorReporting"],
 html[data-services-off~="analytics"] [data-needs-service~="analytics"] { display: none !important; }
 html[data-services-off~="feedback"] [data-shown-when-off~="feedback"],
 html[data-services-off~="counter"] [data-shown-when-off~="counter"],
 html[data-services-off~="visits"] [data-shown-when-off~="visits"],
 html[data-services-off~="speed"] [data-shown-when-off~="speed"],
-html[data-services-off~="register"] [data-shown-when-off~="register"],
-html[data-services-off~="spanishReview"] [data-shown-when-off~="spanishReview"],
 html[data-services-off~="errorReporting"] [data-shown-when-off~="errorReporting"],
 html[data-services-off~="analytics"] [data-shown-when-off~="analytics"] { display: block; }
 html[data-services-off~="feedback"] span[data-shown-when-off~="feedback"],
 html[data-services-off~="counter"] span[data-shown-when-off~="counter"],
 html[data-services-off~="visits"] span[data-shown-when-off~="visits"],
 html[data-services-off~="speed"] span[data-shown-when-off~="speed"],
-html[data-services-off~="register"] span[data-shown-when-off~="register"],
-html[data-services-off~="spanishReview"] span[data-shown-when-off~="spanishReview"],
 html[data-services-off~="errorReporting"] span[data-shown-when-off~="errorReporting"],
 html[data-services-off~="analytics"] span[data-shown-when-off~="analytics"] { display: inline; }

@@ -14,7 +14,7 @@ path = [
   "tsconfig.json", "vitest.config.ts", "NOTICE", "MANIFEST.sha256.json", "apps/web/licenses/**",
   "packages/**", "tools/**", "assurance/**", "configs/**",
   "apps/web/*.js", "apps/web/*.css", "apps/web/src/**",
-  "apps/web/_headers", "apps/web/robots.txt", "apps/web/sitemap.xml",
+  "apps/web/_headers", "apps/web/_redirects", "apps/web/robots.txt", "apps/web/sitemap.xml",
 ]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Gaither Stephens"
@@ -29,6 +29,7 @@ path = [
   "apps/web/*.html", "apps/web/*.svg", "apps/web/*.jpg",
   "apps/web/src/ui.en.json", "apps/web/src/ui.es.json",
   "tools/study-pooled.json",
+  "configs/release-notes/**",
 ]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Gaither Stephens"

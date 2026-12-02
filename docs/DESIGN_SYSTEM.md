@@ -4,9 +4,9 @@ One page. It exists so that the next round cannot rebuild the site out of
 parts again.
 
 GEAR is one product. A reader moves between the landing page, the assessment,
-the questions, the evidence behind them, the governance page, the HUD
-alignment page, the register, the changelog and the adoption page (`/adopt`,
-v0.104.0) in a single sitting, and every
+the questions, the evidence behind them, the HUD alignment page, the HMIS and
+study pages, the adoption page (`/adopt`, v0.104.0) and the About page
+(`/about`, v0.105.0; it was the governance page) in a single sitting, and every
 one of those has to feel like the same thing made by the same people. Up to
 v0.75.0 it did not: the same page section was written four different ways, one
 per page; the plain-words box existed on four pages and not on the other four;
@@ -33,10 +33,10 @@ argument made here first.
 | Container | What it is | Where |
 |---|---|---|
 | `.sect` | **A section of a page.** One hairline above it, one rhythm. The only divider any reference page uses. | Every page |
-| `.sect--entry` | The one modifier: a section that is a **record in a list of records** rather than part of an argument. Tighter, because ninety of them at the full rhythm is a page of air. | `changelog.html` only |
+| `.sect--entry` | The one modifier: a section that is a **record in a list of records** rather than part of an argument. Tighter, because ninety of them at the full rhythm is a page of air. | none served since v0.105.0 (it was `changelog.html`, now removed); the rule stays for the next list of records |
 | `.card` | **A bordered box holding one thing**: one output, one question, one proposal, one action. Modifiers exist (`.door`, `.way`, `.creditcard`, `.dcard`, `.qitem`, `.evd`, `.scard`) and each adds one edge or one accent, never a new shape. `.door--person` carries the safe-green top rule the participant card had (v0.104.0). | Landing, questions, evidence, results, adoption page |
 | `.plain` | **The plain-words box.** One rule down the left, the label "In plain words", one short paragraph. Nothing else is ever drawn this way. | Every page |
-| `.warn` | **A boxed notice inside a card.** Amber. The record is incomplete or waiting on something, or the reader is being told a limit of the tool. | Results, and once on a reference page: the formal no-warranty paragraph at `/governance#as-is`, which opens with its label in bold (v0.101.0). A limit of the tool is exactly what this container says, so it is the existing container and not a sixth one, and it is conspicuous without a wall of capitals |
+| `.warn` | **A boxed notice inside a card.** Amber. The record is incomplete or waiting on something, or the reader is being told a limit of the tool. | Results, and once on a reference page: the formal no-warranty paragraph at `/about#as-is`, which opens with its label in bold (v0.101.0). A limit of the tool is exactly what this container says, so it is the existing container and not a sixth one, and it is conspicuous without a wall of capitals |
 
 Everything else on a page is prose, a list, a chip or a heading. Those are not
 containers and do not get an edge.
@@ -82,8 +82,7 @@ Every page a person can read opens the same way, and nothing else comes first.
 **The badge row may carry one quiet line under the badge** (`.badgenote`, a
 plain paragraph with no edge: it is text, not a sixth container). It exists for
 one thing: from v0.100.0 until 2027-01-29 it says, once per page, that GEAR was
-called HEAT, for readers who knew the old name. On the changelog it
-carries the permanent line that older entries keep the old name.
+called HEAT, for readers who knew the old name.
 `tools/name-check.mjs` reads the sentence and its end date from
 `configs/rename.json` and fails the gate once the date has passed and the line
 is still there.
@@ -92,10 +91,10 @@ Only then does content start. An `<h2>` before step 4 is a page that starts
 talking before it has said what it is.
 
 The h1 is the page's purpose, not its mood. "Trust the process, not the
-designer" was the governance page's h1 for months; it is a good line and it is
-now the lead-in to the paragraph it always introduced, and the h1 says "How
-GEAR is governed". A reader arriving from a nav slot labelled Governance
-should land on a title that agrees with it.
+designer" was the governance page's h1 for months, until the h1 said what the
+page was for. The page is `/about` since v0.105.0 and its h1 says "About GEAR":
+a reader arriving from a nav slot labelled About lands on a title that agrees
+with it.
 
 `assessment.html` is the one exception, stated rather than assumed: its
 `<main>` is an empty div the app fills at runtime, so it has no markup to hold
@@ -118,9 +117,10 @@ nav slot is marked current.
   2027-01-29 every title also ends `(formerly HEAT)`, read from
   `configs/rename.json` (v0.100.0).
 - Two exemptions, both stated: the landing page's label is the wordmark's own
-  expansion, because "Home" is not the name of the site; and the Evidence
-  Register has no nav slot at all (it is reached from `/questions`, item by
-  item), so it names itself.
+  expansion, because "Home" is not the name of the site; and the reference
+  pages (the Evidence Register, HUD alignment, HMIS, the study) have no nav
+  slot since v0.105.0 (they are reached from `/adopt`, `/about` and each
+  other), so each names itself.
 
 *Held by:* `tools/coherence-check.mjs` check 11.
 
@@ -128,9 +128,10 @@ nav slot is marked current.
 
 > "navigation menu should also be available at bottom of page in footer"
 
-The seven slots, in the header's order, with the header's marks, above the
+The five slots (v0.105.0: Home, Assessment, Questions, Get GEAR, About; there
+were seven), in the header's order, with the header's marks, above the
 footer's own content and leaving its link order rule intact. A reader who has
-read to the bottom of the changelog should not have to travel back up to move.
+read to the bottom of a long page should not have to travel back up to move.
 
 Three things it is, and one it is not. It is **chrome**, so it is
 byte-identical on all eight pages and check 4 compares it that way. It is a
@@ -152,18 +153,13 @@ hand or emitted by a generator.
   or as the last item of the page opening. Never at the foot of an
   introduction, which is a summary a reader meets after the thing it was meant
   to save them from.
-- On `/register` since v0.94.0 it is not a summary of anything: it **is** the
-  page's explanation, and the longer one it used to summarise is folded below
-  the proposals (section 5f). A plain-words box and a three-paragraph
-  restatement of it, in that order, is the defect this component exists to
-  prevent, arriving one component later.
 - The label is **"In plain words"**, those three words, everywhere. The
   Evidence Register's entry boxes said "What this question is for, in plain
   words" until v0.75.0, which is how one component quietly becomes two.
 - It is held to **grade 6.0 and 16 words a sentence**, the same tier as
   everything a person being assessed reads.
 - Levels it is allowed at: under the `h1` (the page, mandatory on every page),
-  under an `h2` (a section: mandatory on governance, HUD alignment and the
+  under an `h2` (a section: mandatory on About, HUD alignment and the
   Evidence Register's groups), and under an `h3` (one record: the Evidence
   Register's 38 entries). Nowhere else.
 
@@ -181,16 +177,16 @@ Marks are a map of the page, not decoration.
 - **`h3` and below never carry one.** If everything has a mark, nothing is
   marked.
 - **One exception:** a heading that titles one **record in a list of records**
-  carries none. That is the changelog's 90 release headings (`.sect--entry`)
-  and the register's proposal titles, which are rendered by `register.js`.
-  Ninety copies of the changelog's own icon would say nothing.
+  carries none (`.sect--entry`). The changelog's 90 release headings and the
+  register's proposal titles were that case until both pages were removed in
+  v0.105.0; ninety copies of one icon would say nothing.
 - The mark is drawn from the page's or the section's own vocabulary
   (`SECT_ICONS` in `apps/web/src/app.ts`, `MARKS` in the generators), in the
   cyan accent, at 20px on an `h1` and 22px on an `h2`. The hero `h1` scales its
   mark with the headline.
 - **A mark is never the only carrier of meaning.** Every state that is drawn
   in colour or as a glyph also carries a word. That rule is older than this
-  document and is on `/governance` under "Color, and five words that stay
+  document and was on `/governance` (until v0.105.0) under "Color, and five words that stay
   separate".
 
 Inside the assessment the rule applies to CARDS, which is section 5. A
@@ -232,7 +228,7 @@ an allowlist of the places one may appear.
   it, in the same element (WCAG 1.1.1, 1.4.1). Every `.uicon` is
   `aria-hidden`, so a screen reader reads the row and never the glyph.
 - **No mark is ever drawn in a traffic-light colour.** Status colour is a
-  separate contract owned by the four status words on `/governance`. A mark in
+  separate contract owned by the four status words of the colour contract (section 4c). A mark in
   a list is `--cyan`, or `--muted` where the row is a record rather than a
   claim, and `tools/contrast-check.mjs` measures both as glyphs in all four
   palettes.
@@ -298,7 +294,13 @@ an allowlist of the places one may appear.
 | `i-kit-caution` | Before you change anything (a caution triangle, in cyan, never a status colour) | The adoption kit |
 | `i-rule-free` | Free to use, no permission needed (an open lock) | Reuse rule 1 |
 | `i-rule-credit` | Give credit (quotation marks) | Reuse rule 2, and the reuse section's `h2` |
-| `i-release` | A released version of GEAR (a package) | The adoption page's version line and its `h2` |
+| `i-release` | A released version of GEAR (a package) | The adoption page's version line and its `h2`; the version history row on `/about` |
+| `i-ab-check` | Check GEAR's work: a published reference page (a magnifier with a tick) | `/about`, "What GEAR is" |
+| `i-ab-send` | Something this site sends, and what is in it (a paper plane) | `/about`, privacy |
+| `i-ab-language` | Language access (a globe) | `/about`, rights |
+| `i-ab-access` | Accessibility (a figure with open arms) | `/about`, rights |
+| `i-ab-maker` | Who makes GEAR (a heart: a labor of love) | `/about`, the as-is notice |
+| `i-ab-about` | The About page itself (an i in a circle), where another page points at it | `/adopt`, "Check GEAR's work" |
 
 **One mark, at one size (v0.81.1), and now on one button (v0.82.0).** The
 control used to draw a bare wire letter A on each of three radio options at 11,
@@ -337,7 +339,7 @@ being a one-line change.
 | `.dval` | A value the person GAVE rather than a determination GEAR reached, where that value was a yes or a no (v0.81.0) |
 | `.door__t` | The title of one of the home page's four doors, naming who the door is for (v0.104.0) |
 | `.way__t` | The title of one way to use GEAR on the adoption page (v0.104.0) |
-| `.irow` | One labelled row in a list on the adoption page: a fact about a way, a kit item, a reuse rule, the version line (v0.104.0) |
+| `.irow` | One labelled row in a list on the adoption page (a fact about a way, a kit item, a reuse rule, the version line; v0.104.0) or on `/about` (a reference page, a thing sent, a right, a license, a part of the as-is notice; v0.105.0) |
 | `.tabh` | A heading cell of the adoption page's comparison table: a column head, or a row's way (v0.104.0) |
 
 **Four places that were considered and left alone**, because the point of a
@@ -394,7 +396,7 @@ older than this document.
 Document collected or still needed, an intervention this community does or
 does not offer, an answer confirmed from a record or not yet confirmed, a
 question answered or skipped, flag states. Red, amber, green and cyan, exactly
-as the four status words on `/governance` define them. This is where a tick
+as the four status words of the colour contract (section 4c) define them. This is where a tick
 and a cross legitimately live, because a document really can be missing.
 
 **d. THE PERSON'S OWN ANSWERS GET A NEUTRAL GLYPH PAIR, NEVER A VALENCED
@@ -728,207 +730,14 @@ needed, then the drawers holding the why.
 
 ---
 
-## 5b. The register has two views, and they do not look alike (v0.87.0)
+## 5b, 5c, 5e, 5f. The register's card grammar (removed in v0.105.0)
 
-**The one line.** `/register` is a queue of what still needs a reader and a
-folded record of what has been decided; `/register?id=N` is one proposal, with
-the page introduction hidden, the proposal's own title as the page's `h1`,
-focus moved onto it, and a way back above it, because a reader who clicks into
-one item and is handed the whole page again from the top has not been taken
-anywhere they can see.
-
-What that costs and what it buys, stated rather than discovered later:
-
-- **A decided proposal leaves the queue.** Adopted and not adopted are both
-  decisions; either way the item stops being something a reader can help with,
-  so it moves to a separate folded list that names the decision, the date and
-  the release that carried it. The permalink still resolves and still says
-  what was decided. The queue is what is waiting on you, and nothing else.
-- **The folded list opens itself when the queue is empty.** A page whose only
-  content is folded away reads as a broken page, and today the queue IS empty.
-  With something open above it, the record folds shut so the open work is the
-  loud thing.
-- **An offer, not a count.** The control on a card reads "Be the first to
-  comment" or "Read the 2 comments and add yours". This is section 4d's rule
-  applied to a link: name the action and the object, and keep the count inside
-  the sentence. "0 comments" was a number standing where an invitation
-  belonged.
-- **One item has no plain-words box, and that is deliberate.** The box belongs
-  to the page introduction, which describes the LIST; carrying it onto a
-  single record would put a summary of the wrong thing above that record. The
-  record is already written in the register's plain voice and is held at tier
-  2 by `readability.test.ts` like the rest of the page. This is the one
-  documented exception to section 3.
-
-### 5e. The register card is written for a tired reader (v0.94.0, extended v0.94.1)
-
-> "I feel like the register is too wordy. Think about a tired, burnt out
-> social worker that reads a 6th grade level and needs to easily process
-> things. That's what the register should think about. Not necessarily
-> someone with a masters that can easily digest and figure this out."
-
-**The reader this page is designed for** is frontline, at the end of a shift,
-on a phone, with two minutes and one opinion. Everything a reviewer with an
-afternoon also wants stays available, behind one tap, never in her way.
-
-**The card grammar, top to bottom, and there is nothing else on the front of
-a card.**
-
-1. The label row: the status chip and the scope label, in the plain words they
-   already use ("For every GEAR community", "For Example Community CoC only").
-2. **The question in plain words**, as the card's heading, from
-   `register_items.plain_title`.
-3. **One sentence** saying this was decided once and is open again, if it was.
-4. **"What happened"** (v0.94.1), from `plain_context`. The situation in at
-   most 35 words: a person and a moment, who ran into this question and what
-   went wrong for them.
-5. **"Now it says"** and, when the proposal named replacement words, **"It
-   would say"**, the two quotations stacked and labelled.
-6. **One reason to say yes** and **one reason to say no**, from
-   `plain_for` and `plain_against`. Labelled as ONE reason each, never as a
-   summary of the case: a reader is owed the knowledge that she is looking at
-   a sample of an argument.
-7. **"Your vote"** (v0.94.1), from `plain_vote`. One line, at most 20 words,
-   saying what a yes and a no do TO THIS QUESTION. Never generic: "Yes means
-   we add an answer for this. No means the question stays as it is." is the
-   form; "yes means you agree" is a label pretending to be an explanation.
-8. The two buttons, unchanged: **Adopt this change** / **Do not adopt this
-   change**.
-9. The comment control, unchanged (section 5b, an offer and not a count).
-
-Then one `<details>`, below the buttons, carrying the whole of everything
-else: the proposal in full, the prior ruling in full, the verdict, the change
-control class, the two full lists, the note, the class note, and the filing
-key of the question. Its label is **Show the whole argument** / **Hide the
-whole argument**, which is section 4d's pattern with no exception.
-
-**The 2026-08-05 ruling that the assessment panel is open everywhere is
-narrowed rather than reversed.** Its reason ("hiding the reasoning behind a
-click asks people to opt in to the argument before they can judge it") is why
-the panel is **open on `?id=N`**, where a reader has already chosen this one
-proposal. It is **closed in the queue**, where she is not judging one argument
-but deciding which of four things to spend two minutes on, and four open
-panels is what stopped her deciding at all.
-
-**The machine key is not on the card front.** `item_ref` is the name of a row
-in an instrument file. It is in the drawer, for the person who came to look it
-up.
-
-**Why 4 and 7 exist, and what they were not allowed to be (v0.94.1).**
-
-> "I like how simple the language is, but maybe a little more context to help
-> the person know what to do or what they are trying to decide...without being
-> more complex."
-
-The v0.94.0 card was readable and still asked a reader to vote on a question
-with no situation behind it and no consequence attached to it. She met a
-question and two reasons; she never learned who tripped over this or what a
-yes would do, unless she opened the whole argument, which is the thing the
-card exists to let her skip. So two sentences, and the second clause of the
-ruling ("without being more complex") is what they are NOT: no third
-disclosure, no tooltip, no new container type. Both are plain paragraphs
-wearing the label style the wording pair already uses, so the card front has
-one label voice and two more shapes were not invented to carry two sentences.
-
-**Word budgets are part of the design, not a style note.** 35 words for what
-happened, 20 for the vote line. Grade 6 alone does not hold the line the
-ruling drew: sixty words of short sentences passes every readability gate in
-this repo and is still a paragraph on a card rebuilt to stop being
-paragraphs. Both budgets are checked by `readability.test.ts` against the
-fixture, beside the grade.
-
-**"Your vote" is last before the buttons, and "What happened" is first after
-the title.** The situation comes before the wording because a quotation only
-means something once you know who tripped over it. The consequence comes
-after the two reasons because the sentence saying what a yes does should be
-the sentence a reader finishes on before she presses one.
-
-**One proposal's own page shows "What happened" and not "Your vote", whether
-it is decided or not.** The situation stays true of a settled proposal and is
-part of the record; a sentence explaining a vote nobody can cast is a control
-that does nothing, written out as prose.
-
-**The numbers this was measured against**, at 390px, cold, on the live pages
-before and the same pages after: words in `<main>` before the first vote
-button **977 to 144**; that button **4,635px down to 1,095px** on the public host and 4,746px to 1,205px on a scenario-testing community build, which carries a 111px band above everything; one card's visible words **616 to
-87**. The static text in `<main>` was 578 words (146 above the list, 432
-below it) and is 55 above the list with 240 folded below it.
-
-**What v0.94.1 cost, measured the same way, at 390px on the public and community builds.** Words
-in `<main>` before the first vote button **144 to 192**; the first vote button
-**1,095px to 1,290px** on the public host and **1,205px to 1,400px** on the community build; the top card's visible words **88 to 136**. That is 48 words and
-195 pixels bought with the two sentences, against the 833 words and 3,540
-pixels v0.94.0 returned. The card still runs from its own top edge to the
-bottom of its buttons in **680px**, inside one 390x844 screen, which is the
-budget rule: the two sentences are allowed to push the page, never to push
-the buttons off the card's own screen.
-
-*Held by:* `packages/test-scenarios/src/readability.test.ts` (the card grammar
-regions in `register.js` are tier 1, region by region, the four scored plain
-fields are read from `packages/test-scenarios/fixtures/register-plain.json`,
-and the 35/20 word budgets are checked there too),
-`tools/encoding-check.mjs` (the drawer carries the one disclosure pattern). A register service that feeds this page should refuse an open proposal missing any of the five (title, what happened, either reason, or what a vote does), each checked on its own.
-
-### 5f. The register explains itself below the proposals, not above them (v0.94.0)
-
-The page opening is the four things section 2 requires and nothing more, and
-**the plain-words box IS the explanation** rather than a summary of a longer
-one beneath it. It says what a vote is, that no name is needed, and that a
-decided proposal leaves the list. That is what she needs to act.
-
-Everything else (where proposals come from, the five tests, who decides, the
-reopen rule, what is kept about a device, how comments are screened) is one
-folded section headed **How this works**, below the proposals, cut from about
-430 words to 240, at grade 6 or below. A reader who wants it goes looking for
-it; a reader who wants to vote never meets it.
-
-### 5c. A decision can be put back on the floor (v0.88.0)
-
-> "sure, open 2 proposals that we decided, but could use more vetting. Big
-> items, nothing lame."
-
-`reopened` is a third status and not a shade of the other two. Four rules, and
-the first three are what make it a state rather than a relabelling.
-
-- **It behaves as open.** It is in the queue, it is counted in the sentence
-  that says what is waiting on the reader, and the vote and comment endpoints
-  take it. Nothing about being reopened is a smaller kind of open.
-- **It shows the ruling it is asking to be argued with,** above the
-  assessment panel and below the proposal itself. The assessment was written
-  before the decision and reads as an open question, so a reader who meets it
-  first reads the card as undecided and is contradicted at the bottom; the
-  thing under challenge goes first.
-- **Never folded, and short on the card.** The decision and its date are in
-  plain sight in both views. The note itself follows the decided list's own
-  rule (section 5b and `shortDecision()`): whole sentences on the card with a
-  link to the rest, the whole thing on the item's own page. Two of these notes
-  open in the queue put the first vote button 5,265 pixels down a 390px phone,
-  measured, which is a queue nobody reaches. A drawer was the other option and
-  is worse: it would put the ruling under challenge behind a tap while the
-  assessment written before it sat open underneath.
-- **The block is drawn by "in the queue AND carrying a decision",** never by
-  the word `reopened`. A status this file has not been taught still lands in
-  the queue (section 5b) and still shows its note, so the next state invented
-  cannot repeat the defect this rule was written to fix, which was that
-  setting a decided item back to open would have HIDDEN its reasoning.
-- **Its chip is its own third thing.** Its own mark (an arrow turning back,
-  neither of the two circles), its own word ("Reopened for comment"), and
-  amber, which is this site's word for "look here, waiting on something"
-  (section 4c rule c, and the colour vocabulary on `/governance`). It may not
-  borrow the adopted green or the declined grey, and nothing about it may read
-  as good or bad about the idea: the tokens are `--warn-ink` and
-  `--warn-line`, which `tools/contrast-check.mjs` already measures on a card
-  in all four palettes.
-
-The ruling needs somewhere of its own to live, because `status` holds one
-value: a register service that supports this keeps (as `prior_status`)
-`adopted` or `declined` for a reopened row. Without it, reopening an item
-erases which way it went and leaves a date with no decision attached.
-
-*Held by:* `tools/coherence-check.mjs` (the static half of the page),
-`packages/test-scenarios/src/readability.test.ts` (both halves), and
-`tools/encoding-check.mjs` (the decided list is a disclosure and carries the
-one disclosure pattern).
+These four sections described `/register`: its two views, its card written for
+a tired reader, its folded "How this works" section and its reopened state.
+The register was removed from both sites in v0.105.0 (D-178), with its page,
+its scripts, its service and its tests, and `/register` now redirects to
+`/adopt`. The sections are in the git history of this file. 5d below is not
+about the register and stays.
 
 ### 5d. One "are you sure", and its safe half goes first (v0.88.1)
 
@@ -987,10 +796,10 @@ a page.
 | Concept | The sentence | Where |
 |---|---|---|
 | **Beta status** | `<b>Public beta.</b> Offered as is.` | The badge, on all seven readable pages |
-| **Privacy** | Your answers stay on your device. They are never saved and never sent, and closing the page erases them. GEAR sends two bare counts: one that the assessment page was opened, one that it was finished. No answers are in them. Anything you print or save is your own copy and outlives the page. | Landing, governance |
-| **No score** | No vulnerability score, no rank, and no queue position exists anywhere in GEAR. | Landing, governance |
-| **The community decides** | Your community's adopted written standards decide who is prioritized, and in what order. | Landing, governance |
-| **As is** (v0.101.0) | The formal no-warranty paragraph, held by the fragment `is provided "as is", without warranties or conditions of any kind`. | Governance only, `#as-is`. Every page's footer links to it ("Offered as is: read the limits"), and the result page and the downloaded record point at it in one sentence each. Check 14b fails the build if it is copied anywhere else |
+| **Privacy** | Your answers stay on your device. They are never saved and never sent, and closing the page erases them. GEAR sends two bare counts: one that the assessment page was opened, one that it was finished. No answers are in them. Anything you print or save is your own copy and outlives the page. | Landing, About |
+| **No score** | No vulnerability score, no rank, and no queue position exists anywhere in GEAR. | Landing, About |
+| **The community decides** | Your community's adopted written standards decide who is prioritized, and in what order. | Landing, About |
+| **As is** (v0.101.0) | The formal no-warranty paragraph, held by the fragment `is provided "as is", without warranties or conditions of any kind`. | About only, `#as-is` (it was on Governance until v0.105.0). Every page's footer links to it ("Offered as is: read the limits"), and the result page and the downloaded record point at it in one sentence each. Check 14b fails the build if it is copied anywhere else |
 
 Two things this deliberately does **not** claim.
 
@@ -1089,8 +898,8 @@ proxy form opens with "Piense en esa persona." as its own sentence, which is
 how a person asking on someone's behalf would say it.
 
 *Held by:* the human part by this section, by the reader who applies it before
-a change ships, and by the Spanish review at `/revision`, whose reviewers are
-asked how each line sounds. The cheap mechanical part by the out-loud block at
+a change ships (the Spanish review page at `/revision`, which asked reviewers
+how each line sounds, was removed in v0.105.0). The cheap mechanical part by the out-loud block at
 the end of `packages/test-scenarios/src/readability.test.ts`: a denylist of
 the exact constructions the pass removed (English and Spanish, each with its
 reason), a prepositional-chain check, and a front-loaded-question check (more
@@ -1128,8 +937,6 @@ than a page they cannot read at all.
 | `heat.gaitherdyn:textsize` | device | Display only: the text size step, 100, 125 or 150 (v0.80.0). It changes how the page looks and not what it says, and somebody who needed larger text yesterday needs it today. |
 | `heat.gaitherdyn:lang` | **visit** | The words. |
 | `heat.gaitherdyn:easyread` | **visit** | The words: Easy Read wording. |
-| `heat:register:voted` | device | Not words and not a mode. It records that this device already rated a proposal, and surviving the visit is its whole job. |
-| `heat:revision:progress` | device | **The Spanish review page's own progress** (v0.83.0): which parts a reviewer has submitted, their ratings, their proposed rewordings, their free comments and the name they may have typed. Keyed by LINE, never by position (v0.83.1): a line's id comes from the instrument item or the English sentence it belongs to, a part's id is a hash of the lines it holds, and a part reads as submitted when every line in it has been. That is what let the parts be reordered by priority without reading somebody's finished work against parts holding different sentences. |
 
 **When the browser keeps nothing (v0.96.0).** A Safari private window, some
 office browsers and a full disk refuse both shelves: reading throws, or every
@@ -1137,9 +944,7 @@ write does. Every choice above still works for as long as the page is open,
 through one memory copy in `theme-init.js` (`window.__heatStore`) that holds
 only what the browser refused to keep; a write the shelf accepts goes to the
 shelf alone, so two tabs still read the same value. Nothing on the screen
-mentions storage, because the reader has nothing to do about it, with one
-exception: the Spanish review page no longer says it is saving progress it
-cannot save, and says instead to send each part before closing the page.
+mentions storage, because the reader has nothing to do about it.
 `assurance/resilience.mjs` runs every page and the whole assessment with both
 kinds of refusal on every build.
 
@@ -1151,48 +956,10 @@ the "include the staff fields on paper and in the download" tick (in-memory,
 default off, reset by Start over); and assessment answers and progress, which
 are never stored anywhere at all.
 
-**The Spanish review page is the one place that keeps work, and it is not an
-exception to the rule above so much as a different subject.** `/revision` is a
-reviewer's tool on a reviewer's own phone: a fluent Spanish speaker sent a link, working through 48 short parts over several sittings, rating sentences
-against their English originals. The alternative to keeping their place on
-their device is an account, which the page avoids on purpose. So the whole
-of their working state lives in one `localStorage` key, and the page says so on
-its face, in Spanish, before they start: what is stored, where, what it is used
-for, and that clearing the browser clears it.
-
-Three things this deliberately does not touch, so that a later reader does not
-take it for a crack in the rule it sits beside.
-
-- **It is not the assessment.** Nothing about a person being assessed is stored
-  anywhere, ever, and `assurance/telemetry-off.mjs` still walks a whole
-  assessment with every request intercepted on every build.
-- **It is not a preference.** It is work in progress, which is a third category
-  the table above did not have, and it is on the device shelf because a person
-  who stops halfway through part 12 on the bus has to find part 12 that
-  evening.
-- **It holds no personal data it was not handed.** There is no email field on
-  the page. The name is optional, it is the reviewer's own to type, and it is
-  never published anywhere.
-
-**The old language key is deleted on every load.** Until v0.79.0 the language
-lived on the device, and the header's ES link, which is a *navigation link*,
-wrote it as it was followed. One click set a permanent language, and every
-later visit to a clean `/assessment` opened entirely in Spanish with nothing on
-the screen to explain why. The owner hit it and read the site as broken. The
-migration in `apps/web/theme-init.js` is therefore unconditional and never
-reads the value first: a read-then-migrate would carry the stale `"es"` onto
-the new shelf and the same people would still land in Spanish.
-
-**And a URL may only set the language of the page that has that language.**
-`?lang=es` is honoured on `/assessment` and nowhere else, because that is the
-one route whose sentences exist in Spanish.
-
-*Held by:* `packages/test-scenarios/src/prefs-language.test.ts` (which runs
-`prefs.js` and `theme-init.js` against stores it can inspect) and
-`assurance/language-switch.mjs` (the same walk in a real browser, on both
-builds).
-
----
+**The Spanish review page kept a reviewer's work on the device** from v0.83.0
+until the page was removed in v0.105.0 (D-178). Its key, and the register's
+record of which proposals a device rated, are cleared once by `prefs.js` on the
+next visit, so neither stays on a shared computer.
 
 ## 8. Never trap a reader in a language they cannot read
 
@@ -1235,7 +1002,8 @@ English-escape block in `packages/test-scenarios/src/i18n.test.ts`.
 - **The out-loud test** sits above the tiers and is section 6b here; its
   mechanical half is the out-loud block in `readability.test.ts`.
 - **Colour vocabulary, and the five words that stay separate.**
-  `/governance`, and `statusColors.test.ts`.
+  Section 4c here, and `statusColors.test.ts`. (They were also stated on
+  `/governance` until v0.105.0; the About page does not repeat them.)
 - **One alignment flow per container, one rail per page.**
   `tools/alignment-audit.mjs`.
 - **The page shell is byte-identical everywhere.**

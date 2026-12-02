@@ -90,7 +90,7 @@ testable and must be tested before `production` status:
 - **Never edit an item in place.** Wording changes create a new item version;
   every payload already records instrument + rules versions, so results remain
   reconstructable forever.
-- **Public change log** (site /changelog): every change with reason and
+- **Public change log** (the release notes, https://github.com/GaitherStephens/gear/releases; the site's /changelog page until v0.105.0): every change with reason and
   evidence, mistakes included.
 
 ## 7. Regression and edge sweeps (automated, every commit)

@@ -269,8 +269,8 @@ export async function runSemantics(browser, BASE, record) {
     const titles = new Map();
     const ROUTES = [
       ["home", "/"], ["assessment", "/assessment"], ["questions", "/questions"],
-      ["evidence", "/evidence"], ["governance", "/governance"], ["changelog", "/changelog"],
-      ["register", "/register"], ["crosswalk", "/crosswalk"], ["revision", "/revision"],
+      ["evidence", "/evidence"], ["about", "/about"], ["adopt", "/adopt"],
+      ["crosswalk", "/crosswalk"], ["study", "/study"], ["hmis", "/hmis"],
       ["sample-chronic", "/assessment#sample=chronic"], ["sample-family", "/assessment#sample=family"],
       ["sample-youth", "/assessment#sample=youth"], ["sample-veteran", "/assessment#sample=veteran"]
     ];
@@ -493,7 +493,7 @@ export async function runSemantics(browser, BASE, record) {
     /* ---- the glossary panel's source link ----------------------------- */
     /* The panel is appended to the end of <body> so it can be positioned
        anywhere, which is exactly what put its link outside the tab order. */
-    await page.goto(BASE + "/governance", { waitUntil: "domcontentloaded", timeout: 30000 });
+    await page.goto(BASE + "/about", { waitUntil: "domcontentloaded", timeout: 30000 });
     await page.waitForTimeout(1200);
     const term = await page.$("button.gloss[data-src]");
     if (!term) record("sr-no-sourced-term", lang + ":glossary", "no glossary term with a source link was found to test");
@@ -525,7 +525,7 @@ export async function runSemantics(browser, BASE, record) {
        page of false positives the first time this was written, which is worth
        recording because the failure looked exactly like a real one. */
     await page.emulateMedia({ reducedMotion: "reduce" });
-    for (const [id, url] of [["home", "/"], ["assessment", "/assessment"], ["governance", "/governance"], ["register", "/register"], ["questions", "/questions"]]) {
+    for (const [id, url] of [["home", "/"], ["assessment", "/assessment"], ["about", "/about"], ["adopt", "/adopt"], ["questions", "/questions"]]) {
       await page.goto(BASE + url, { waitUntil: "domcontentloaded", timeout: 30000 });
       await page.waitForTimeout(1200);
       const hidden = await page.evaluate(() => {
@@ -576,7 +576,7 @@ export async function runSemantics(browser, BASE, record) {
     const SPACING = `* { line-height: 1.5 !important; letter-spacing: 0.12em !important;
         word-spacing: 0.16em !important; }
        p, li, dd, dt { margin-bottom: 2em !important; }`;
-    for (const [id, url] of [["home", "/"], ["assessment", "/assessment"], ["questions", "/questions"], ["governance", "/governance"]]) {
+    for (const [id, url] of [["home", "/"], ["assessment", "/assessment"], ["questions", "/questions"], ["about", "/about"]]) {
       await page.goto(BASE + url, { waitUntil: "domcontentloaded", timeout: 30000 });
       await page.waitForTimeout(900);
       await page.addStyleTag({ content: SPACING });
@@ -604,7 +604,7 @@ export async function runSemantics(browser, BASE, record) {
        different reasons: reflow fails on a box that will not shrink, resize
        fails on a box with a fixed height. */
     await page.evaluate(() => { document.documentElement.style.fontSize = "32px"; });
-    for (const [id, url] of [["home", "/"], ["assessment", "/assessment"], ["questions", "/questions"], ["register", "/register"]]) {
+    for (const [id, url] of [["home", "/"], ["assessment", "/assessment"], ["questions", "/questions"], ["adopt", "/adopt"]]) {
       await page.goto(BASE + url, { waitUntil: "domcontentloaded", timeout: 30000 });
       await page.evaluate(() => { document.documentElement.style.fontSize = "32px"; });
       await page.waitForTimeout(900);

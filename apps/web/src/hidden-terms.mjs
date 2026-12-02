@@ -11,7 +11,7 @@
    time, every SENTENCE that contains one.
 
    The rules, all of them here and nowhere else, because the question screen
-   (apps/web/src/app.ts), the questions page and /revision
+   (apps/web/src/app.ts) and the questions page (and /revision until v0.105.0)
    (tools/build-deployment.mjs) must drop exactly the same sentences:
 
      - Whole sentences only, never part of one. A block is split into lines on

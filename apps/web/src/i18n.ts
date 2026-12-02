@@ -40,7 +40,7 @@
    Spanish covers the assessment and the participant page; the case manager's
    half of the results page, the governance pages and the Evidence Register
    stay English, and the app says so on screen rather than leaving a reader to
-   discover it. See the language-access note in governance.html.
+   discover it. See the language-access line in about.html.
 --------------------------------------------------------------------------- */
 import esJson from "./ui.es.json";
 

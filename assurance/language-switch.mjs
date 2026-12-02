@@ -81,19 +81,15 @@ const PORT = Number(process.env.LANG_PORT || 8903);
 /** The heading the assessment intro draws first, in each language. */
 const INTRO = { en: "Before you start", es: "Antes de empezar" };
 /** Every route whose LANGUAGE CONTROL points at the assessment rather than at
-    itself. Six of the eight have no Spanish at all. /revision is the exception
-    that proves the rule and is here on purpose: its own prose is Spanish, but
-    the thing it reviews is the assessment's Spanish, so the control still has
-    exactly one honest destination and the ES link still goes there. A control
-    that offered to "switch" a bilingual comparison page into one language
-    would be offering to remove half of what the page is for. */
-const REFERENCE = ["/", "/governance", "/questions", "/evidence", "/register", "/crosswalk",
-  "/changelog", "/revision", "/study", "/hmis", "/adopt"];
+    itself. None of them has Spanish of its own. (/revision, a bilingual
+    review page, was the one exception until it was removed in v0.105.0.) */
+const REFERENCE = ["/", "/about", "/questions", "/evidence", "/crosswalk",
+  "/study", "/hmis", "/adopt"];
 
 const MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css",
   ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".json": "application/json" };
 
-/* Cloudflare Pages serves /governance from governance.html. This resolves the
+/* Cloudflare Pages serves /about from about.html. This resolves the
    same way or the gate measures a 404 and calls the site honest. */
 function serve(root, port) {
   const server = createServer((req, res) => {
@@ -555,7 +551,7 @@ const browser = await chromium.launch();
   }
 
   /* And the reference pages of that build behave like every other build. */
-  for (const route of ["/", "/governance"]) {
+  for (const route of ["/", "/about"]) {
     const p = await context.newPage();
     await p.addInitScript(RECORDER, "es");
     await p.goto(BASE + route, { waitUntil: "load" });

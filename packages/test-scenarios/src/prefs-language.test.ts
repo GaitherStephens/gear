@@ -33,8 +33,8 @@ const SIZE_KEY = "heat.gaitherdyn:textsize";
    constant cannot drift away from the markup. */
 const SHIPPED_SIZE_NAME =
   "Text size: 100 percent. Activate for 125 percent. Three steps: 100, 125, 150, then back to 100.";
-const PAGES = ["index.html", "assessment.html", "governance.html", "changelog.html",
-  "questions.html", "evidence.html", "register.html", "crosswalk.html", "revision.html"];
+const PAGES = ["index.html", "assessment.html", "about.html", "adopt.html",
+    "questions.html", "evidence.html", "crosswalk.html", "study.html", "hmis.html"];
 
 /* --------------------------------------------------------------------------
    A DOM the size of the job. Not a browser and not pretending to be one: it
@@ -393,8 +393,8 @@ describe("the language control fixture matches the shipped pages", () => {
    NEVER A DEAD CHOICE.
 -------------------------------------------------------------------------- */
 describe("a page with no Spanish never offers Spanish", () => {
-  const REFERENCE = ["/", "/governance", "/questions", "/evidence", "/register", "/crosswalk",
-    "/changelog", "/revision"];
+  const REFERENCE = ["/", "/about", "/questions", "/evidence", "/crosswalk",
+    "/adopt", "/study", "/hmis"];
 
   it("the ES option is not rendered on any page without Spanish content", () => {
     for (const path of REFERENCE) {
@@ -424,7 +424,7 @@ describe("a page with no Spanish never offers Spanish", () => {
   });
 
   it("it carries the same mark as the option it replaced, the word ES, and an arrow", () => {
-    const link = runPrefs({ path: "/governance" }).note()!;
+    const link = runPrefs({ path: "/about" }).note()!;
     const kinds = link.childNodes.map((n: El) => n.tagName);
     expect(kinds).toEqual(["SVG", "SPAN", "SPAN"]);
     expect(link.childNodes[0].className).toBe("picon");
@@ -434,7 +434,7 @@ describe("a page with no Spanish never offers Spanish", () => {
   });
 
   it("English is what shows as chosen, and the stored preference is left alone", () => {
-    const run = runPrefs({ path: "/governance", stored: { [LANG_KEY]: "es" } });
+    const run = runPrefs({ path: "/about", stored: { [LANG_KEY]: "es" } });
     expect(run.langInputs().map((i: El) => [i.value, i.checked])).toEqual([["en", true]]);
     // The reader has not unchosen Spanish by opening a reference page.
     expect(run.store[LANG_KEY]).toBe("es");
@@ -458,7 +458,7 @@ describe("a page with no Spanish never offers Spanish", () => {
   it("no click listener is attached to the pointer at all", () => {
     /* Asserted on the ELEMENT rather than on the source, so a handler added
        back under another name is caught too. */
-    const link = runPrefs({ path: "/governance" }).note()!;
+    const link = runPrefs({ path: "/about" }).note()!;
     expect(Object.keys(link.listeners)).toEqual([]);
   });
 

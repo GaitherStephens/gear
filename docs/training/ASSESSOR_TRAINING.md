@@ -1245,9 +1245,9 @@ most valuable thing this document can tell you.
 |---|---|
 | Question wording, help text, who is asked and why | https://housingtriage.org/questions |
 | Why each question exists, and what was rejected | https://housingtriage.org/evidence |
-| Color contract, five words, rights, privacy, accessibility | https://housingtriage.org/governance |
+| Rights, privacy, accessibility, the limits | https://housingtriage.org/about |
 | HUD requirement crosswalk | https://housingtriage.org/crosswalk |
-| What changed and when, including mistakes | https://housingtriage.org/changelog |
+| What changed and when, including mistakes | https://github.com/GaitherStephens/gear/releases |
 | The chronic homelessness rules in plain language | `docs/CHRONICITY_RULES.md` |
 | The support-need rules, with evidence tiers | `docs/SUPPORT_NEED_RULES.md` |
 | What GEAR measures, and the policy boundary | `docs/CONSTRUCT_MAP.md` |

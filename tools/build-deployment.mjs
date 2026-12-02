@@ -42,7 +42,6 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { uicon } from "./sprite.mjs";
-import { UI_KEYS, UI_KEY_OFFSETS, UI_SOURCE } from "./build-i18n.mjs";
 import { dropHiddenSentences, dropHiddenSentencesHtml, resolveHiddenTerms } from "../apps/web/src/hidden-terms.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -281,8 +280,9 @@ export function hideQuestionOptions(html, local, where = "questions.html") {
    `hiddenTerms` names a term this community does not use ("safe haven"), and
    apps/web/src/hidden-terms.mjs drops every sentence of help that names it.
    The question screen does that at render time; this builder does it to the
-   two generated pages that print the instrument's help, /questions and
-   /revision, with the same function, so all three drop the same sentences.
+   generated page that prints the instrument's help, /questions, with the
+   same function, so both drop the same sentences. (/revision did the same
+   until it was removed in v0.105.0.)
 
    Refused at build time: a term apps/web/src/hideable-terms.json does not
    have, a term listed twice, and a term none of whose forms occurs anywhere in
@@ -290,8 +290,8 @@ export function hideQuestionOptions(html, local, where = "questions.html") {
    Every continuation sentence in the table has to occur too.
 
    Exempt, and asserted to be the ONLY thing left: the line that says what to
-   pick instead ("Not shown in this community..." on /questions, and the two
-   hiddenOptionGuidance() lines on /revision). Each page is checked after the
+   pick instead ("Not shown in this community..." on /questions). The page
+   is checked after the
    transform, and a hidden term anywhere else in it stops the build.
 --------------------------------------------------------------------------- */
 const INSTRUMENT_ES = JSON.parse(fs.readFileSync(path.join(ROOT, "instruments", "core", "0.1.0-pilot", "core.es.json"), "utf8"));
@@ -341,18 +341,6 @@ export function checkHiddenTerms(list, where = "local-config.json", table = HIDE
   return { resolved, dropped: { en: count(en), es: count(es) } };
 }
 
-/** The lines hiddenOptionGuidance() draws, which name the hidden place on
-    purpose. Read off app.ts the way build-spanish-review.mjs reads every UI
-    sentence, so renaming the function fails here rather than unexempting it. */
-function guidanceKeys() {
-  const start = UI_SOURCE.indexOf("function hiddenOptionGuidance(");
-  if (start < 0) throw new Error("build-deployment: hiddenOptionGuidance() not found in app.ts");
-  const end = UI_SOURCE.indexOf("\n}\n", start);
-  const keys = UI_KEYS.filter((k) => { const o = UI_KEY_OFFSETS.get(k); return o !== undefined && o > start && o < end; });
-  if (keys.length === 0) throw new Error("build-deployment: hiddenOptionGuidance() holds no UI sentence");
-  return keys;
-}
-
 const NOT_SHOWN = "Not shown in this community: ";
 
 /** /questions without the sentences this deployment leaves out. Every <p> on
@@ -377,59 +365,6 @@ export function hideQuestionTerms(html, local, where = "questions.html") {
       JSON.stringify(left.slice(0, 3)));
   }
   return { html, dropped };
-}
-
-/** /revision without the sentences this deployment leaves out, so reviewers
-    rate what this community sees. A line left with no English or no Spanish
-    is a line this community never shows and goes whole; the two guidance
-    lines stay. The line count printed on the page follows. */
-export function hideRevisionTerms(html, local, where = "revision.html") {
-  const { resolved } = checkHiddenTerms(local.hiddenTerms);
-  if (!resolved.matcher) return { html, dropped: 0, linesRemoved: 0 };
-  const open = '<script id="revision-chunks" type="application/json">';
-  const i = html.indexOf(open);
-  const j = i < 0 ? -1 : html.indexOf("</script>", i);
-  if (i < 0 || j < 0) throw new Error(`build-deployment: revision-chunks data missing in ${where}`);
-  const data = JSON.parse(html.slice(i + open.length, j));
-  const exempt = new Set(guidanceKeys());
-  let dropped = 0;
-  let linesRemoved = 0;
-  for (const chunk of data.chunks) {
-    chunk.l = chunk.l.filter((line) => {
-      if (exempt.has(line.en)) return true;
-      for (const k of ["en", "es", "ee", "en2"]) {
-        if (typeof line[k] !== "string") continue;
-        const r = dropHiddenSentences(line[k], resolved);
-        dropped += r.dropped;
-        line[k] = r.text;
-      }
-      if (line.ee === "" || line.en2 === "") { delete line.ee; delete line.en2; }
-      if (line.en === "" || line.es === "") { linesRemoved++; return false; }
-      return true;
-    });
-  }
-  data.chunks = data.chunks.filter((c) => c.l.length > 0);
-  const before = data.totalLines;
-  data.totalLines = data.chunks.reduce((n, c) => n + c.l.length, 0);
-  const json = JSON.stringify(data).replace(/</g, "\\u003c");
-  html = html.slice(0, i + open.length) + json + html.slice(j);
-  if (before !== data.totalLines) {
-    const said = `, ${before} lines, `;
-    if (!html.includes(said)) throw new Error(`build-deployment: the line count "${said.trim()}" not found in ${where}`);
-    html = html.replace(said, `, ${data.totalLines} lines, `);
-  }
-  /* Nothing but the guidance lines may still name the term. */
-  const check = JSON.parse(html.slice(i + open.length, html.indexOf("</script>", i)));
-  const leftover = [];
-  for (const c of check.chunks) for (const l of c.l) {
-    if (exempt.has(l.en)) continue;
-    for (const k of ["en", "es", "ee", "en2"]) if (typeof l[k] === "string" && resolved.matcher.test(l[k])) leftover.push(l.id);
-  }
-  const outside = html.slice(0, i) + html.slice(html.indexOf("</script>", i));
-  if (leftover.length || resolved.matcher.test(outside)) {
-    throw new Error(`build-deployment: ${where} still names a hidden term outside the guidance lines: ${leftover.join(", ") || "page text"}`);
-  }
-  return { html, dropped, linesRemoved };
 }
 
 /** What this deployment is missing before a real household should meet it. */
@@ -571,11 +506,11 @@ export function renderCommunitySettings(local, dep) {
   const rows = [];
   rows.push(`<li><b>Community.</b> ${esc(local.cocName)}</li>`);
   rows.push(`<li><b>Configuration version.</b> ${esc(local.localConfigVersion)}</li>`);
-  rows.push(`<li><b>Languages the assessment is offered in.</b> ${esc(langs)}. Every page on this site keeps every language it has.</li>`);
+  rows.push(`<li><b>Languages the assessment is offered in.</b> ${esc(langs)}.</li>`);
   rows.push(`<li><b>Answering on someone else's behalf.</b> ${
     local.proxyMode === "preparation"
-      ? "Offered, and it concludes nothing. A session where the person is not there collects, lists the documentation the file will need, and names what is still open."
-      : "Not offered here. The intro screen shows two ways to answer instead of three, with one line saying why."}</li>`);
+      ? "Offered. A session without the person decides nothing; it lists the documents a file will need."
+      : "Not offered here."}</li>`);
   /* CLOUDFLARE REWRITES A PLAIN EMAIL ADDRESS IN SERVED HTML (found 2026-09-21
      by checking every internal link on both live deployments). Email Address
      Obfuscation is on for this zone, so the appeals contact on the pilot
@@ -595,12 +530,12 @@ export function renderCommunitySettings(local, dep) {
       ? esc(local.writtenStandards.title) +
         (local.writtenStandards.adoptedDate ? `, adopted ${esc(local.writtenStandards.adoptedDate)}` : "") +
         (local.writtenStandards.url ? `, published at ${esc(local.writtenStandards.url)}` : "")
-      : "Not named in this configuration yet. GEAR does not host or read a community's written standards; it records enough to find them."}</li>`);
+      : "Not named in this configuration yet."}</li>`);
   rows.push(`<li><b>Scenario testing.</b> ${
     dep?.deployment === undefined
       ? "Not a community deployment. This is the public beta anyone can open, and it is not any community's coordinated entry assessment of record."
       : dep.scenarioTesting === true
-        ? "Yes. This build is for walking made-up households through the tool. It is not ready for real households."
+        ? "Yes. This build is for practice with made-up households, not for real households yet."
         : "No. This build is configured for real households."}</li>`);
 
   const offered = [];
@@ -610,7 +545,7 @@ export function renderCommunitySettings(local, dep) {
     const name = cfg?.localName ? esc(cfg.localName) : esc(INTERVENTION_LABELS[type]);
     const note = cfg?.localNote ? ` ${esc(cfg.localNote)}` : "";
     if (cfg && cfg.offered === false) {
-      notOffered.push(`<li class="cset">${uicon("st-not-offered")}<b>${name}.</b> Not offered here, so GEAR never lists it as something to discuss. Every result that would have named it records instead that it is not offered in this community, per this configuration.${note}</li>`);
+      notOffered.push(`<li class="cset">${uicon("st-not-offered")}<b>${name}.</b> Not offered here, so GEAR never lists it; the reasoning trace says so instead.${note}</li>`);
     } else {
       offered.push(`<li class="cset">${uicon("st-offered")}<b>${name}.</b> Offered.${note}</li>`);
     }
@@ -619,15 +554,13 @@ export function renderCommunitySettings(local, dep) {
   const hiddenRows = checkHiddenOptions(local.hiddenOptions).map(({ item, option, twin }) =>
     `<li class="cset">${uicon("st-not-offered")}<b>${esc(item.wording)}</b> ` +
     `The answer “${esc(option.label)}” is not shown here. ` +
-    `Someone who stayed in one somewhere else is recorded as “${esc(twin.label)}”, which every GEAR rule and HUD count the same way. ` +
-    "Every result that reached this question notes in its reasoning trace that the choice was hidden in this community, per this configuration.</li>");
+    `Someone who stayed in one somewhere else is recorded as “${esc(twin.label)}”, which every GEAR rule and HUD count the same way.</li>`);
 
   const hiddenTermList = checkHiddenTerms(local.hiddenTerms).resolved.terms;
   if (hiddenTermList.length > 0) {
     hiddenRows.push(`<li class="cset">${uicon("st-not-offered")}<b>Help text.</b> ` +
       `Every sentence of help that names ${hiddenTermList.map((t) => `“${esc(t)}”`).join(", ")} is left out here, ` +
-      "in English, in Spanish and in simpler words, and so is the matching line on the questions page. " +
-      "No rule changes: the help that stays still says everything the question needs.</li>");
+      "in every language and on the questions page. No rule changes.</li>");
   }
 
   return [
@@ -636,15 +569,15 @@ export function renderCommunitySettings(local, dep) {
     `      <h2>${SETTINGS_H2_ICON}This community's settings</h2>`,
     '      <aside class="plain" lang="en" role="note" aria-label="In plain words">',
     `        <p class="plain__label">${SETTINGS_PLAIN_ICON}In plain words</p>`,
-    "        <p>This is how GEAR is set up here. Anyone can read it. Only the person who looks after GEAR can change it. Any change shows up on this page.</p>",
+    "        <p>This is how GEAR is set up for this community. Anyone can read it. A change to it shows up here.</p>",
     "      </aside>",
-    "      <p class=\"help\">GEAR is a static tool. There is no admin screen and no hidden switch: a community's settings live in one configuration file that ships with the build, they are changed by the maintainer under the same review as any other change, and they are printed here so the community and the people it assesses can both see what is on and what is off.</p>",
+    "      <p class=\"help\">These settings come from one configuration file that ships with this build. There is no admin screen and no hidden switch.</p>",
     `      <ul class="plist">${rows.join("")}</ul>`,
     "      <h3>Interventions GEAR may name here</h3>",
-    "      <p class=\"help\">These are the kinds of housing GEAR can raise under Interventions to discuss. A type that is not offered here is left off that list and named in the reasoning trace instead, so the record still says what the fitting option would have been. GEAR holds no bed count and never claims a place is open tonight.</p>",
+    "      <p class=\"help\">The kinds of housing GEAR can raise to discuss here. GEAR holds no bed count and never claims a place is open tonight.</p>",
     `      <ul class="plist">${offered.concat(notOffered).join("")}</ul>`,
     "      <h3>Answer choices hidden here</h3>",
-    "      <p class=\"help\">A community can hide an answer for a kind of place it does not have. Only an answer GEAR treats exactly like another one can be hidden, so no result changes. The question, every rule and the HUD record are the same as everywhere else, and the public site still shows every answer, because a person can have stayed in such a place somewhere else.</p>",
+    "      <p class=\"help\">A community can hide an answer for a kind of place it does not have, only where GEAR counts it exactly like another answer, so no result changes.</p>",
     hiddenRows.length > 0
       ? `      <ul class="plist">${hiddenRows.join("")}</ul>`
       : "      <p>None. Every question here shows every answer it has.</p>",
@@ -653,15 +586,19 @@ export function renderCommunitySettings(local, dep) {
   ].join("\n");
 }
 
-/** Replace the marked block in a governance page. Fails loud on a missing
-    marker, exactly like every other anchor in this file. */
-export function replaceCommunitySettings(html, local, dep, where = "governance.html") {
+/** Replace the marked block in the About page. Fails loud on a missing
+    marker, exactly like every other anchor in this file. With local === null
+    the block is emptied: the public site configures no community, so since
+    v0.105.0 (D-178) its About page carries no settings section at all, and
+    only a community build fills one in. */
+export function replaceCommunitySettings(html, local, dep, where = "about.html") {
   const i = html.indexOf(SETTINGS_START);
   const j = html.indexOf(SETTINGS_END);
   if (i < 0 || j < 0 || j < i) {
     throw new Error(`build-deployment: community-settings markers missing in ${where}`);
   }
-  return html.slice(0, i) + renderCommunitySettings(local, dep) + html.slice(j + SETTINGS_END.length);
+  const block = local === null ? `${SETTINGS_START}\n${SETTINGS_END}` : renderCommunitySettings(local, dep);
+  return html.slice(0, i) + block + html.slice(j + SETTINGS_END.length);
 }
 
 // ---------- pure transform (unit-tested in test/build-deployment.test.ts) --
@@ -752,7 +689,7 @@ export function transformPage(html, d, pageFile) {
   // 2d. THE AS-IS NOTICE LINK (v0.101.0), asserted and not touched. A
   //     community deployment is where somebody is most likely to rely on the
   //     tool, so it is the last place the pointer to its limits may go missing.
-  if (!/<p class="asisnote"><a href="\/governance#as-is">/.test(html)) fail("as-is notice link");
+  if (!/<p class="asisnote"><a href="\/about#as-is">/.test(html)) fail("as-is notice link");
 
   // 3. title prefix.
   const titleRe = /<title>([^<]*)<\/title>/;
@@ -762,10 +699,9 @@ export function transformPage(html, d, pageFile) {
   // 4. noindex. assessment.html already carries one on the public site, and two
   //    robots metas in one head is a defect a crawler is entitled to resolve
   //    either way, so the transform adds one only where none exists.
-  //    The test is on the DIRECTIVE and not on one exact string: /revision
-  //    ships "noindex, nofollow", which the old byte-for-byte test did not
-  //    recognise, so the pilot build of that page carried two robots
-  //    metas (found 2026-09-09 by reading the built file). A page that already
+  //    The test is on the DIRECTIVE and not on one exact string: a page may
+  //    say "noindex, nofollow" (the removed /revision did, and its pilot build
+  //    once carried two robots metas, found 2026-09-09). A page that already
   //    says noindex needs nothing added whatever else it says beside it.
   if (d.noindex && !/<meta name="robots"[^>]*content="[^"]*noindex/i.test(html)) {
     const headAnchor = /<meta charset="[^"]+">/;
@@ -840,7 +776,7 @@ if (isMain) {
     `--outfile=${path.join(OUT, "assessment.js")}`,
   ], { cwd: ROOT, stdio: "inherit" });
 
-  const termReport = { questions: 0, revision: 0, revisionLines: 0 };
+  const termReport = { questions: 0 };
   let pages = 0;
   for (const e of fs.readdirSync(OUT)) {
     if (!e.endsWith(".html")) continue;
@@ -854,19 +790,12 @@ if (isMain) {
           configuration. The copied page carries the public site's version of
           it, which would otherwise tell a community that it offers everything
           and answers on nobody's behalf. */
-    if (e === "governance.html") html = replaceCommunitySettings(html, local, dep, e);
+    if (e === "about.html") html = replaceCommunitySettings(html, local, dep, e);
     /* 6. The questions page lists only the answers this deployment draws. */
     if (e === "questions.html") {
       const q = hideQuestionTerms(hideQuestionOptions(html, local, e), local, e);
       html = q.html;
       termReport.questions = q.dropped;
-    }
-    /* 7. So is the Spanish review, so reviewers rate what this community sees. */
-    if (e === "revision.html") {
-      const r = hideRevisionTerms(html, local, e);
-      html = r.html;
-      termReport.revision = r.dropped;
-      termReport.revisionLines = r.linesRemoved;
     }
     // STD-39: the canonical names THIS deployment, never the parent site.
     html = html.replace(/<link rel="canonical" href="https:\/\/housingtriage\.org\//, `<link rel="canonical" href="https://${dep.host}/`);
@@ -912,8 +841,7 @@ if (isMain) {
     `  hidden terms: ${terms.resolved.terms.join(", ") || "none"}` +
     (terms.resolved.terms.length
       ? `; sentences dropped from instrument help: en ${terms.dropped.en}, es ${terms.dropped.es}; ` +
-        `questions page ${termReport.questions}; /revision ${termReport.revision} ` +
-        `(${termReport.revisionLines} lines this community never shows removed)`
+        `questions page ${termReport.questions}`
       : "")
   );
 }

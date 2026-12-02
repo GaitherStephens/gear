@@ -83,7 +83,7 @@ import { join } from "node:path";
 const web = "apps/web";
 /* The two pages that quote history verbatim. Same carve-out, same reason, as
    coherence-check.mjs makes for retired wording. */
-const HISTORY = new Set(["changelog.html", "evidence.html"]);
+const HISTORY = new Set(["evidence.html"]);
 
 /* The instrument JSON is scanned by PATH rather than by file, because half of
    it is live and half of it is history in the same object. An entry's

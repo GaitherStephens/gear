@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://housingtriage.org/</loc></url>
+  <url><loc>https://housingtriage.org/about</loc></url>
   <url><loc>https://housingtriage.org/adopt</loc></url>
-  <url><loc>https://housingtriage.org/changelog</loc></url>
   <url><loc>https://housingtriage.org/crosswalk</loc></url>
   <url><loc>https://housingtriage.org/evidence</loc></url>
-  <url><loc>https://housingtriage.org/governance</loc></url>
   <url><loc>https://housingtriage.org/hmis</loc></url>
   <url><loc>https://housingtriage.org/questions</loc></url>
-  <url><loc>https://housingtriage.org/register</loc></url>
   <url><loc>https://housingtriage.org/study</loc></url>
 </urlset>

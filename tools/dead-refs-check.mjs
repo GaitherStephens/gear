@@ -176,8 +176,8 @@ counts.idRefs = idRefs.size;
 
 // ---------------------------------------------------------------------------
 // 3. Every internal link and asset reference resolves to something we ship.
-//    The routes are extensionless on Cloudflare Pages, so /register means
-//    register.html; /assessment.html means itself.
+//    The routes are extensionless on Cloudflare Pages, so /about means
+//    about.html; /assessment.html means itself.
 // ---------------------------------------------------------------------------
 const shipped = new Set();
 const walk = (dir, prefix = "") => {
@@ -236,28 +236,6 @@ for (const [attr, where] of [...dataRead].sort()) {
 counts.dataRead = dataRead.size;
 
 // ---------------------------------------------------------------------------
-// 5. Two files that must agree about one value.
-//    The register is ONE register for the whole standard: register.html tells
-//    the list which site key to ask for, and register-count.js asks the same
-//    service for the number the homepage prints. They were two literals with
-//    nothing comparing them, and the failure mode is a homepage saying
-//    "12 proposals are open now" above a page listing fourteen.
-// ---------------------------------------------------------------------------
-{
-  const rh = html.get("register.html") ?? "";
-  const rc = scripts.get("register-count.js") ?? "";
-  const onPage = (rh.match(/id="registerRoot"[^>]*data-site="([^"]+)"/) || [])[1];
-  const onHome = (rc.match(/\?site=([A-Za-z0-9.-]+)/) || [])[1];
-  if (!onPage) fail.push("register.html: #registerRoot has lost its data-site");
-  if (!onHome) fail.push("register-count.js: the homepage count asks for no site key");
-  if (onPage && onHome && onPage !== onHome) {
-    fail.push(`the register list asks for "${onPage}" and the homepage count asks for ` +
-      `"${onHome}", so the two numbers are about different registers`);
-  }
-  counts.registerKey = onPage ?? "?";
-}
-
-// ---------------------------------------------------------------------------
 // The gate dies by matching nothing, so say what it matched.
 // ---------------------------------------------------------------------------
 if (classUses.size < 150 || idRefs.size < 10 || linkRefs.size < 20) {
@@ -278,5 +256,4 @@ console.log(
   `against ${counts.cssClasses} stylesheet classes, script selectors and build tools; ` +
   `${counts.idRefs} id reference(s) all land on one of ${counts.ids} ids; ` +
   `${counts.links} internal link(s) and asset(s) all ship; ` +
-  `${counts.dataRead} data- attribute(s) read are all written; ` +
-  `the register list and the homepage count both ask for ${counts.registerKey}`);
+  `${counts.dataRead} data- attribute(s) read are all written`);

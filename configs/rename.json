@@ -10,7 +10,6 @@
     "es": "El nombre de GEAR antes era HEAT. Cambió el 30 de noviembre de 2026."
   },
   "titleSuffix": " (formerly HEAT)",
-  "changelogLine": "This tool was named HEAT until November 30, 2026. Entries from before that date keep the old name.",
   "internalIdentifiers": [
     { "text": "standard:\"HEAT\"", "why": "the instrument's standard field (z.literal in packages/instrument-schema), bundled into assessment.js; a machine key, never displayed" },
     { "text": "standard:m.literal(\"HEAT\")", "why": "the same schema literal, minified into assessment.js" },

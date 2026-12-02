@@ -136,14 +136,16 @@ describe("hiddenOptions: every surface says the same thing", () => {
     const rest = (h: string) => h.replace(/<div class="qitem" id="q-living_situation">[\s\S]*?<p class="qwhy">/, "");
     expect(rest(out)).toBe(rest(page));
   });
-  it("the governance settings list it on the demo community and say none on the public site", () => {
+  it("the About page settings list it on the demo community, and the public site has no settings section", () => {
     const lc = renderCommunitySettings(community, { deployment: "example-community", scenarioTesting: true }) as string;
     expect(lc).toContain("<h3>Answer choices hidden here</h3>");
     expect(lc).toContain("The answer “A safe haven program” is not shown here.");
     expect(lc).toContain("recorded as “An emergency shelter”");
     const pub = renderCommunitySettings(cfg("beta-public"), { scenarioTesting: false }) as string;
     expect(pub).toContain("None. Every question here shows every answer it has.");
-    expect(read("../../../apps/web/governance.html")).toContain("None. Every question here shows every answer it has.");
+    /* v0.105.0 (D-178): the public About page carries the empty settings
+       markers and nothing between them; only a community build fills them. */
+    expect(read("../../../apps/web/about.html")).toContain("<!-- community-settings:start -->\n<!-- community-settings:end -->");
   });
   it("the line under the question names the twin by its own label, in English and in Spanish, in both registers", () => {
     const app = read("../../../apps/web/src/app.ts");

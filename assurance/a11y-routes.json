@@ -27,14 +27,14 @@
       "settle_ms": 2500
     },
     {
-      "id": "governance",
-      "url": "https://housingtriage.org/governance",
+      "id": "about",
+      "url": "https://housingtriage.org/about",
       "ready_selector": "footer",
       "settle_ms": 2500
     },
     {
-      "id": "changelog",
-      "url": "https://housingtriage.org/changelog",
+      "id": "adopt",
+      "url": "https://housingtriage.org/adopt",
       "ready_selector": "footer",
       "settle_ms": 2500
     }

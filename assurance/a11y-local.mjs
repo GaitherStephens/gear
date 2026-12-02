@@ -57,7 +57,7 @@ const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-prac
 
 const MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css",
   ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".json": "application/json" };
-/* Cloudflare Pages serves /governance from governance.html. The scan has to
+/* Cloudflare Pages serves /about from about.html. The scan has to
    resolve the same way or it measures a 404 and calls the site accessible. */
 const server = createServer((req, res) => {
   let p = decodeURIComponent(req.url.split("?")[0]);

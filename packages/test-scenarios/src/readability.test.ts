@@ -119,24 +119,12 @@ const instrument: InstrumentSpec = InstrumentSpecSchema.parse(instrumentJson);
 const appSource = readFileSync(new URL("../../../apps/web/src/app.ts", import.meta.url), "utf8");
 const landing = readFileSync(new URL("../../../apps/web/index.html", import.meta.url), "utf8");
 const glossarySource = readFileSync(new URL("../../../apps/web/glossary.js", import.meta.url), "utf8");
-/* Tier 2 sources. The register page is half static HTML and half copy rendered
-   by register.js, so both halves are read; the questions page is GENERATED, so
+/* Tier 2 sources. (The register page was read here until v0.105.0 removed
+   it, D-178.) The questions page is GENERATED, so
    its generator is read rather than its output (see "Generated pages: change
    the GENERATOR" in the network brief: the committed HTML is a build artifact
    and scoring it would let a stale artifact pass a fresh gate). */
-const registerHtml = readFileSync(new URL("../../../apps/web/register.html", import.meta.url), "utf8");
-const registerJs = readFileSync(new URL("../../../apps/web/register.js", import.meta.url), "utf8");
 const questionsGen = readFileSync(new URL("../../../tools/build-questions.mjs", import.meta.url), "utf8");
-/* The plain half of every register row, as shipped. These sentences live in
-   the register service's database and are written by hand, one pair per proposal; this site
-   renders them and builds none of them, so without this fixture the gate
-   would hold the page around them to grade 6 and never read a word of the
-   text that fills it. See the note inside the file for what keeps the copy
-   honest. */
-const registerFixture = JSON.parse(
-  readFileSync(new URL("../fixtures/register-plain.json", import.meta.url), "utf8")
-) as { items: Record<string, string | number | null>[] };
-
 /* ---------------------------------------------------------------------------
    THE FORMULA
 
@@ -787,92 +775,13 @@ function sliceOf(src: string, from: string, to: string, where: string): string {
   return src.slice(a, b);
 }
 
-/* The two static blocks a reader meets: what the page is, above the list, and
-   how it works, folded below it. Everything between them is rendered by
-   register.js and is read by the next extractor. */
-function registerPageStrings(): Str[] {
-  return [
-    ...htmlProse(
-      sliceOf(registerHtml, '<div id="rgIntro">', "<!-- register-communities:start -->", "register.html"),
-      "register.html opening"
-    ),
-    ...htmlProse(
-      sliceOf(registerHtml, '<div id="rgAbout"', "</main>", "register.html"),
-      "register.html how it works"
-    )
-  ];
-}
-
-/* THE CARD GRAMMAR, region by region. Named function bodies rather than the
-   whole file, for the reason APP_REGIONS gives: a rename fails the guard test
-   below instead of quietly dropping a region's copy out of the gate. The long
-   analysis is deliberately NOT here. It is rendered by analysisBody(), it is
-   tier 2, and it is one tap below the card. */
-const REGISTER_CARD_REGIONS: { name: string; marker: string }[] = [
-  { name: "status chip", marker: "function statusChip(" },
-  { name: "scope label", marker: "function scopeLabel(" },
-  { name: "wording pair", marker: "function wordingPair(" },
-  { name: "one reason each way", marker: "function plainCase(" },
-  { name: "what happened", marker: "function plainContext(" },
-  { name: "what a vote does", marker: "function voteMeaning(" },
-  { name: "reopened line", marker: "function reopenedLine(" },
-  { name: "vote buttons", marker: "function voteBar(" },
-  { name: "comment control", marker: "function commentLink(" },
-  { name: "the one drawer", marker: "function argumentDrawer(" }
-];
-
-function registerCardStrings(): Str[] {
-  const out: Str[] = [];
-  for (const r of REGISTER_CARD_REGIONS) {
-    for (const raw of joinedLiteralsIn(bodyIn(registerJs, r.marker, "register.js"))) {
-      const text = stripTags(raw);
-      if (!text || text.includes('="')) continue;
-      if (!looksLikeProse(text)) continue;
-      out.push({ key: `register.js ${r.name}`, text });
-    }
-  }
-  return out;
-}
-
-/* The words in the database. The fixture is a copy of what production serves;
-   the gate on the other side (the register service's own field test
-   and the daily end-to-end check) is what stops a row reaching a reader
-   without them at all. */
-function registerPlainFields(): Str[] {
-  const out: Str[] = [];
-  for (const it of registerFixture.items) {
-    /* FIVE FIELDS SINCE v0.94.1, AND STILL NOT proposed_text. plain_context
-       ("what happened") and plain_vote ("your vote") are new copy written for
-       the same reader as the other three and are scored with them: they are
-       the two sentences on the card that say why the proposal exists and what
-       a yes does, and text written at grade 10 in either of them would undo
-       the rewrite that put them there. proposed_text stays out, for the same
-       reason current_text is out: both are QUOTATIONS of
-       a question's wording, shown between quotation marks under "Now it says"
-       and "It would say". They are the instrument's sentences, and the
-       instrument's sentences are gated where they live, by the core.json half
-       of this same tier. Scoring them here would hold the register
-       responsible for the reading level of a question it is quoting, and the
-       only way to pass would be to misquote it. */
-    for (const f of ["plain_title", "plain_for", "plain_against",
-                     "plain_context", "plain_vote"] as const) {
-      const text = String(it[f] ?? "").trim();
-      if (text) out.push({ key: `register row ${it.id} ${f}`, text });
-    }
-  }
-  return out;
-}
-
 const branches = clientBranchStrings();
 const ALL: Str[] = [
   ...instrumentStrings(),
   ...appRegionStrings(),
   ...branches.strings,
   ...personaBanners(),
-  ...landingParticipantStrings(),
-  ...registerPageStrings(),
-  ...registerCardStrings(),
-  ...registerPlainFields()
+  ...landingParticipantStrings()
 ];
 
 /* ---------------------------------------------------------------------------
@@ -936,56 +845,6 @@ describe("reading level: the string set is the one this gate claims to cover", (
       expect(s.text, "Spanish left inside an English-scored string").not.toMatch(/español|página|preguntas/i);
     }
     expect(branches.strings.length).toBeGreaterThan(5);
-    /* The register's three halves (v0.94.0). Floors, so new copy is covered
-       without editing a number; zero means an extractor broke. */
-    expect(registerPageStrings().length).toBeGreaterThan(10);
-    expect(registerCardStrings().length).toBeGreaterThan(5);
-    expect(registerPlainFields().length).toBeGreaterThan(70);
-  });
-
-  it("the register fixture covers every row, with all four scored fields", () => {
-    /* A fixture with a row missing is a row whose wording nothing scores. The
-       count is not asserted, because rows are added; what is asserted is that
-       every row IN the file is complete, and that the file is not empty.
-       plain_context and plain_vote joined the list in v0.94.1: a row that
-       reaches a reader without them renders a card with no situation behind
-       it and no consequence attached to it, which is the defect the release
-       was written to fix, and the service-side probe fails on it too. */
-    expect(registerFixture.items.length).toBeGreaterThan(15);
-    for (const it of registerFixture.items) {
-      for (const f of ["plain_title", "plain_for", "plain_against",
-                       "plain_context", "plain_vote"] as const) {
-        expect(String(it[f] ?? "").trim(), `register row ${it.id} has no ${f}`).not.toBe("");
-      }
-    }
-  });
-
-  /* THE TWO LENGTH BUDGETS THE RULING SET (v0.94.1). Owner: more context,
-     "without being more complex". Grade 6 alone does not hold that line: a
-     sixty-word paragraph of short sentences passes every readability gate in
-     this file and is still a paragraph on a card that was rebuilt to stop
-     being paragraphs. So the budgets are their own rule and they are checked
-     here, where the words are, rather than trusted to whoever writes the next
-     row. */
-  it("what happened stays under 35 words and what a vote does under 20", () => {
-    const over: string[] = [];
-    for (const it of registerFixture.items) {
-      const ctx = wordsIn(String(it.plain_context ?? "")).length;
-      const vote = wordsIn(String(it.plain_vote ?? "")).length;
-      if (ctx > 35) over.push(`row ${it.id} plain_context is ${ctx} words`);
-      if (vote > 20) over.push(`row ${it.id} plain_vote is ${vote} words`);
-    }
-    expect(over, `\n  ${over.join("\n  ")}\n`).toEqual([]);
-  });
-
-  it("the card grammar is read from register.js, region by region", () => {
-    const keys = new Set(registerCardStrings().map((s) => s.key));
-    for (const r of REGISTER_CARD_REGIONS) {
-      // A region with no prose in it is allowed (a chip is two words); a
-      // region that cannot be FOUND is not, and bodyIn throws on that.
-      expect(() => bodyIn(registerJs, r.marker, "register.js")).not.toThrow();
-    }
-    expect(keys.size, "no region yielded any card copy at all").toBeGreaterThan(2);
   });
 
   it("reads every client branch on the results page, in both shapes", () => {
@@ -1042,28 +901,6 @@ describe(`reading level: no client-facing string is above grade ${MAX_GRADE.toFi
   it("the landing page's participant block", () => {
     const fails = scored
       .filter((s) => s.key.startsWith("index.html") && !exemptText.has(s.text))
-      .map((s) => ({ s, m: measure(s.text) }))
-      .filter(({ m }) => m.grade > MAX_GRADE)
-      .sort((a, b) => b.m.grade - a.m.grade);
-    expect(fails.length, `\n${report(fails)}\n`).toBe(0);
-  });
-
-  it("the register page a reader must read: its opening, its cards, its folded section", () => {
-    const fails = scored
-      .filter((s) => s.key.startsWith("register.") && !exemptText.has(s.text))
-      .map((s) => ({ s, m: measure(s.text) }))
-      .filter(({ m }) => m.grade > MAX_GRADE)
-      .sort((a, b) => b.m.grade - a.m.grade);
-    expect(fails.length, `\n${report(fails)}\n`).toBe(0);
-  });
-
-  it("every plain title and every one-sentence reason, as the database holds them", () => {
-    /* The sentences themselves, not the page they sit in. A pair written at
-       grade 10 and stored in D1 would sail past every other check in this
-       repo: nothing here builds them and nothing here would ever have read
-       them. */
-    const fails = scored
-      .filter((s) => s.key.startsWith("register row") && !exemptText.has(s.text))
       .map((s) => ({ s, m: measure(s.text) }))
       .filter(({ m }) => m.grade > MAX_GRADE)
       .sort((a, b) => b.m.grade - a.m.grade);
@@ -1211,20 +1048,6 @@ function htmlProse(block: string, key: string): Str[] {
   return out;
 }
 
-/** Rendered copy inside a script that builds HTML by string concatenation.
-    Markup survives the join (`'<p class="x">Text'`), so tags come off first
-    and anything still carrying an attribute is markup rather than prose. */
-function renderedProse(src: string, key: string): Str[] {
-  const out: Str[] = [];
-  for (const raw of joinedLiteralsIn(src)) {
-    const text = stripTags(raw);
-    if (!text || text.includes('="')) continue;
-    if (!looksLikeProse(text)) continue;
-    out.push({ key, text });
-  }
-  return out;
-}
-
 /* (e) app.ts, the worker half. Same marker technique as the tier-1 regions: a
    rename fails the guard test rather than silently dropping the region's
    strings. showResults() is listed last and is the widest of them, because the
@@ -1271,17 +1094,6 @@ function adoptMainStrings(): Str[] {
   const open = adoptHtml.indexOf("<main");
   expect(open, "adopt.html has no <main>").toBeGreaterThan(-1);
   return htmlProse(adoptHtml.slice(open, adoptHtml.indexOf("</main>", open)), "adopt.html main");
-}
-
-/* (g) The register page, both halves. */
-function registerStrings(): Str[] {
-  const open = registerHtml.indexOf("<main");
-  expect(open, "register.html has no <main>").toBeGreaterThan(-1);
-  const block = registerHtml.slice(open, registerHtml.indexOf("</main>", open));
-  return [
-    ...htmlProse(block, "register.html"),
-    ...renderedProse(registerJs, "register.js rendered copy")
-  ];
 }
 
 /* (h) The questions page, read from its generator. Three hand-written note
@@ -1336,7 +1148,6 @@ const WORKER_ALL: Str[] = [
   ...workerAppStrings(),
   ...landingMainStrings(),
   ...adoptMainStrings(),
-  ...registerStrings(),
   ...questionsGenStrings(),
   ...glossaryDefinitions()
 ].filter((s) => !TIER1_TEXT.has(s.text));
@@ -1393,7 +1204,6 @@ describe("reading level, tier 2: the caseworker string set is the one this gate 
     expect(workerAppStrings().length).toBeGreaterThan(40);
     expect(landingMainStrings().length).toBeGreaterThan(25);
     expect(adoptMainStrings().length).toBeGreaterThan(25);
-    expect(registerStrings().length).toBeGreaterThan(15);
     expect(questionsGenStrings().length).toBeGreaterThan(10);
     expect(glossaryDefinitions().length).toBeGreaterThan(30);
     expect(workerScored.length).toBeGreaterThan(60);
@@ -1414,12 +1224,6 @@ describe("reading level, tier 2: the caseworker string set is the one this gate 
       (s) => wordsIn(s.text).length < floorFor(s) || exemptWorkerText.has(s.text)
     ).length + workerScored.length;
     expect(accounted).toBe(WORKER_ALL.length);
-  });
-
-  it("reads the register page from BOTH halves, static and rendered", () => {
-    const keys = new Set(registerStrings().map((s) => s.key));
-    expect(keys.has("register.html")).toBe(true);
-    expect(keys.has("register.js rendered copy")).toBe(true);
   });
 
   it("joins concatenated literals into the sentence they are at runtime", () => {
@@ -1457,15 +1261,6 @@ describe(`reading level, tier 2: no caseworker string is above grade ${MAX_GRADE
   it("the adoption page", () => {
     const fails = workerScored
       .filter((s) => s.key.startsWith("adopt.html"))
-      .map((s) => ({ s, m: measure(s.text) }))
-      .filter(({ m }) => m.grade > MAX_GRADE_WORKER)
-      .sort((a, b) => b.m.grade - a.m.grade);
-    expect(fails.length, `\n${workerReport(fails)}\n`).toBe(0);
-  });
-
-  it("the register page, static and rendered", () => {
-    const fails = workerScored
-      .filter((s) => s.key.startsWith("register."))
       .map((s) => ({ s, m: measure(s.text) }))
       .filter(({ m }) => m.grade > MAX_GRADE_WORKER)
       .sort((a, b) => b.m.grade - a.m.grade);
@@ -1939,8 +1734,10 @@ const MAX_SENTENCE_WORDS_PLAIN = 16;
    page's, for the reason revision.html joined: a page nobody arrives at by
    accident is the page that quietly loses its plain words. */
 /* v0.104.0: adopt.html, the adoption page, joined the day it was written. */
-const REFERENCE_PAGES = ["index.html", "questions.html", "governance.html", "evidence.html",
-  "crosswalk.html", "register.html", "changelog.html", "revision.html",
+/* v0.105.0 (D-178): governance.html became about.html; register.html,
+   revision.html and changelog.html were removed. */
+const REFERENCE_PAGES = ["index.html", "questions.html", "about.html", "evidence.html",
+  "crosswalk.html",
   "study.html", "hmis.html", "adopt.html"] as const;
 const referenceHtml = new Map<string, string>(
   REFERENCE_PAGES.map((f) => [f, readFileSync(new URL(`../../../apps/web/${f}`, import.meta.url), "utf8")])
@@ -2034,20 +1831,14 @@ describe("plain words: the box set is the one this gate claims to cover", () => 
     // a count that drifts silently is how a page loses a box.
     expect(plainBoxesIn(mainOf("index.html"), "i").length).toBe(1);
     expect(plainBoxesIn(mainOf("questions.html"), "q").length).toBe(1);
-    expect(plainBoxesIn(mainOf("register.html"), "r").length).toBe(1);
-    expect(plainBoxesIn(mainOf("revision.html"), "v").length).toBe(1);
     expect(plainBoxesIn(mainOf("adopt.html"), "a").length).toBe(1);
-    /* 1 page + 9 sections. One of the nine is "This community's settings"
-       (v0.76.0), which is GENERATED into the page from the deployment's own
-       local-config.json by tools/build-community-settings.mjs and by the
-       deployment builder, so its box is held to the same grade as every box a
-       person types by hand. A generated section is not an exemption. The
-       eighth is "The ten GEAR principles" (v0.77.0). The ninth section is
-       "Offered as is" (v0.101.0), the notice every footer links to. */
-    expect(plainBoxesIn(mainOf("governance.html"), "g").length).toBe(10);
+    /* 1 page + 6 sections (v0.105.0): what GEAR is, the ten principles,
+       privacy, rights, licenses, and offered as is. A community build adds a
+       seventh, "This community's settings", generated into the empty marked
+       block by tools/build-deployment.mjs; the public page has none. */
+    expect(plainBoxesIn(mainOf("about.html"), "g").length).toBe(7);
     // 1 page + 4 sections.
     expect(plainBoxesIn(mainOf("crosswalk.html"), "c").length).toBe(5);
-    expect(plainBoxesIn(mainOf("changelog.html"), "l").length).toBe(1);
     // 1 page + 10 groups + 38 entries. The tenth group is safety_leaving
     // (0.37.0-pilot, IR-55), which is the same 38 questions in nine groups
     // plus one: the safety follow-ups were split so that the one asking what
@@ -2151,7 +1942,7 @@ describe(`plain words: no box is above grade ${MAX_GRADE_PLAIN.toFixed(1)}`, () 
 /* The half that outlives the copy: a section added next year cannot ship
    without its box, because this test reads the built page and counts. */
 describe("plain words: every reference section opens with one", () => {
-  for (const page of ["governance.html", "crosswalk.html", "evidence.html"] as const) {
+  for (const page of ["about.html", "crosswalk.html", "evidence.html"] as const) {
     it(`${page}: exactly one box under every h2`, () => {
       const sections = h2Sections(page);
       expect(sections.length - 1, `${page} has no h2 sections`).toBeGreaterThan(0);
@@ -2187,22 +1978,6 @@ describe("plain words: every reference section opens with one", () => {
     }
   });
 
-  /* The ruling's own exception, asserted in both directions so it cannot
-     quietly become "the changelog has no boxes" or "the changelog got 60". */
-  it("changelog.html: one page-level box, and none on any release entry", () => {
-    const sections = h2Sections("changelog.html");
-    expect(plainBoxesIn(sections[0]!.body, "changelog.html").length).toBe(1);
-    const withBoxes = sections
-      .slice(1)
-      .filter((s) => plainBoxesIn(s.body, "changelog.html").length > 0)
-      .map((s) => s.heading);
-    expect(withBoxes, "release history is immutable: entries take no summary").toEqual([]);
-    /* The reader must find every entry the page carries, however many that is
-       (a copy may start its history later than this repository does). */
-    const entries = (mainOf("changelog.html").match(/<section class="sect sect--entry"/g) ?? []).length;
-    expect(entries, "the changelog carries no release entry").toBeGreaterThan(0);
-    expect(sections.length - 1, "the changelog history reader is broken").toBe(entries);
-  });
 });
 
 describe("plain words: the component is one component", () => {

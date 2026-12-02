@@ -16,15 +16,15 @@
       back byte for byte.
    3. The build refuses an unknown term, a duplicate, and a term that occurs
       nowhere in the instrument.
-   4. On the demo community, nothing in the instrument's help, on /questions or on
-      /revision still names the term, except the one line that says what to
-      pick instead.
+   4. On the demo community, nothing in the instrument's help or on /questions
+      still names the term, except the one line that says what to pick
+      instead. (/revision did the same until it was removed in v0.105.0.)
 --------------------------------------------------------------------------- */
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { LocalConfig } from "@heat/output-schema";
 // @ts-expect-error plain mjs tool module
-import { checkHiddenTerms, hideQuestionOptions, hideQuestionTerms, hideRevisionTerms, renderCommunitySettings } from "../../../tools/build-deployment.mjs";
+import { checkHiddenTerms, hideQuestionOptions, hideQuestionTerms, renderCommunitySettings } from "../../../tools/build-deployment.mjs";
 import { dropHiddenSentences, resolveHiddenTerms, type HideableTermRow } from "../../../apps/web/src/hidden-terms.mjs";
 import termsJson from "../../../apps/web/src/hideable-terms.json";
 import coreJson from "../../../instruments/core/0.1.0-pilot/core.json";
@@ -127,12 +127,10 @@ describe("hiddenTerms: the public site passes nothing and changes nothing", () =
     expect(community.hiddenTerms).toEqual(["safe haven"]);
     for (const name of ["beta-public", "demo-coc"]) expect(cfg(name).hiddenTerms, name).toBeUndefined();
   });
-  it("the public questions page, /revision and governance settings are untouched by the transform", () => {
+  it("the public questions page and the settings section are untouched by the transform", () => {
     const pub = cfg("beta-public");
     const q = read("../../../apps/web/questions.html");
     expect(hideQuestionTerms(q, pub).html).toBe(q);
-    const r = read("../../../apps/web/revision.html");
-    expect(hideRevisionTerms(r, pub).html).toBe(r);
     expect(renderCommunitySettings(pub, { scenarioTesting: false })).not.toContain("<b>Help text.</b>");
   });
 });
@@ -177,21 +175,7 @@ describe("hiddenTerms: the demo community's pages say what its screens say", () 
     }
     expect(html).toContain("a park is a place not meant for people to live in; a motel counts only when a program or charity paid;");
   });
-  it("/revision shows the same filtered text and keeps the two guidance lines", () => {
-    const r = read("../../../apps/web/revision.html");
-    const { html, linesRemoved } = hideRevisionTerms(r, community);
-    expect(linesRemoved).toBe(2);
-    const data = JSON.parse(html.match(/<script id="revision-chunks" type="application\/json">([\s\S]*?)<\/script>/)![1]!);
-    const lines = data.chunks.flatMap((c: { l: unknown[] }) => c.l) as { en: string; es: string; ee?: string; en2?: string }[];
-    expect(data.totalLines).toBe(lines.length);
-    const naming = lines.filter((l) => [l.en, l.es, l.ee ?? "", l.en2 ?? ""].some((s) => NAMES.test(s)));
-    expect(naming.map((l) => l.en).sort()).toEqual([
-      "If it was a safe haven, pick “An emergency shelter”; HUD counts them the same.",
-      "There is no safe haven here.\nIf it was one, pick “An emergency shelter”.\nHUD counts them the same."
-    ]);
-    expect(html).toContain(`, ${lines.length} lines, `);
-  });
-  it("the governance settings say the help leaves it out", () => {
+  it("the community settings say the help leaves it out", () => {
     const lc = renderCommunitySettings(community, { deployment: "example-community", scenarioTesting: true }) as string;
     expect(lc).toContain("Every sentence of help that names “safe haven” is left out here");
   });

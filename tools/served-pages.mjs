@@ -54,7 +54,7 @@ export function chromePages() {
 }
 
 /** Is this page asking not to be indexed? Read from the page, never guessed:
- *  /assessment and /revision both say so in their own heads and the answer
+ *  /assessment says so in its own head, and the answer
  *  has to come from the same place a crawler reads it. */
 export function isNoindex(file) {
   const html = readFileSync(join(WEB, file), "utf8");

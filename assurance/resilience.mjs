@@ -5,19 +5,17 @@
 
    Every other gate runs HEAT in a well-behaved browser with a working
    network, a working feedback service and a clock in the right time zone.
-   People do not. This runs the built site against five kinds of broken, and
+   People do not. This runs the built site against four kinds of broken, and
    every one of them found a real defect the day it was written:
 
    1. STORAGE REFUSED. Safari private windows and some office browsers throw
       on localStorage and sessionStorage, or refuse every write. Both are
       simulated. Dark mode and the colour-vision toggle did nothing, and
-      pressing either put a Spanish assessment back into English; the Spanish
-      review promised it was saving work it could not save.
-   2. THE BACKEND DOWN. One outside service holds the register, the feedback
-      service, the counters and the review. Refused, answering 500, and never
-      answering at all. A 500 drew "Nothing is open right now" on the register,
-      a false statement; a service that never answered left "Loading" and
-      "Sending" on the screen for good with the buttons dead.
+      pressing either put a Spanish assessment back into English.
+   2. THE BACKEND DOWN. One outside service holds the feedback service and the
+      counters. Refused, answering 500, and never answering at all. A service
+      that never answered left "Sending" on the screen for good with the
+      button dead.
    3. THE NETWORK GONE MID-ASSESSMENT. Answers must survive and the completion
       count must post exactly once, including for a person who finishes with
       no signal and gets it back afterwards (that count used to be lost).
@@ -25,8 +23,10 @@
       east coast, the record was dated the next day and the month count was one
       higher, because every date came from Greenwich. The duration line for
       chronic homelessness is a month count.
-   5. TWO TABS. A vote in one tab made "Adopt this change" in the other take
-      the vote back; a Spanish review open twice erased its own work.
+   (A fifth, TWO TABS, tested the register's votes and the Spanish review's
+   saved work across two tabs. Both pages were removed in v0.105.0, D-178,
+   and the scenario went with them: nothing left on the site keeps state that
+   two tabs could fight over.)
 
    What passes: no uncaught error and no unhandled promise rejection on any
    page in any of these conditions; the assessment completes in every one of
@@ -57,13 +57,13 @@ const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".
   ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".json": "application/json" };
 /* THE BACKEND THIS RUN TALKS TO IS A PRETEND ONE (v0.102.0). The page's
    services.js is served with every API service moved onto one test origin,
-   keeping each path, so the routes below answer for the register, the
-   feedback collector, the counters and the review wherever the real copy
+   keeping each path, so the routes below answer for the feedback collector
+   and the counters wherever the real copy
    points them. A service the real copy leaves empty is given a made-up path
    on the same test origin, so every feature's failure handling is exercised
    whether or not this copy has switched that feature on. */
 const BACKEND = "https://backend.test";
-const API_KEYS = ["feedback", "counter", "visits", "speed", "register", "spanishReview"];
+const API_KEYS = ["feedback", "counter", "visits", "speed"];
 const REAL = readServices();
 const TEST_SERVICES = withServices(readFileSync(SERVICES_FILE, "utf8"), Object.fromEntries(
   API_KEYS.map((k) => [k, BACKEND + PATH(k)])
@@ -86,17 +86,9 @@ const server = createServer((req, res) => {
 await new Promise((r) => server.listen(PORT, r));
 
 /* ---------------------------------------------------------------------------
-   THE PRETEND BACKEND. One open proposal, id 7, whose counts follow the votes
-   this run casts. Nothing here ever reaches a real service.
+   THE PRETEND BACKEND. Nothing here ever reaches a real service.
 --------------------------------------------------------------------------- */
-function register(state) {
-  const item = { id: 7, item_ref: "housing_trajectory", title: "A test proposal", body: "Body.", status: "open",
-    scope: "network", created_at: "2026-09-01 12:00:00", plain_title: "A test proposal?", plain_for: "For.",
-    plain_against: "Against.", plain_context: "Context.", plain_vote: "Yes means yes.",
-    up: state.vote === 1 ? 1 : 0, down: state.vote === -1 ? 1 : 0, comments: 0 };
-  return item;
-}
-async function backend(ctx, getMode, state = { vote: 0 }, log = []) {
+async function backend(ctx, getMode, log = []) {
   await ctx.route("**/*", async (route) => {
     const req = route.request();
     const url = req.url();
@@ -110,9 +102,6 @@ async function backend(ctx, getMode, state = { vote: 0 }, log = []) {
     if (mode === "silent") return; /* never answered, never released: the page must give up on its own */
     const J = (o) => route.fulfill({ status: 200, contentType: "application/json",
       headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(o) });
-    if (path === PATH("register") && req.method() === "GET") return J({ items: [register(state)], scope: "network" });
-    if (path === PATH("register") + "/item") return J({ item: register(state), comments: [] });
-    if (path === PATH("register") + "/vote") { state.vote = JSON.parse(req.postData()).dir; return J({ ok: true, ...(({ up, down }) => ({ up, down }))(register(state)) }); }
     if (path === PATH("counter") && req.method() === "GET") return J({ visit: 5, completed: 1 });
     return J({ ok: true });
   });
@@ -197,11 +186,11 @@ const failures = [];
 const passed = [];
 function check(ok, what) { (ok ? passed : failures).push(what); }
 
-async function open(browser, name, { deny, mode = () => "ok", state, log, tz, viewport } = {}) {
+async function open(browser, name, { deny, mode = () => "ok", log, tz, viewport } = {}) {
   const ctx = await browser.newContext({ viewport: viewport || { width: 1280, height: 900 }, ...(tz ? { timezoneId: tz } : {}) });
   await ctx.addInitScript(LISTEN);
   if (deny) await ctx.addInitScript(DENY[deny]);
-  await backend(ctx, mode, state, log);
+  await backend(ctx, mode, log);
   const page = await ctx.newPage();
   page.setDefaultTimeout(8000);
   const errors = [];
@@ -222,7 +211,7 @@ async function storageDenied(browser, B, deny) {
     const len = (await text(page, "main")).length;
     check(len > 200, `${name}: ${routeOf(file)} renders (${len} characters in main)`);
   }
-  await page.goto(`${BASE}/governance`); await page.waitForTimeout(150);
+  await page.goto(`${BASE}/about`); await page.waitForTimeout(150);
   await page.click('#themeSeg label:has(input[value="dark"])');
   check(await page.evaluate(() => document.documentElement.dataset.theme) === "dark", `${name}: Dark works with storage refused`);
   await page.click("#cbToggle");
@@ -235,36 +224,18 @@ async function storageDenied(browser, B, deny) {
   `${name}: a Spanish assessment stays Spanish when the theme changes`);
   await page.click('#langSeg label:has(input[value="en"])'); await page.waitForTimeout(150);
   check(await walk(page), `${name}: the assessment completes`);
-  await page.goto(`${BASE}/register`); await page.waitForSelector(".rg-votes");
-  await page.click('.rg-votes[data-id="7"] .rg-vote--yes'); await page.waitForTimeout(200);
-  await page.click('.rg-votes[data-id="7"] .rg-vote--yes'); await page.waitForTimeout(200);
-  check(/Vote taken back/.test(await text(page, '.rg-votes[data-id="7"] [data-hint]')),
-    `${name}: pressing a vote twice takes it back, as the page promises`);
-  await page.goto(`${BASE}/revision`); await page.waitForTimeout(200);
-  check(/Este navegador no guarda su avance/.test(await text(page, "#revisionRoot")),
-    `${name}: the Spanish review does not promise to save what it cannot`);
   failures.push(...errors);
   await ctx.close();
 }
 
 async function backendDown(browser, B, how) {
   const name = `${B} backend-${how}`;
-  let mode = how;
+  const mode = how;
   const { ctx, page, errors } = await open(browser, name, { mode: () => mode });
   const wait = how === "silent" ? 16500 : 400;
   await page.goto(`${BASE}/`); await page.waitForTimeout(wait);
   check((await text(page, "#heatCount")).trim() === "", `${name}: the footer counter says nothing rather than a number`);
-  check((await text(page, "#rgCalloutCount")).trim() === "", `${name}: the home page register count says nothing`);
-  await page.goto(`${BASE}/register`); await page.waitForTimeout(wait);
-  const reg = await text(page, "#registerRoot");
-  check(/cannot be loaded right now/.test(reg) && !/Nothing is open/.test(reg) && !!(await page.$("[data-rg-retry]")),
-    `${name}: the register says it cannot load and offers Try again, never "Nothing is open"`);
-  mode = "ok";
-  const retry = await page.$("[data-rg-retry]");
-  if (retry) { await retry.click(); await page.waitForTimeout(400); }
-  check(!!(await page.$(".rg-votes")), `${name}: Try again loads the list once the service is back`);
-  mode = how;
-  await page.goto(`${BASE}/governance`); await page.waitForTimeout(150);
+  await page.goto(`${BASE}/about`); await page.waitForTimeout(150);
   await page.click('[data-gd-flag="open"]');
   await page.fill("#gd-flag-note", "Words that must survive");
   await page.click(".gd-flag-send");
@@ -274,11 +245,6 @@ async function backendDown(browser, B, how) {
     !(await page.$eval(".gd-flag-send", (b) => b.disabled)),
   `${name}: feedback says it did not send, keeps the words, and can be sent again`);
   if (how !== "silent") {
-    await page.goto(`${BASE}/revision`); await page.waitForTimeout(200);
-    const r = await page.$(".rv-rate input[type=radio]");
-    await r.check(); await page.click("#rvSend"); await page.waitForTimeout(500);
-    check(/No se envió/.test(await text(page, "#rvStatus")) && await r.isChecked(),
-      `${name}: the Spanish review says the send failed and keeps the rating`);
     check(await walk(page), `${name}: the assessment completes with the backend ${how}`);
   }
   failures.push(...errors);
@@ -328,30 +294,6 @@ async function clock(browser, B) {
   await ctx.close();
 }
 
-async function twoTabs(browser, B) {
-  const name = `${B} two-tabs`;
-  const state = { vote: 0 };
-  const { ctx, page: a, errors } = await open(browser, name, { state });
-  const b = await ctx.newPage();
-  b.on("pageerror", (e) => errors.push(`${name}: uncaught ${String(e).slice(0, 200)}`));
-  await a.goto(`${BASE}/register`); await b.goto(`${BASE}/register`);
-  await a.waitForSelector(".rg-votes"); await b.waitForSelector(".rg-votes");
-  await a.click('.rg-votes[data-id="7"] .rg-vote--yes'); await a.waitForTimeout(500);
-  const bState = await b.evaluate(() => {
-    const w = document.querySelector('.rg-votes[data-id="7"]');
-    return w.querySelector(".rg-vote--yes").getAttribute("aria-pressed") + "/" + w.querySelector("[data-up]").textContent;
-  });
-  check(bState === "true/1", `${name}: a vote in one tab shows in the other without a reload (saw ${bState})`);
-  await a.goto(`${BASE}/revision`); await b.goto(`${BASE}/revision`);
-  await a.waitForSelector(".rv-rate"); await b.waitForSelector(".rv-rate");
-  await (await a.$$(".rv-rate input[type=radio]"))[0].check(); await a.waitForTimeout(150);
-  await (await b.$$(".rv-rate input[type=radio]"))[3].check(); await b.waitForTimeout(150);
-  const kept = await a.evaluate(() => Object.keys((JSON.parse(localStorage.getItem("heat:revision:progress") || "{}").lines) || {}).length);
-  check(kept === 2, `${name}: two tabs of the Spanish review keep both tabs' ratings (kept ${kept})`);
-  failures.push(...errors);
-  await ctx.close();
-}
-
 for (const B of BROWSERS) {
   const browser = await pw[B].launch();
   await Promise.all([
@@ -362,8 +304,7 @@ for (const B of BROWSERS) {
     backendDown(browser, B, "silent"),
     offline(browser, B, "middle"),
     offline(browser, B, "end"),
-    clock(browser, B),
-    twoTabs(browser, B)
+    clock(browser, B)
   ].map((p) => p.catch((e) => failures.push(`${B}: a check crashed: ${String(e).slice(0, 300)}`))));
   await browser.close();
 }
@@ -375,4 +316,4 @@ if (failures.length) {
   process.exit(1);
 }
 console.log(`resilience gate passed: ${passed.length} checks in ${BROWSERS.join(", ")} (storage refused two ways, ` +
-  "backend refused / 500 / silent, offline mid-assessment and at the end, a month-end evening clock, two tabs)");
+  "backend refused / 500 / silent, offline mid-assessment and at the end, a month-end evening clock)");

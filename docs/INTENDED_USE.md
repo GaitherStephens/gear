@@ -8,7 +8,7 @@
 
 This document stands on its own: it is the notice for this copy of GEAR,
 whatever happens to any website. The published site says the same things in
-its governance section "Offered as is" (`/governance#as-is`). The legal
+its About page section "Offered as is" (`/about#as-is`). The legal
 no-warranty and no-liability terms are the licenses' own: sections 7 and 8 of
 `LICENSE` (Apache 2.0, for the software) and section 5 of
 `LICENSES/CC-BY-4.0.txt` (for the questions, rules, wording and documents).
