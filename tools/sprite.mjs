@@ -173,7 +173,6 @@ export const ADOPT_ICONS = {
   "way-online": '<rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 8.6h19"/><path d="M5.8 6.3h.01M8.4 6.3h.01"/><path d="m10.2 13.2 2.6 2.6-2.6 2.6"/>',
   "way-host": '<path d="M7 18.5a4.5 4.5 0 0 1-.7-8.9 6 6 0 0 1 11.6 1.4 3.8 3.8 0 0 1-.4 7.5"/><path d="M12 12v9M9 15l3-3 3 3"/>',
   "way-setup": '<path d="M4 6h9.5M18.5 6H20M4 12h3.5M12.5 12H20M4 18h11.5"/><circle cx="16" cy="6" r="2.4"/><circle cx="10" cy="12" r="2.4"/><circle cx="18" cy="18" r="2.4"/>',
-  "way-pilot": '<rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="m15.5 10.6 6-3.6v10l-6-3.6"/>',
   "row-way": '<path d="M12 3v18"/><path d="M12 5.5h6.5l2.3 2.5-2.3 2.5H12M12 12.5H5.5L3.2 15l2.3 2.5H12"/>',
   "row-fits": '<circle cx="9" cy="8" r="3.6"/><path d="M2.5 20.5c0-3.7 2.9-6.2 6.5-6.2s6.5 2.5 6.5 6.2"/><path d="m16 11 2 2 4-4"/>',
   "row-takes": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',

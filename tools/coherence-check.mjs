@@ -501,6 +501,12 @@ const RETIRED = [
   "A standing public challenge",
   "we look for pilot sites",
   "It is professional-quality plain Spanish",
+  /* Retired 2026-12-02 (v0.104.1), owner: "i'm not piloting anything. They
+     can do whatever they want with this." The maker offers no pilot and no
+     meeting; a community tests GEAR itself with the four shadow steps. */
+  "Pilot it with Gaither",
+  "Book a virtual meeting about piloting",
+  "Want help to start",
   /* Retired 2026-09-02 (v0.65.0) with the government-lens audit. HEAT calls
      the human being "the person" everywhere a human reads, and "participant"
      where CPD-17-01's own term is meant; "client" survives only as an HMIS

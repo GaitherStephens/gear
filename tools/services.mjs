@@ -18,7 +18,7 @@ export const SERVICES_FILE = join(ROOT, "apps", "web", "services.js");
 /** The keys a services file must carry, in order. */
 export const SERVICE_KEYS = [
   "feedback", "counter", "visits", "speed", "register", "spanishReview",
-  "errorReporting", "analytics", "pilotMeeting",
+  "errorReporting", "analytics",
 ];
 
 const LINE = /^(\s*)([A-Za-z]+): "([^"\\]*)"(,?)\s*$/;

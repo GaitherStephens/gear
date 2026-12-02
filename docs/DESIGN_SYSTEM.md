@@ -283,7 +283,6 @@ an allowlist of the places one may appear.
 | `i-way-online` | Use GEAR online now (a browser window) | Way 1 on the adoption page, its card and its table row |
 | `i-way-host` | Host your own copy (an upload to a cloud) | Way 2, card and table row |
 | `i-way-setup` | Set it up for your CoC (settings sliders) | Way 3, card and table row |
-| `i-way-pilot` | Pilot it with the maker (a video meeting) | Way 4, card and table row, on the published site only |
 | `i-row-way` | Which way (a signpost) | The comparison table's first column head, and the ways section's `h2` |
 | `i-row-fits` | Who a way fits | A way card's first row, and its column head |
 | `i-row-takes` | What a way takes: time, tools, setup (a clock) | A way card's second row, and the Setup column head |

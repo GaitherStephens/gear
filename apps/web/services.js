@@ -31,8 +31,6 @@
      errorReporting  the error reporter's loader script (full URL)
      analytics       the analytics loader script (full URL, with the
                      measurement ID as its id parameter)
-     pilotMeeting    the "book a meeting about piloting" link on the adoption
-                     page (/adopt), and the pilot card it sits on
 
    A community build (tools/build-deployment.mjs) may override a value from
    its own configs/<name>/deployment.json; nothing else edits this file.
@@ -46,8 +44,7 @@
     register: "",
     spanishReview: "",
     errorReporting: "",
-    analytics: "",
-    pilotMeeting: ""
+    analytics: ""
   };
   var off = [];
   for (var k in S) {

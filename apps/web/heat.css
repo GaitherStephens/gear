@@ -1117,14 +1117,7 @@ footer.site a { display: inline-flex; align-items: center; min-height: 24px; }
 /* THE ADOPTION PAGE (v0.104.0). The ways are .cards in a grid, each holding
    one action; a row inside a card is a labelled fact (.irow), not a box. */
 .ways { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 16px; }
-@media (min-width: 900px) { .ways { grid-template-columns: repeat(2, 1fr); } }
-/* A copy without the published site's fourth way (a public copy leaves it
-   out; a copy with no pilotMeeting service hides it) has three ways, and three
-   in a two-column grid leave a hole. Three across instead. */
-@media (min-width: 900px) {
-  .ways:not(:has(> .way:nth-child(4))),
-  html[data-services-off~="pilotMeeting"] .ways { grid-template-columns: repeat(3, 1fr); }
-}
+@media (min-width: 900px) { .ways { grid-template-columns: repeat(3, 1fr); } }
 .way { margin: 0; display: flex; flex-direction: column; }
 .way__t { display: flex; align-items: center; margin: 0 0 4px; font-size: 1.05rem; }
 .way__t .uicon { width: 1.375rem; height: 1.375rem; margin-right: 10px; }
@@ -2314,8 +2307,7 @@ html[data-services-off~="speed"] [data-needs-service~="speed"],
 html[data-services-off~="register"] [data-needs-service~="register"],
 html[data-services-off~="spanishReview"] [data-needs-service~="spanishReview"],
 html[data-services-off~="errorReporting"] [data-needs-service~="errorReporting"],
-html[data-services-off~="analytics"] [data-needs-service~="analytics"],
-html[data-services-off~="pilotMeeting"] [data-needs-service~="pilotMeeting"] { display: none !important; }
+html[data-services-off~="analytics"] [data-needs-service~="analytics"] { display: none !important; }
 html[data-services-off~="feedback"] [data-shown-when-off~="feedback"],
 html[data-services-off~="counter"] [data-shown-when-off~="counter"],
 html[data-services-off~="visits"] [data-shown-when-off~="visits"],
@@ -2323,8 +2315,7 @@ html[data-services-off~="speed"] [data-shown-when-off~="speed"],
 html[data-services-off~="register"] [data-shown-when-off~="register"],
 html[data-services-off~="spanishReview"] [data-shown-when-off~="spanishReview"],
 html[data-services-off~="errorReporting"] [data-shown-when-off~="errorReporting"],
-html[data-services-off~="analytics"] [data-shown-when-off~="analytics"],
-html[data-services-off~="pilotMeeting"] [data-shown-when-off~="pilotMeeting"] { display: block; }
+html[data-services-off~="analytics"] [data-shown-when-off~="analytics"] { display: block; }
 html[data-services-off~="feedback"] span[data-shown-when-off~="feedback"],
 html[data-services-off~="counter"] span[data-shown-when-off~="counter"],
 html[data-services-off~="visits"] span[data-shown-when-off~="visits"],
@@ -2332,5 +2323,4 @@ html[data-services-off~="speed"] span[data-shown-when-off~="speed"],
 html[data-services-off~="register"] span[data-shown-when-off~="register"],
 html[data-services-off~="spanishReview"] span[data-shown-when-off~="spanishReview"],
 html[data-services-off~="errorReporting"] span[data-shown-when-off~="errorReporting"],
-html[data-services-off~="analytics"] span[data-shown-when-off~="analytics"],
-html[data-services-off~="pilotMeeting"] span[data-shown-when-off~="pilotMeeting"] { display: inline; }
+html[data-services-off~="analytics"] span[data-shown-when-off~="analytics"] { display: inline; }
