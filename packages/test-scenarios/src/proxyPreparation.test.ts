@@ -465,7 +465,7 @@ describe("Start over asks before it erases an assessment", () => {
 
 describe("the HUD non-endorsement statement is on every surface", () => {
   const FOOTER = '<p class="hudnote">GEAR is not approved or endorsed by HUD. ' +
-    'It is a beta decision-support tool. Each community decides how to use it.</p>';
+    'It is a free housing assessment in public beta. Each community decides how to use it.</p>';
 
   it("all eight served pages carry the identical footer sentence", () => {
     for (const f of ["index.html", "assessment.html", "about.html", "adopt.html",
@@ -494,7 +494,7 @@ describe("the HUD non-endorsement statement is on every surface", () => {
     // Participant card, worker card, and the preparation-only page.
     expect(said).toBe(3);
     expect(appSource).toMatch(
-      /notice: "GEAR is not approved or endorsed by HUD\. It is a beta decision-support tool\. Each community decides how to use it\./
+      /notice: "GEAR is not approved or endorsed by HUD\. It is a free housing assessment in public beta\. Each community decides how to use it\./
     );
   });
 });

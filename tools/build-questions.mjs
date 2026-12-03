@@ -473,7 +473,7 @@ const html = `<!doctype html>
       <li><a href="/about"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6h.01"/></svg>About</a></li>
     </ul></nav>
     <p class="attrib">Created by Gaither Stephens · <a href="https://gaitherdyn.com">GaitherDyn.com</a> · <a href="https://gaitherresearch.org">GaitherResearch.org</a> · <a href="https://gaitherstephens.com">GaitherStephens.com</a></p>
-    <p class="hudnote">GEAR is not approved or endorsed by HUD. It is a beta decision-support tool. Each community decides how to use it.</p>
+    <p class="hudnote">GEAR is not approved or endorsed by HUD. It is a free housing assessment in public beta. Each community decides how to use it.</p>
     <p class="asisnote"><a href="/about#as-is">Offered as is: read the limits</a></p>
     <div>Instrument ${esc(inst.instrumentVersion)} · <a href="/assessment">try the assessment</a></div>
     <div>© 2026 Gaither Stephens · <span class="ver">GEAR v${siteVer}</span>${relCand}</div>

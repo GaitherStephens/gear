@@ -1,6 +1,6 @@
 {
-  "version": "0.105.2",
-  "date": "2026-12-02",
+  "version": "0.105.3",
+  "date": "2026-12-03",
   "host": "housingtriage.org",
-  "releaseLabel": "Pilot Candidate 1"
+  "releaseLabel": "Public beta"
 }

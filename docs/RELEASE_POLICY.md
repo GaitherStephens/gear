@@ -31,6 +31,8 @@ A version carrying a **candidate label** may still change. Pilot Candidate 1 is
 the first, it is shown beside the version in the footer of every page, and it is a statement to a reader that
 what they are looking at is a proposal rather than a settlement.
 
+Since v0.105.3 (2026-12-03) the label a reader sees is **Public beta**, the same words as the banner on every page, because the maker offers no pilot. It makes the same statement: this version may still change.
+
 While a version is a candidate:
 
 - rules, wording and questions may change on any release, under the ordinary

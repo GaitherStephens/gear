@@ -6185,7 +6185,7 @@ function showResults() {
       const includeSensitive = sensitiveOptIn.checked;
       const record = {
         artifact: "GEAR unsigned assessment record",
-        notice: "GEAR is not approved or endorsed by HUD. It is a beta decision-support tool. Each community decides how to use it. Unsigned self-generated record. Raw answers are not included. A valid record proves nothing about accuracy; documentation rules still apply. A GEAR result is never a reason to give someone less. It must not reduce access, a referral, an eligibility review, or prioritization. That holds when the result is missing, when it was declined, and when it is a no. GEAR is offered as is. It comes with no warranty of any kind and no promise of support. The full notice: " + `${location.origin || "https://housingtriage.org"}/governance#as-is`,
+        notice: "GEAR is not approved or endorsed by HUD. It is a free housing assessment in public beta. Each community decides how to use it. Unsigned self-generated record. Raw answers are not included. A valid record proves nothing about accuracy; documentation rules still apply. A GEAR result is never a reason to give someone less. It must not reduce access, a referral, an eligibility review, or prioritization. That holds when the result is missing, when it was declined, and when it is a no. GEAR is offered as is. It comes with no warranty of any kind and no promise of support. The full notice: " + `${location.origin || "https://housingtriage.org"}/governance#as-is`,
         sensitiveSafetyFieldsIncluded: includeSensitive,
         /* PRESENTATION, RECORDED ONCE. Beside the sensitive-fields tick
            because it is the same kind of fact: a decision somebody made about

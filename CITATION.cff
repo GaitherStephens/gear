@@ -5,8 +5,8 @@ type: software
 authors:
   - given-names: "Gaither"
     family-names: "Stephens"
-version: "0.105.2"
-date-released: "2026-12-02"
+version: "0.105.3"
+date-released: "2026-12-03"
 url: "https://housingtriage.org"
 repository-code: "https://github.com/GaitherStephens/gear"
 license:

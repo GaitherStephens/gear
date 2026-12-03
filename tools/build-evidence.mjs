@@ -404,7 +404,7 @@ ${plainBox(reg.plainPage, "    ")}
       A public engineering notebook, regenerated from the instrument itself on every release
       (register v${esc(reg.registerVersion)}, instrument ${esc(inst.instrumentVersion)}).
       For every question: the evidence behind it, why it stays, what was considered and rejected,
-      what could go wrong, and where each one stands on review. External review has not started yet, and every entry says so plainly rather than implying a sign-off that has not happened. "What this answer changes" is read straight
+      what could go wrong, and where each one stands on review. Formal outside review of each entry has not started yet, and every entry says so plainly rather than implying a sign-off that has not happened. "What this answer changes" is read straight
       out of the engine source at build time, so it names the rules that actually fire on a
       question and nothing else; a question no rule reads says so. Review fields are honest:
       "pending external review" means exactly that. The build fails if any question lacks an
@@ -448,7 +448,7 @@ ${body}
       <li><a href="/about"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6h.01"/></svg>About</a></li>
     </ul></nav>
     <p class="attrib">Created by Gaither Stephens · <a href="https://gaitherdyn.com">GaitherDyn.com</a> · <a href="https://gaitherresearch.org">GaitherResearch.org</a> · <a href="https://gaitherstephens.com">GaitherStephens.com</a></p>
-    <p class="hudnote">GEAR is not approved or endorsed by HUD. It is a beta decision-support tool. Each community decides how to use it.</p>
+    <p class="hudnote">GEAR is not approved or endorsed by HUD. It is a free housing assessment in public beta. Each community decides how to use it.</p>
     <p class="asisnote"><a href="/about#as-is">Offered as is: read the limits</a></p>
     <div>© 2026 Gaither Stephens · <span class="ver">GEAR v${ver}</span>${relCand}</div>
   </div>
