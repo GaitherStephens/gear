@@ -832,13 +832,195 @@ function syncNavCurrent(_itemId: string | null) {
   }
 }
 
+/* ---------------------------------------------------------------------------
+   LEAVING BY ACCIDENT (v0.105.4).
+
+   Answers live in memory and nowhere else, on purpose. Until v0.105.4 that
+   also meant a refresh, the browser's Back button or a swipe back on a phone
+   threw the whole assessment away with no warning, half way through and on
+   the finished page. The person was then asked the violence, overdose and
+   suicide questions a second time.
+
+   Two things close it, and NEITHER STORES AN ANSWER ANYWHERE:
+
+   1. THE BROWSER ASKS BEFORE THE PAGE IS LEFT. While a real assessment holds
+      at least one answer, a `beforeunload` listener is attached, so a
+      refresh, a closed tab or a link to another page gets the browser's own
+      "leave this page?" question. It is attached only while there is
+      something to lose and removed the moment there is not (a sample is
+      nobody's, and the intro holds nothing). The words are the browser's, in
+      the browser's language; this file cannot set them. Some phones never ask
+      (iOS Safari does not run this event), which is what the second half is
+      for.
+
+   2. BACK STAYS INSIDE THE ASSESSMENT. Every screen after the intro adds one
+      entry to the tab's history, so the browser's Back button and a swipe
+      back show the screen before this one, with every answer kept, and
+      Forward goes the other way. An entry carries three small numbers and
+      nothing else: which page load made it, which step it is, and how many
+      steps sit behind it. No answer, no question id and no address change:
+      the address bar says /assessment on every step. What each step SHOWS is
+      held here, in memory, with the answers.
+
+   BACK FROM THE FIRST QUESTION never erases by itself. With answers in hand
+   it shows the first question and asks the same "Start over?" question the
+   Back link on that screen asks. With none, it is the intro again.
+
+   LEAVE QUICKLY STILL LEAVES AT ONCE. It never asks, it erases the answers
+   and the screen first, and it steps back out of this assessment's own
+   entries before it swaps the page for the neutral one, so the Back button on
+   that page does not come back here. See quickExit() at the foot of the file.
+
+   STARTING OVER, and a page that was reloaded part way, step back out of the
+   old entries the same way, so Back on the intro leaves the page as it always
+   did instead of walking through thirty screens that no longer exist.
+--------------------------------------------------------------------------- */
+interface NavMark { boot: string; id: number; pos: number }
+interface NavStep { key: string; render: () => void }
+/** The screens that are not a question. Any other key is a question's id. */
+const NAV_SCREEN_KEYS = new Set(["safety-stop", "proxy-handoff", "diversion-offer", "diversion-stop", "check-answers", "results", "sample"]);
+/** A word made fresh by each page load, so an entry left by an earlier load of
+    this tab is never mistaken for a step of this one. It is not kept anywhere
+    but the tab's own history, and it says nothing about anybody. */
+const NAV_BOOT = Math.random().toString(36).slice(2, 10);
+/** What each of this session's history entries shows. Memory only. */
+const navSteps = new Map<number, NavStep>();
+let navNextId = 1;
+/** True while a Back or Forward press is being answered: the screen drawn for
+    it belongs to the entry the browser just moved to, so no entry is added. */
+let navRestoring = false;
+/** Set by Leave quickly. From then on nothing asks, nothing redraws. */
+let leavingNow = false;
+/** A phone number, a text message link and the record download all look like
+    leaving the page to some browsers. None of them is, so none of them asks. */
+let leaveQuietUntil = 0;
+
+function navMarkOf(state: unknown): NavMark | null {
+  const g = (state as { gear?: Partial<NavMark> } | null | undefined)?.gear;
+  return g && typeof g.boot === "string" && typeof g.id === "number" && typeof g.pos === "number"
+    ? { boot: g.boot, id: g.id, pos: g.pos }
+    : null;
+}
+/** How many of this tool's own entries sit behind the one the tab is on. Read
+    from the entry itself at load, so a page reloaded part way knows it. */
+let navPos = ((): number => {
+  try { return navMarkOf(history.state)?.pos ?? 0; } catch { return 0; }
+})();
+
+/** Called by setScreen for every screen drawn. */
+function navRecord(key: string | null, changed: boolean): void {
+  // The intro and the samples are never steps: there is nothing to go back to.
+  if (key === null || isSample) return;
+  const step: NavStep = { key, render: renderCurrent };
+  try {
+    const here = navMarkOf(history.state);
+    const mine = here !== null && here.boot === NAV_BOOT && navSteps.has(here.id);
+    if (changed && !navRestoring) {
+      if (navSteps.size === 0) {
+        // The entry this assessment started from. Everything counts from here.
+        history.replaceState({ gear: { boot: NAV_BOOT, id: 0, pos: 0 } }, "");
+        navPos = 0;
+      }
+      const id = navNextId++;
+      history.pushState({ gear: { boot: NAV_BOOT, id, pos: navPos + 1 } }, "");
+      navPos += 1;
+      navSteps.set(id, step);
+    } else if (mine && here !== null) {
+      navSteps.set(here.id, step);
+    } else if (navRestoring) {
+      // A Back press landed on an entry that showed nothing of this session;
+      // it shows this screen from now on.
+      const id = navNextId++;
+      history.replaceState({ gear: { boot: NAV_BOOT, id, pos: navPos } }, "");
+      navSteps.set(id, step);
+    }
+  } catch {
+    /* A browser that refuses history writes (some embedded views, or Safari
+       past its hundred writes in thirty seconds) keeps working without the
+       steps. The leave question below still stands. */
+  }
+}
+
+/** Forget every step and step back out of this tool's own entries. */
+function navReset(): void {
+  navSteps.clear();
+  const behind = navPos;
+  navPos = 0;
+  if (behind > 0) {
+    try { history.go(-behind); } catch { /* nothing to step out of */ }
+  }
+}
+
+/** A Back or Forward press reached a step of this session: show it again. */
+function navRestore(step: NavStep): void {
+  navRestoring = true;
+  try {
+    returnToReview = false;
+    const queue = buildQueue();
+    const complete = queue.every((q) => answers.has(q.id));
+    if (!NAV_SCREEN_KEYS.has(step.key)) {
+      const qi = queue.findIndex((q) => q.id === step.key);
+      // A question a later answer closed is not asked again: go to what is next.
+      if (qi < 0) { advance(); return; }
+      index = qi;
+      showQuestion();
+    } else if (step.key === "check-answers" || step.key === "results") {
+      // Both need every answer. With one missing, the next question comes first.
+      if (!complete) { advance(); return; }
+      if (step.key === "results") showResults(); else showReview();
+    } else {
+      step.render();
+    }
+    focusConfirmOrHeading();
+  } finally {
+    navRestoring = false;
+  }
+}
+
+/** A Back press went past the first step of this session. */
+function navBeforeStart(): void {
+  if (answers.size === 0) {
+    if (docEl.dataset.heatItem !== undefined) { showIntro(); focusHeading(); }
+    else navReset();
+    return;
+  }
+  // Never erase on a Back press. Show the first question and ask.
+  navRestoring = true;
+  try {
+    returnToReview = false;
+    index = 0;
+    showQuestion();
+  } finally {
+    navRestoring = false;
+  }
+  askStartOver(QUESTION_BACK_ID);
+}
+
+const onBeforeUnload = (e: BeforeUnloadEvent): void => {
+  if (leavingNow || Date.now() < leaveQuietUntil) return;
+  e.preventDefault();
+  // Older browsers ask only when this is set. The text is never shown.
+  e.returnValue = true;
+};
+let leaveGuardOn = false;
+/** The browser asks before the page is left only while there is something to
+    lose. Called on every screen and by Leave quickly. */
+function syncLeaveGuard(): void {
+  const want = !leavingNow && !isSample && answers.size > 0;
+  if (want === leaveGuardOn) return;
+  leaveGuardOn = want;
+  if (want) window.addEventListener("beforeunload", onBeforeUnload);
+  else window.removeEventListener("beforeunload", onBeforeUnload);
+}
+
 function setScreen(title: string, hasError: boolean, itemId: string | null, ...nodes: HTMLElement[]) {
   /* AN "ARE YOU SURE" BELONGS TO THE SCREEN THAT RAISED IT. Leaving that
      screen answers it by leaving, so the flag is dropped here rather than in
      every control that can navigate away. A redraw of the SAME screen (a
      language change, simpler words, the view toggle) keeps it, which is the
      whole reason this is keyed on the screen and not on the render. */
-  if (itemId !== (docEl.dataset.heatItem ?? null)) {
+  const screenChanged = itemId !== (docEl.dataset.heatItem ?? null);
+  if (screenChanged) {
     startOverPromptOpen = false;
     staffViewPromptOpen = false;
     confirmReturnId = null;
@@ -847,6 +1029,11 @@ function setScreen(title: string, hasError: boolean, itemId: string | null, ...n
   if (itemId) docEl.dataset.heatItem = itemId; else delete docEl.dataset.heatItem;
   syncNavCurrent(itemId);
   root.replaceChildren(...nodes);
+  /* One history entry per screen, and the leave question on or off, both
+     decided here because every screen comes through here (see LEAVING BY
+     ACCIDENT above). */
+  navRecord(itemId, screenChanged);
+  syncLeaveGuard();
   /* The ONE tooltip system (apps/web/glossary.js). Two calls, and the split
      between them is the whole rule: annotate() wraps glossary terms in prose
      and is withheld on question screens, because question wording must never
@@ -1453,7 +1640,28 @@ function service(name: "feedback" | "counter" | "visits"): string {
 
 /** One-tap question rating: thumbs feed the same flag pipeline as the modal,
     category positive / confusing-question, question id attached. */
+/* ---------------------------------------------------------------------------
+   A THUMB NEVER SAYS WHAT SOMEBODY ANSWERED (v0.105.4).
+
+   The rating names the question, because "question 9 confused people" is the
+   only use of it. But a question that is asked only after a certain answer
+   gives that answer away by its name: the question about help leaving is
+   shown only to someone who said a person is hurting them, so a rating that
+   named it told the feedback service what they had answered. "Your answers
+   are never kept or sent" has to hold for what a name implies, too.
+
+   So a rating names a question only when everybody is asked it: a core
+   question with no condition of its own. Every question inside a module, and
+   a core question with a condition, is sent as "a follow-up question" and
+   nothing more. That costs knowing WHICH follow-up was unclear. The written
+   Feedback form is the place for that, where the person chooses what to say.
+--------------------------------------------------------------------------- */
+function askedOfEverybody(itemId: string): boolean {
+  return instrument.core.some((i) => i.id === itemId && i.askWhen === undefined);
+}
+
 function sendQuickRate(kind: "up" | "down", itemId: string, container: HTMLElement) {
+  const named = askedOfEverybody(itemId) ? itemId : null;
   let version = "";
   try { version = JSON.parse(document.getElementById("gd-flag-config")?.textContent ?? "{}").version ?? ""; } catch { /* ignore */ }
   /* IT SAID THANKS BEFORE IT KNEW (v0.91.0). "Thanks, noted." was written
@@ -1474,9 +1682,9 @@ function sendQuickRate(kind: "up" | "down", itemId: string, container: HTMLEleme
     body: JSON.stringify({
       site: flagSiteKey(),
       version,
-      page_url: `/assessment#item=${itemId}`,
+      page_url: named ? `/assessment#item=${named}` : "/assessment",
       category: kind === "up" ? "positive" : "confusing-question",
-      note: `quick rating: thumbs ${kind} (${itemId})`,
+      note: `quick rating: thumbs ${kind} (${named ?? "a follow-up question"})`,
       context: { theme: `${docEl.dataset.theme}/${docEl.dataset.vision}` }
     })
   }).then((r) => {
@@ -1801,6 +2009,10 @@ function showIntro(modeError = false, proxyFieldErrors: string[] = []) {
   returnToReview = false;
   isSample = false;
   samplePersona = null;
+  /* The session is over, so its history entries show nothing any more. Step
+     back out of them, so Back on this screen leaves the page as it always
+     did. A no-op on the first load and on every redraw of this screen. */
+  navReset();
   if (location.hash.startsWith("#sample")) history.replaceState(null, "", location.pathname);
   const c = el("div", "card");
   const h = el("h1", "", t("Before you start"));
@@ -6201,6 +6413,8 @@ function showResults() {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = `heat-record-${buildInput().asOf}.json`;
+      // Saving the record is not leaving the page, so the browser does not ask.
+      leaveQuietUntil = Date.now() + 2000;
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 5000);
     });
@@ -6254,8 +6468,32 @@ function showResults() {
    Standard practice on sites used by people leaving unsafe situations: one
    press leaves for a neutral site and replaces this page in history. Answers
    live only in memory, so leaving erases them. Escape twice also works. */
+const NEUTRAL_PAGE = "https://www.google.com/search?q=weather";
+const leaveForNeutralPage = (): void => { location.replace(NEUTRAL_PAGE); };
+/* WHAT ONE PRESS DOES, IN ORDER (v0.105.4).
+   1. Nothing asks. The leave question is switched off before anything else.
+   2. The answers and the screen are erased here and now, so nothing of the
+      session is left even if a browser keeps this page in its memory.
+   3. The tab steps back out of this assessment's own history entries, and
+      only then swaps the page for the neutral one. Swapping the entry it was
+      on would leave the earlier steps behind it, one Back press away. The
+      step back takes a few milliseconds; if a browser never reports it, the
+      timer leaves anyway. */
 const quickExit = () => {
-  location.replace("https://www.google.com/search?q=weather");
+  leavingNow = true;
+  syncLeaveGuard();
+  answers.clear();
+  root.replaceChildren();
+  const behind = navPos;
+  navPos = 0;
+  if (behind > 0) {
+    try {
+      history.go(-behind);
+      window.setTimeout(leaveForNeutralPage, 300);
+      return;
+    } catch { /* leave from here */ }
+  }
+  leaveForNeutralPage();
 };
 const qx = document.createElement("button");
 qx.type = "button";
@@ -6337,6 +6575,35 @@ function routeSampleHash(): boolean {
   return true;
 }
 window.addEventListener("hashchange", () => { routeSampleHash(); });
+
+/* The browser's Back and Forward buttons, and a swipe on a phone (see LEAVING
+   BY ACCIDENT, above setScreen). An entry this tool did not make, such as the
+   one the "Skip to main content" link adds, is left alone. */
+window.addEventListener("popstate", (e) => {
+  if (leavingNow) { leaveForNeutralPage(); return; }
+  const mark = navMarkOf(e.state);
+  if (mark === null) return;
+  navPos = mark.pos;
+  if (isSample) return;
+  const step = mark.boot === NAV_BOOT ? navSteps.get(mark.id) : undefined;
+  if (step) navRestore(step); else navBeforeStart();
+});
+/* A phone number or a text message link is not leaving the page. */
+document.addEventListener("click", (e) => {
+  const target = e.target instanceof Element ? e.target.closest("a[href]") : null;
+  if (target && /^(tel|sms|mailto):/i.test(target.getAttribute("href") ?? "")) {
+    leaveQuietUntil = Date.now() + 2000;
+  }
+}, true);
+/* A browser can bring a page back from its memory exactly as it was left.
+   After Leave quickly there is nothing to bring back: the answers and the
+   screen were erased before the page went, and this starts it clean. */
+window.addEventListener("pageshow", (e) => {
+  if (e.persisted && leavingNow) {
+    leavingNow = false;
+    showIntro();
+  }
+});
 
 /* The header language control (apps/web/prefs.js) writes the preference and
    fires this event. The assessment redraws the screen the person is on, with

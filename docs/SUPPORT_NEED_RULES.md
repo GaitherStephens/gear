@@ -1,6 +1,6 @@
 # Support-Need Construct v2: Rules, Evidence Tiers, Threshold Rationale
 
-Status: r3, 2026-10-18 (outside review, docs/EXTERNAL_REVIEW_2026-10.md: the SN-R2, SN-R5 and SN-R11 rows now say what their item and their source measure; no condition, threshold or band moved). r2, 2026-08-01 (SN-R11 heat-illness counterpart added from an owner flag). Companion to `evaluateHousingSupportNeed.ts` (SN-R1..R11).
+Status: r4, 2026-12-05 (v0.105.4: SN-R4, SN-R5 and SN-R9 now read the answer "More than a year, I am not sure how many months" as its floor of 13 months, which is what the instrument has said every rule does since 0.36.0-pilot. The engine had been reading that answer as no number at all, so those three rules never fired on it. No condition, threshold or band in the table moved; `boundedParity.test.ts` holds the named answer to a typed 13 on every profile in the suite). r3, 2026-10-18 (outside review, docs/EXTERNAL_REVIEW_2026-10.md: the SN-R2, SN-R5 and SN-R11 rows now say what their item and their source measure; no condition, threshold or band moved). r2, 2026-08-01 (SN-R11 heat-illness counterpart added from an owner flag). Companion to `evaluateHousingSupportNeed.ts` (SN-R1..R11).
 Purpose (ratified): the construct tracks risk of dying if left in homelessness,
 plus the support intensity needed to keep housing once obtained. Bands are
 workflow language (standard / enhanced / high coordination / intensive), never

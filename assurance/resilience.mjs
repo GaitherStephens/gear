@@ -5,7 +5,7 @@
 
    Every other gate runs HEAT in a well-behaved browser with a working
    network, a working feedback service and a clock in the right time zone.
-   People do not. This runs the built site against four kinds of broken, and
+   People do not. This runs the built site against five kinds of broken, and
    every one of them found a real defect the day it was written:
 
    1. STORAGE REFUSED. Safari private windows and some office browsers throw
@@ -23,7 +23,12 @@
       east coast, the record was dated the next day and the month count was one
       higher, because every date came from Greenwich. The duration line for
       chronic homelessness is a month count.
-   (A fifth, TWO TABS, tested the register's votes and the Spanish review's
+   5. LEAVING BY ACCIDENT (v0.105.4). A refresh, the browser's Back button or
+      a swipe back threw a whole assessment away with no warning. The browser
+      now asks first while there are answers to lose, Back and Forward move
+      between the screens with every answer kept, and Leave quickly still
+      leaves at once and asks nothing. English and Spanish. See leaving().
+   (Another, TWO TABS, tested the register's votes and the Spanish review's
    saved work across two tabs. Both pages were removed in v0.105.0, D-178,
    and the scenario went with them: nothing left on the site keeps state that
    two tabs could fight over.)
@@ -294,6 +299,302 @@ async function clock(browser, B) {
   await ctx.close();
 }
 
+/* ---------------------------------------------------------------------------
+   LEAVING BY ACCIDENT (v0.105.4). Answers are kept in memory only, so a
+   refresh, the browser's Back button or a swipe back used to throw a whole
+   assessment away with no warning, and the person was asked the violence,
+   overdose and suicide questions again. Now the browser asks before the page
+   is left while there are answers to lose, Back and Forward move between the
+   screens of the assessment with every answer kept, and Leave quickly still
+   leaves at once, asks nothing, and leaves no step of the assessment one Back
+   press behind the neutral page. Run in English and in Spanish, by the
+   screen's own id, so the wording is not what finds it. Nothing here reaches
+   the real neutral site: the test answers for it with a blank page.
+--------------------------------------------------------------------------- */
+const BY_ID = new Map(ALL_ITEMS.map((i) => [i.id, i]));
+const NEUTRAL = /^https:\/\/www\.google\.com\//;
+const screenOf = (page) => page.evaluate(() => document.documentElement.dataset.heatItem || null);
+/** What the screen shows as the answer: the chosen option, or the typed number. */
+const shownAnswer = (page) => page.evaluate(() => {
+  const r = document.querySelector('#app input[name="answer"]:checked');
+  if (r) return r.value;
+  const n = document.querySelector("#answer-input");
+  return n ? n.value : null;
+});
+async function answerHere(page) {
+  const id = await screenOf(page);
+  const item = BY_ID.get(id);
+  if (!item) return id;
+  const want = SESSION[item.id];
+  const episode = monthsAgo(SESSION.months_since_permanent_housing);
+  if (item.responseType === "single_select") {
+    const r = await page.$(`#app input[name="answer"][value="${want ?? item.options?.[0]?.value}"]`);
+    if (r) await r.check();
+  } else if (item.responseType === "multi_select") {
+    const f = await page.$('#app input[name="answer"]'); if (f) await f.check();
+  } else if (item.responseType === "integer_count") {
+    await page.fill("#answer-input", String(want ?? 0));
+  } else if (item.responseType === "year_month_approx") {
+    await page.fill("#answer-input", String(Number(episode.slice(5, 7))));
+    await page.fill("#answer-year", episode.slice(0, 4));
+  }
+  return id;
+}
+const pressNext = async (page) => { await page.click("#app form button.primary:not([disabled])"); await page.waitForTimeout(60); };
+/** Wait until the tab's address matches, however many navigations it takes. */
+const reach = async (page, re) => {
+  for (let i = 0; i < 60 && !re.test(page.url()); i++) await page.waitForTimeout(100);
+  await page.waitForLoadState("load").catch(() => {});
+};
+const traverse = async (page, n) => { await page.evaluate((k) => { history.go(k); }, n); await page.waitForTimeout(200); };
+
+async function leaving(browser, B, lang) {
+  const name = `${B} leaving-${lang}`;
+  /* The Spanish run is at a phone's size, so everything here is also seen on
+     the smallest screen, where a swipe back and a covered button are likeliest. */
+  const { ctx, page, errors } = await open(browser, name, lang === "es" ? { viewport: { width: 390, height: 844 } } : {});
+  await ctx.route("https://www.google.com/**", (r) => r.fulfill({ status: 200, contentType: "text/html",
+    body: "<!doctype html><title>neutral</title><h1>neutral</h1>" }));
+  /* The browser's own "leave this page?" question. `stay` is what the person
+     answers; every one that is asked is counted. */
+  let asked = 0;
+  let stay = true;
+  page.on("dialog", (d) => {
+    if (d.type() === "beforeunload") { asked++; return stay ? d.dismiss() : d.accept(); }
+    return d.dismiss();
+  });
+  const tryReload = async () => { await page.evaluate(() => { setTimeout(() => location.reload(), 0); }); await page.waitForTimeout(500); };
+  /** From the page before the assessment to the first question, in `lang`. */
+  const start = async () => {
+    await page.goto(`${BASE}/about`, { waitUntil: "load" });
+    await page.goto(`${BASE}/assessment`, { waitUntil: "load" });
+    await page.waitForSelector('#app input[name="mode"]');
+    if (lang === "es") { await page.click('#langSeg label:has(input[value="es"])'); await page.waitForTimeout(150); }
+    await page.check('#app input[name="mode"][value="assessor_administered"]');
+  };
+  const inLang = async () => (await page.evaluate(() => document.documentElement.dataset.lang)) === lang;
+
+  /* A. Nothing to lose, nothing asked. */
+  await start();
+  check(lang === "en" || /Antes de empezar/.test(await text(page, "#app h1")), `${name}: the assessment is in the language chosen`);
+  await tryReload();
+  check(asked === 0 && (await screenOf(page)) === null, `${name}: a reload on the first screen asks nothing (asked ${asked})`);
+  await page.waitForSelector('#app input[name="mode"]');
+  await page.check('#app input[name="mode"][value="assessor_administered"]');
+  await page.click("#app button.primary:not([disabled])"); await page.waitForTimeout(60);
+
+  /* B. Five answers in, then everything a person does by accident. */
+  const seq = [];
+  const given = {};
+  for (let i = 0; i < 5; i++) {
+    const id = await answerHere(page);
+    seq.push(id); given[id] = await shownAnswer(page);
+    await pressNext(page);
+  }
+  const here = await screenOf(page);
+  check(seq.every((id) => BY_ID.has(id)) && new Set(seq).size === 5 && BY_ID.has(here) && !seq.includes(here),
+    `${name}: five questions answered, a sixth on the screen (${seq.join(", ")} then ${here})`);
+  check(page.url() === `${BASE}/assessment`, `${name}: the address says /assessment on every step (${page.url()})`);
+  const state = await page.evaluate(() => JSON.stringify(history.state));
+  check(/^\{"gear":\{"boot":"[a-z0-9]+","id":\d+,"pos":\d+\}\}$/.test(state) && !seq.some((id) => state.includes(id)),
+    `${name}: a history entry holds three small values and no answer or question id (${state})`);
+  const stores = await page.evaluate(() => JSON.stringify([Object.entries(localStorage), Object.entries(sessionStorage), document.cookie]));
+  check(!seq.some((id) => stores.includes(id)), `${name}: no question id is in any browser store`);
+
+  await tryReload();
+  check(asked === 1 && (await screenOf(page)) === here, `${name}: a reload with answers asks first, and staying keeps the screen (asked ${asked})`);
+
+  await traverse(page, -1);
+  check((await screenOf(page)) === seq[4] && (await shownAnswer(page)) === given[seq[4]] && await inLang(),
+    `${name}: Back shows the question before, with its answer (${await screenOf(page)} = ${await shownAnswer(page)})`);
+  check(asked === 1, `${name}: Back inside the assessment asks nothing`);
+  await traverse(page, 1);
+  check((await screenOf(page)) === here, `${name}: Forward comes back to the question after`);
+  await traverse(page, -5);
+  check((await screenOf(page)) === seq[0] && (await shownAnswer(page)) === given[seq[0]] && !(await page.$("#confirmask")),
+    `${name}: Back five times is the first question, answer kept, nothing asked yet`);
+  await traverse(page, -1);
+  check((await screenOf(page)) === seq[0] && !!(await page.$("#confirmask")) && page.url() === `${BASE}/assessment`,
+    `${name}: Back from the first question asks "Start over?" and erases nothing`);
+  await page.click("#confirmask [data-confirm-cancel]"); await page.waitForTimeout(60);
+  check(!(await page.$("#confirmask")) && (await shownAnswer(page)) === given[seq[0]], `${name}: "Keep the answers" keeps them`);
+  await traverse(page, -1);
+  check(asked === 2 && page.url() === `${BASE}/assessment` && (await screenOf(page)) === seq[0],
+    `${name}: Back out of the assessment with answers asks first, and staying stays (asked ${asked}, ${page.url()})`);
+  await traverse(page, 2);
+  check((await screenOf(page)) === seq[1] && (await shownAnswer(page)) === given[seq[1]],
+    `${name}: Forward twice is the second question, answer kept (${await screenOf(page)})`);
+  await traverse(page, 4);
+  check((await screenOf(page)) === here, `${name}: Forward to the end of the entries is the sixth question (${await screenOf(page)})`);
+
+  /* C. To the finished page. */
+  let done = false;
+  for (let i = 0; i < 90 && !done; i++) {
+    const id = await answerHere(page);
+    if (id === "results") { done = true; break; }
+    await page.click(id === "check-answers" ? "#app button.primary:not([disabled])" : "#app form button.primary:not([disabled])");
+    await page.waitForTimeout(60);
+  }
+  check(done, `${name}: the assessment finishes`);
+  await traverse(page, -1);
+  check((await screenOf(page)) === "check-answers", `${name}: Back from the finished page is the answers, not the start (${await screenOf(page)})`);
+  await traverse(page, 1);
+  check((await screenOf(page)) === "results" && (await text(page, "#app")).length > 500, `${name}: Forward is the finished page again`);
+  const before = asked;
+  await tryReload();
+  check(asked === before + 1 && (await screenOf(page)) === "results", `${name}: a reload on the finished page asks first (asked ${asked - before})`);
+
+  /* D. Leave quickly: at once, nothing asked, no step left behind it. */
+  const quiet = asked;
+  await page.click(".quickexit");
+  await reach(page, NEUTRAL);
+  check(NEUTRAL.test(page.url()) && asked === quiet, `${name}: Leave quickly leaves at once and asks nothing (${page.url()}, asked ${asked - quiet})`);
+  await page.goBack({ waitUntil: "load" }).catch(() => {});
+  check(page.url() === `${BASE}/about`, `${name}: Back from the neutral page is the page before the assessment (${page.url()})`);
+  await page.goForward({ waitUntil: "load" }).catch(() => {});
+  await page.goForward({ waitUntil: "load" }).catch(() => {});
+  await page.waitForTimeout(600);
+  const fwd = page.url();
+  const fwdScreen = NEUTRAL.test(fwd) ? null : await screenOf(page);
+  const fwdBody = NEUTRAL.test(fwd) ? "" : await text(page, "#app");
+  check(NEUTRAL.test(fwd) || (fwdScreen === null && !/in month \d+ without housing|sin vivienda/.test(fwdBody)),
+    `${name}: Forward from the neutral page shows no answer and no finished page (${fwd}, screen ${fwdScreen})`);
+
+  /* E. Escape twice, part way through. */
+  await start();
+  await page.click("#app button.primary:not([disabled])"); await page.waitForTimeout(60);
+  for (let i = 0; i < 3; i++) { await answerHere(page); await pressNext(page); }
+  const quiet2 = asked;
+  await page.keyboard.press("Escape"); await page.keyboard.press("Escape");
+  await reach(page, NEUTRAL);
+  check(NEUTRAL.test(page.url()) && asked === quiet2, `${name}: Escape twice leaves at once and asks nothing (${page.url()})`);
+  await page.goBack({ waitUntil: "load" }).catch(() => {});
+  check(page.url() === `${BASE}/about`, `${name}: Back after Escape twice is the page before the assessment (${page.url()})`);
+
+  /* F. Start over, then Back leaves the page as it always did. */
+  await start();
+  await page.click("#app button.primary:not([disabled])"); await page.waitForTimeout(60);
+  for (let i = 0; i < 3; i++) { await answerHere(page); await pressNext(page); }
+  await traverse(page, -4);
+  check(!!(await page.$("#confirmask")), `${name}: Back to before the first question asks "Start over?" again`);
+  await page.click("#confirmask button.secondary"); await page.waitForTimeout(300);
+  check((await screenOf(page)) === null && !!(await page.$('#app input[name="mode"]')), `${name}: "Erase and start over" is the first screen`);
+  const quiet3 = asked;
+  await page.goBack({ waitUntil: "load" }).catch(() => {});
+  check(page.url() === `${BASE}/about` && asked === quiet3, `${name}: Back after starting over leaves the page and asks nothing (${page.url()})`);
+
+  /* G. A reload the person agrees to starts clean, and Back then leaves. */
+  await start();
+  await page.click("#app button.primary:not([disabled])"); await page.waitForTimeout(60);
+  for (let i = 0; i < 3; i++) { await answerHere(page); await pressNext(page); }
+  stay = false;
+  const quiet4 = asked;
+  await tryReload();
+  await page.waitForSelector('#app input[name="mode"]');
+  await page.waitForTimeout(300);
+  check(asked === quiet4 + 1 && (await screenOf(page)) === null, `${name}: agreeing to the reload starts at the first screen`);
+  await page.goBack({ waitUntil: "load" }).catch(() => {});
+  check(page.url() === `${BASE}/about`, `${name}: Back after that reload leaves the page (${page.url()})`);
+
+  /* H. A phone link and the samples ask nothing. */
+  stay = true;
+  await start();
+  await page.click("#app button.primary:not([disabled])"); await page.waitForTimeout(60);
+  for (let i = 0; i < 2; i++) { await answerHere(page); await pressNext(page); }
+  const quiet5 = asked;
+  await page.evaluate(() => {
+    const a = document.createElement("a"); a.href = "tel:911"; a.id = "probe-tel"; a.textContent = "911";
+    document.querySelector("#app").append(a);
+  });
+  await page.click("#probe-tel").catch(() => {});
+  await page.waitForTimeout(400);
+  check(asked === quiet5 && BY_ID.has(await screenOf(page)), `${name}: a phone link asks nothing and the question stays (asked ${asked - quiet5})`);
+  stay = false;
+  await page.goto(`${BASE}/assessment#sample`, { waitUntil: "load" }).catch(() => {});
+  await page.waitForTimeout(300);
+  const quiet6 = asked;
+  await tryReload();
+  check(asked === quiet6 && /^#sample/.test(new URL(page.url()).hash) && (await text(page, "#app")).length > 500,
+    `${name}: a reload on a sample asks nothing (asked ${asked - quiet6}, screen ${await screenOf(page)}, ${page.url()})`);
+
+  /* I. With the Feedback dialog open, one press on Leave quickly still leaves.
+     The dialog's backdrop used to sit on top of the button, so a press closed
+     the dialog and the person was still on the page. */
+  stay = true;
+  await start();
+  await page.click("#app button.primary:not([disabled])"); await page.waitForTimeout(60);
+  for (let i = 0; i < 2; i++) { await answerHere(page); await pressNext(page); }
+  await page.click('[data-gd-flag="open"]');
+  await page.waitForSelector(".gd-flag-wrap:not([hidden]) .gd-flag-panel");
+  const spot = await page.evaluate(() => {
+    const b = document.querySelector(".quickexit").getBoundingClientRect();
+    const x = b.left + b.width / 2, y = b.top + b.height / 2;
+    const e = document.elementFromPoint(x, y);
+    const panel = document.querySelector(".gd-flag-panel").getBoundingClientRect();
+    return { x, y, onTop: !!(e && e.closest(".quickexit")), clearOfPanel: b.top >= panel.bottom || b.left >= panel.right };
+  });
+  check(spot.onTop, `${name}: Leave quickly is on top of the open Feedback dialog`);
+  check(spot.clearOfPanel, `${name}: and it covers none of the dialog's own box`);
+  const quiet7 = asked;
+  await page.mouse.click(spot.x, spot.y);
+  await reach(page, NEUTRAL);
+  check(NEUTRAL.test(page.url()) && asked === quiet7, `${name}: one press leaves with the Feedback dialog open (${page.url()})`);
+
+  failures.push(...errors);
+  await ctx.close();
+}
+
+/* ---------------------------------------------------------------------------
+   A THUMB NEVER SAYS WHAT SOMEBODY ANSWERED (v0.105.4). The thumbs under a
+   question send which question it was. A question that is only asked after a
+   certain answer gives that answer away by its name alone: the question about
+   help leaving is asked only of someone who said a person is hurting them.
+   So on those questions the thumb says "a follow-up question" and no more,
+   and on a question everybody is asked it still names the question, which is
+   the whole use of it.
+--------------------------------------------------------------------------- */
+async function thumbs(browser, B) {
+  const name = `${B} thumbs`;
+  const log = [];
+  const { ctx, page, errors } = await open(browser, name, { log });
+  const everyone = new Set(INSTRUMENT.core.filter((i) => i.askWhen === undefined).map((i) => i.id));
+  const gated = ALL_ITEMS.map((i) => i.id).filter((id) => !everyone.has(id));
+  const sent = () => log.filter((p) => p.path === PATH("feedback")).map((p) => p.body);
+  const thumb = async () => {
+    await page.click("#app .raterow .ratebtn >> nth=1");
+    await page.waitForFunction(() => !document.querySelector("#app .raterow .ratebtn"));
+    await page.waitForTimeout(100);
+  };
+  await page.goto(`${BASE}/assessment`, { waitUntil: "load" });
+  await page.waitForSelector('#app input[name="mode"]');
+  await page.check('#app input[name="mode"][value="assessor_administered"]');
+  await page.click("#app button.primary:not([disabled])"); await page.waitForTimeout(60);
+  const first = await screenOf(page);
+  await thumb();
+  check(everyone.has(first) && sent().length === 1 && sent()[0].includes(`#item=${first}`),
+    `${name}: on a question everybody is asked, the thumb names the question (${first})`);
+  /* Say "yes, someone is hurting me", which opens the questions only a person
+     who said so is asked, and press the thumb on every one of them. */
+  let pressed = 0;
+  const seenGated = [];
+  for (let i = 0; i < 12; i++) {
+    const id = await screenOf(page);
+    if (!BY_ID.has(id)) break;
+    if (id === "safety_fleeing_violence") await page.check('#app input[name="answer"][value="yes"]');
+    else await answerHere(page);
+    if (gated.includes(id)) { seenGated.push(id); await thumb(); pressed++; }
+    await pressNext(page);
+  }
+  const bodies = sent().slice(1);
+  check(pressed >= 1 && bodies.length === pressed, `${name}: reached ${pressed} question(s) asked only after an answer (${seenGated.join(", ")}), one rating sent for each`);
+  const leaked = gated.filter((id) => bodies.some((b) => b.includes(id)));
+  check(leaked.length === 0, `${name}: no rating names a question that is asked only after an answer (named: ${leaked.join(", ") || "none"})`);
+  check(bodies.every((b) => /"page_url":"\/assessment"/.test(b) && /thumbs down/.test(b)),
+    `${name}: those ratings still say up or down, and the page`);
+  failures.push(...errors);
+  await ctx.close();
+}
+
 for (const B of BROWSERS) {
   const browser = await pw[B].launch();
   await Promise.all([
@@ -304,7 +605,10 @@ for (const B of BROWSERS) {
     backendDown(browser, B, "silent"),
     offline(browser, B, "middle"),
     offline(browser, B, "end"),
-    clock(browser, B)
+    clock(browser, B),
+    leaving(browser, B, "en"),
+    leaving(browser, B, "es"),
+    thumbs(browser, B)
   ].map((p) => p.catch((e) => failures.push(`${B}: a check crashed: ${String(e).slice(0, 300)}`))));
   await browser.close();
 }
@@ -316,4 +620,5 @@ if (failures.length) {
   process.exit(1);
 }
 console.log(`resilience gate passed: ${passed.length} checks in ${BROWSERS.join(", ")} (storage refused two ways, ` +
-  "backend refused / 500 / silent, offline mid-assessment and at the end, a month-end evening clock)");
+  "backend refused / 500 / silent, offline mid-assessment and at the end, a month-end evening clock, " +
+  "leaving by accident in English and Spanish, what a thumb sends)");

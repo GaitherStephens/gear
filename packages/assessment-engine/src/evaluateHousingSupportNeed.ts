@@ -1,6 +1,6 @@
 import { CORE, SHELTER_EQUIVALENT_SITUATIONS, isUnderNinetyDayStay, type InstrumentSpec } from "@heat/instrument-schema";
 import type { RuleRef, SupportNeedResult } from "@heat/output-schema";
-import { type AssessmentInput, getAnswer, isMissing, answeredNumber, answeredEquals, answeredValue } from "./answers.js";
+import { type AssessmentInput, getAnswer, isMissing, answeredNumber, answeredBoundedNumber, answeredEquals, answeredValue } from "./answers.js";
 
 /**
  * Housing Support Need, CONSTRUCT v2 (mortality-anchored, rule-based).
@@ -66,7 +66,19 @@ export function evaluateHousingSupportNeed(
   };
 
   const yes = (id: string) => answeredEquals(getAnswer(input, id), "yes");
-  const months = answeredNumber(getAnswer(input, CORE.monthsHomeless3yr));
+  /* THE 3-YEAR TOTAL IS READ THROUGH THE ONE READER OF A BOUND (v0.105.4).
+     "More than a year, I am not sure how many months" is an answered state
+     whose value is a phrase, and the instrument says every rule that reads the
+     total reads 13 from it, the bottom of the range. Until v0.105.4 this line
+     used answeredNumber(), which returns nothing for a phrase, so SN-R4, SN-R5
+     and SN-R9 never saw the months: a person who had slept outside for over a
+     year came out Standard where a typed 13 came out Intensive, and the page
+     still said "Answers complete: yes". The chronicity engine, the condition
+     evaluator and the cross-checks already read it this way. The floor is read
+     as a floor and nothing more: a threshold above 13 is not met by it.
+     boundedParity.test.ts holds the named answer to a typed 13 on every
+     profile the suite has. */
+  const months = answeredBoundedNumber(CORE.monthsHomeless3yr, getAnswer(input, CORE.monthsHomeless3yr)).value;
   const crisis = answeredNumber(getAnswer(input, CORE.crisisContacts12mo));
   const unsheltered = answeredEquals(getAnswer(input, CORE.livingSituation), "unsheltered");
   /* Emergency shelter and the two answers 578.3 "homeless" (1)(ii) folds into

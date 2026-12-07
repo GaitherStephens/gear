@@ -1212,9 +1212,13 @@ footer.site a { display: inline-flex; align-items: center; min-height: 24px; }
   }
 }
 
-/* Quick exit (safety affordance) */
+/* Quick exit (safety affordance).
+   ABOVE EVERYTHING, THE FEEDBACK DIALOG INCLUDED (v0.105.4). The dialog's
+   backdrop is at 9999 (heat-flag.css) and used to sit on top of this button,
+   so a person typing feedback from a safety question had to close the dialog
+   before they could leave. One press must always leave. */
 .quickexit {
-  position: fixed; right: 16px; bottom: 16px; z-index: 60;
+  position: fixed; right: 16px; bottom: 16px; z-index: 10000;
   display: inline-flex; align-items: center; gap: 8px;
   padding: 10px 16px; min-height: 44px;
   background: var(--card-bg); color: var(--fg);
@@ -1226,6 +1230,10 @@ footer.site a { display: inline-flex; align-items: center; min-height: 24px; }
 .quickexit .radio__icon { color: inherit; }
 .quickexit .radio__icon svg { width: 17px; height: 17px; }
 .quickexit:hover, .quickexit:focus-visible { border-color: var(--cyan); }
+/* ...and the dialog stops short of the button, so on a small phone the button
+   covers no part of the dialog either. 64px is the button and its gap. */
+body:has(.quickexit) .gd-flag-wrap { padding-bottom: calc(1rem + 64px + env(safe-area-inset-bottom, 0px)); }
+body:has(.quickexit) .gd-flag-panel { max-height: min(85vh, calc(100vh - 2rem - 64px - env(safe-area-inset-bottom, 0px))); }
 
 /* Brand mark + section icons + back-to-top (2026 polish pass) */
 .brandmark { display: inline-flex; align-items: center; gap: 8px; }

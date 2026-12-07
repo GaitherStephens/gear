@@ -76,9 +76,14 @@ said `available` plus a note.
 }
 ```
 
-**The keys are the intervention types GEAR can name**, and there are exactly
-seven: `psh`, `rrh`, `th`, `emergency_shelter`, `safe_haven`,
-`prevention_diversion`, `street_outreach`. An unknown key is a BUILD ERROR, not
+**The keys are the intervention types a configuration may list**, and there are
+exactly seven: `psh`, `rrh`, `th`, `emergency_shelter`, `safe_haven`,
+`prevention_diversion`, `street_outreach`. **Five of them can appear on a
+result today**: `psh`, `rrh`, `th`, `emergency_shelter` and
+`prevention_diversion`. No rule produces `safe_haven` or `street_outreach` yet
+(`buildInterventionDiscussionSet.ts`), so marking either one offered or not
+offered changes nothing a person sees; the community's settings list still
+shows the line. An unknown key is a BUILD ERROR, not
 a warning, for the reason every anchor in the deployment builder fails loud: a
 community that types `safehaven` and gets a silent no-op has configured nothing
 and believes it has configured something.
