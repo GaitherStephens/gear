@@ -134,7 +134,7 @@
 <div class="qitem" id="ii-b-12-privacy-protections-a-g">
   <h3>II.B.12 Privacy protections (a-g)</h3>
   <p class="qhelp"><b>What the notice requires:</b> Adequate privacy protection of all participant information: written consent policies (a); participants free to decide what they provide (b); no denial of assessment or services because a participant refuses to provide certain pieces of information, UNLESS that information is necessary to establish or document program eligibility under the applicable program regulation (c); no denial for refusing to share data (d); no denial on the basis of being a survivor, and PII kept secure (e); no required disclosure of a specific disability or diagnosis (f); participants must be informed of the ability to file a nondiscrimination complaint (g)</p>
-  <p class="qhelp"><b>Where GEAR stands:</b> Satisfied in beta (memory-only, nothing transmitted; independently verified 2026-09-01 by instrumenting the browser network layer); diagnosis disclosure never requested (event history only); complaint pointer is a localConfig slot the CoC fills. <b>v0.65.0 added the public statement</b>, which was the gap: the behaviour was right and no page said so, including what the site DOES load (on /assessment, two bare counts and nothing else; on the other pages, Google Analytics with a first-party cookie, a page-view record, page-speed numbers and error reports; session replay off everywhere; a Global Privacy Control signal stops Analytics and the error reports, not the counts, the page-view record or the page-speed numbers)</p>
+  <p class="qhelp"><b>Where GEAR stands:</b> Satisfied in beta (memory-only, nothing transmitted; checked by us on 2026-09-01 by recording every network call the page's script made, and since 2026-09-04 by our own browser test, which intercepts every request on every change); diagnosis disclosure never requested (event history only); complaint pointer is a localConfig slot the CoC fills. <b>v0.65.0 added the public statement</b>, which was the gap: the behaviour was right and no page said so, including what the site DOES load (on /assessment, two bare counts and nothing else; on the other pages, Google Analytics with a first-party cookie, a page-view record, page-speed numbers and error reports; session replay off everywhere; a Global Privacy Control signal stops Analytics and the error reports, not the counts, the page-view record or the page-speed numbers)</p>
   <p class="qhelp"><b>Where to check it:</b> Memory-only mode; <code>PROHIBITED_SCORING_TERMS</code>; <code>appealsContact</code>; /about#rights and the landing page</p>
 </div>
 <div class="qitem" id="ii-b-13-data-security-protections">
@@ -235,11 +235,11 @@
     <p class="attrib">Created by Gaither Stephens · <a href="https://gaitherdyn.com">GaitherDyn.com</a> · <a href="https://gaitherresearch.org">GaitherResearch.org</a> · <a href="https://gaitherstephens.com">GaitherStephens.com</a></p>
     <p class="hudnote">GEAR is not approved or endorsed by HUD. It is a free housing assessment in public beta. Each community decides how to use it.</p>
     <p class="asisnote"><a href="/about#as-is">Offered as is: read the limits</a></p>
-    <div>© 2026 Gaither Stephens · <span class="ver">GEAR v0.106.0</span><span class="ver relcand"> · Public beta</span></div>
+    <div>© 2026 Gaither Stephens · <span class="ver">GEAR v0.106.1</span><span class="ver relcand"> · Public beta</span></div>
   </div>
 </footer>
 <button type="button" class="flagfab noprint" data-gd-flag="open" aria-label="Send feedback or flag a problem"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21.5V3.5"/><path d="M5 4.5h13.5l-2.8 4 2.8 4H5z"/></svg>Feedback</button>
-<script id="gd-flag-config" type="application/json">{"site":"housingtriage.org","version":"0.106.0"}</script>
+<script id="gd-flag-config" type="application/json">{"site":"housingtriage.org","version":"0.106.1"}</script>
 <script src="/prefs.js?v=7b468793" defer></script>
 <script src="/heat-flag.js?v=bba48388" defer></script>
 <script src="/glossary.js?v=d65bcfa6" defer></script>

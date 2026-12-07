@@ -450,7 +450,7 @@ export interface PrioritizationFacts {
      mustAskRatherThanInherit  Items a record left ABSENT that this session has
                                to ask rather than inherit. Today that is the
                                two elements of 24 CFR 578.3 "homeless" (4) that
-                               no FY2026 HMIS element holds, on a session
+                               an HMIS record does not hold at project start, on a session
                                carrying a report of fleeing. A form that never
                                asked a question is a fact about the form.
 

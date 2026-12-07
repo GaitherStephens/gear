@@ -132,7 +132,7 @@
   <h3>The disagreements, in both directions</h3>
   <p class="qhelp"><b>GEAR more inclusive than HUD's derivation:</b> About 590 records. About 450 where GEAR returns "likely meets, documentation incomplete" because the current situation is unconfirmed and HUD's derivation returns no, and about 140 where a GEAR pathway rule fires and HUD's derivation returns no</p>
   <p class="qhelp"><b>GEAR less inclusive than HUD's derivation:</b> About 510 records, every one of them a GEAR "does not currently appear to meet" against a HUD yes</p>
-  <p class="qhelp"><b>By rule, on the disagreeing side:</b> About 450 CH-R10, likely meets with the situation unconfirmed, against a HUD no. About 340 CH-R8, the current situation on the record is housed or staying with others, against a HUD yes. About 230 CH-R1b, the recall tolerance applied, against a HUD no. About 150 CH-R8b, transitional housing, against a HUD yes. About 140 CH-R4, a pathway met, against a HUD no. Fewer than 100 CH-R9b, a facility stay of 90 days or more, against a HUD yes. A session can carry more than one rule, so these counts sum above the total</p>
+  <p class="qhelp"><b>By rule, on the disagreeing side:</b> About 450 CH-R10, likely meets with the situation unconfirmed, against a HUD no. About 340 CH-R8, the current situation on the record is housed or staying with others, against a HUD yes. About 230 CH-R1b, the recall tolerance applied, against a HUD no. About 150 CH-R8b, transitional housing, against a HUD yes. About 140 CH-R4, a pathway met, against a HUD no. Fewer than 100 CH-R9b, a facility stay of 90 days or more, against a HUD yes. These rows overlap: one record can count under more than one rule. CH-R1b never decides a result by itself. Every record it is counted on here was decided by CH-R10 or CH-R4 and is counted there too, so these counts add up to more than the about 1,100 disagreements</p>
   <p class="qhelp"><b>Three of these are deliberate readings, not errors:</b> CH-R8b: GEAR holds that transitional housing is category 1 literally homeless and that transitional housing time does not count toward chronic homelessness, because 24 CFR 578.3 names only the street, a safe haven and an emergency shelter. CH-R10: GEAR will not print a clean "meets" when the current situation is unconfirmed. CH-R8: where the record's living situation field is a housed situation and the dependent fields nonetheless establish literal homelessness at entry, the two systems read the same three fields differently. That last one is the clearest difference in the study and is open in the register rather than left silent</p>
 </div>
 <div class="qitem" id="unresolved">
@@ -159,7 +159,8 @@
 <div class="qitem" id="category">
   <h3>HUD homeless category</h3>
   <p class="qhelp"><b>Pooled:</b> About 190,000 category 1 literally homeless, about 6,400 not HUD homeless, about 100,000 unable to determine</p>
-  <p class="qhelp"><b>Category 2 and category 4 are never returned from this mapping:</b> Neither is a defect in GEAR; both are absences in HMIS. The item behind category 2 corresponds to a field not collected at project start. Category 4 is conjunctive and HMIS answers the first element and neither of the other two: about 5,000 sessions reached the test and returned unable to determine on elements no HMIS field holds</p>
+  <p class="qhelp"><b>Category 2 and category 4 are never returned from this mapping:</b> Neither is a defect in GEAR; both are absences in HMIS. The item behind category 2 corresponds to a field not collected at project start. Category 4 needs all three of its elements: fleeing, no other residence, and no resources or support networks to obtain other permanent housing (24 CFR 578.3). HMIS asks the first at project start. It asks the third in HUD's own words in one place only, 4.12 Current Living Situation Dependent D, and the study reads that answer from the contact record nearest entry, within 30 days. It asks the second nowhere</p>
+  <p class="qhelp"><b>Category 4, measured again on 2026-12-07:</b> About 5,000 sessions reported fleeing and reached the category 4 test. Dependent D was on the record for fewer than 100 of them, because HMIS asks it only at a contact, only for someone in a housed or other non-homeless situation, and only when they must leave within 14 days. Where it said they have the resources, category 4 was ruled out (fewer than 100). Where it said they lack them, the second element was still missing. So about 5,000 still return unable to determine, the same as before Dependent D was read. Re-run with GEAR version 0.106.1, instrument 0.43.0-pilot, over the same records; the category totals above came out the same. GEAR itself asks both missing questions rather than read a record's silence as an answer</p>
 </div>
 <div class="qitem" id="outcomes">
   <h3>Housing outcomes</h3>
@@ -227,11 +228,11 @@
     <p class="attrib">Created by Gaither Stephens · <a href="https://gaitherdyn.com">GaitherDyn.com</a> · <a href="https://gaitherresearch.org">GaitherResearch.org</a> · <a href="https://gaitherstephens.com">GaitherStephens.com</a></p>
     <p class="hudnote">GEAR is not approved or endorsed by HUD. It is a free housing assessment in public beta. Each community decides how to use it.</p>
     <p class="asisnote"><a href="/about#as-is">Offered as is: read the limits</a></p>
-    <div>© 2026 Gaither Stephens · <span class="ver">GEAR v0.106.0</span><span class="ver relcand"> · Public beta</span></div>
+    <div>© 2026 Gaither Stephens · <span class="ver">GEAR v0.106.1</span><span class="ver relcand"> · Public beta</span></div>
   </div>
 </footer>
 <button type="button" class="flagfab noprint" data-gd-flag="open" aria-label="Send feedback or flag a problem"><svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21.5V3.5"/><path d="M5 4.5h13.5l-2.8 4 2.8 4H5z"/></svg>Feedback</button>
-<script id="gd-flag-config" type="application/json">{"site":"housingtriage.org","version":"0.106.0"}</script>
+<script id="gd-flag-config" type="application/json">{"site":"housingtriage.org","version":"0.106.1"}</script>
 <script src="/prefs.js?v=7b468793" defer></script>
 <script src="/heat-flag.js?v=bba48388" defer></script>
 <script src="/glossary.js?v=d65bcfa6" defer></script>

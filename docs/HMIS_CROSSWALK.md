@@ -5,7 +5,8 @@
 Status: r1, 2026-09-03. Pinned to GEAR v0.66.0, instrument 0.31.0-pilot.
 r3, 2026-12-07: the one item added since (`safety_other_housing_resources`) is
 mapped and the summary counts in section 6 are for instrument 0.43.0-pilot; see
-the r3 note at the end.
+the r3 note at the end. r4, 2026-12-07: 4.12 Dependent D is the same element as
+`safety_other_housing_resources`, in HUD's own words; see the r4 note at the end.
 **Read the r2 revision note at the end before using this document against
 instrument 0.36.0-pilot or 0.37.0-pilot: three rows have moved, and two of them
 will corrupt a pre-fill if the old text is followed. Sections 5.4 and 5.5 were added at
@@ -142,9 +143,14 @@ then). It is the third element of 24 CFR 578.3 "homeless" (4): whether the perso
 lacks the resources or support networks to obtain other permanent housing. GEAR
 asks it only after a yes to `safety_fleeing_violence`, so any answer to it, a
 decline included, tells a reader of the record that the person said they are
-fleeing. 4.12 Dependent D asks a similar question, but only when 4.12 Field 2 is a
-non-homeless situation (section 2.3). For the same reason as `dv_provider_pref`
-and the Category 4 value in section 2.3, keep it out of HMIS.
+fleeing. 4.12 Dependent D asks the same element in the regulation's own words
+("Does individual or family have resources or support networks to obtain other
+permanent housing?"), but only on a contact record, only when 4.12 Field 2 is a
+non-homeless situation, and only after a yes to leaving within 14 days (section
+2.3). Read the other way, a Dependent D answer already on a record is element
+(iii), and the HMIS study reads it (r4 note). Writing a GEAR answer out to it is
+a different matter: for the same reason as `dv_provider_pref` and the Category 4
+value in section 2.3, keep it out of HMIS.
 
 ## 1.2 Living situation, history and the chronic homelessness arithmetic
 
@@ -633,7 +639,7 @@ rather than "meets."
 |---|---|---|
 | Dependent B | Going to have to leave current living situation within 14 days? | **Collected.** yes to 1, no to 0, unknown to 8, declined to 9, not asked to 99 |
 | Dependent C | Has a subsequent residence been identified? | Not collected |
-| Dependent D | Resources or support networks to obtain other permanent housing? | Not collected for 4.12. `safety_other_housing_resources` asks the same idea on the safety path only, and is DO NOT MAP (section 1.1) |
+| Dependent D | Resources or support networks to obtain other permanent housing? | Not collected for 4.12. `safety_other_housing_resources` asks the same element, 24 CFR 578.3 "homeless" (4)(iii), on the safety path only, and writing it here is DO NOT MAP (section 1.1). Read into GEAR, a Dependent D answer on a record is element (iii) (r4 note) |
 | Dependent E | Lease or ownership interest in a permanent housing unit in the last 60 days? | Not collected |
 | Dependent F | Moved 2 or more times in the last 60 days? | Not collected |
 
@@ -1096,9 +1102,11 @@ results wait for the last one to be confirmed. `source` is not `provenance`:
 provenance says what kind of evidence stands behind an answer, source says how
 it got into this session.
 
-**2. An absence is never inherited on the elements no record holds.** Where a
-session carries a report of fleeing, `natural_support` and
-`safety_other_housing_resources` are ASKED. A record-sourced absence on either
+**2. An absence is never inherited on the elements a record does not hold at
+project start.** Where a session carries a report of fleeing, `natural_support`
+and `safety_other_housing_resources` are ASKED. (Element (iii) can arrive on a
+4.12 contact record as Dependent D; then it is an answer from a record and goes
+on the confirmation list like any other. Element (ii) has no HMIS element.) A record-sourced absence on either
 is dropped back to unanswered by `runAssessment` itself, at the pipeline entry
 and beside the pruning rule, so the guarantee belongs to the standard rather
 than to whichever client remembered it. The payload names them in
@@ -1252,3 +1260,28 @@ page generator (`tools/build-evidence-pages.mjs`) now counts the items from the
 instrument file, prints the instrument version beside the count, fails the build
 if the four fidelity counts do not add up to that count, and fails it if any
 item has no row in section 1, so this cannot drift quietly again.
+
+### r4 note, 2026-12-07: 4.12 Dependent D is element (iii) in HUD's own words
+
+24 CFR 578.3 "homeless" (4)(iii) reads "Lacks the resources or support networks,
+e.g., family, friends, and faith-based or other social networks, to obtain other
+permanent housing." FY2026 Data Dictionary 4.12 Dependent D asks "Does individual
+or family have resources or support networks to obtain other permanent
+housing?" The same element in the same words, asked as "have" rather than
+"lacks" and without the examples. The r3 note called it a similar question; it is
+the same one. Two things limit it, and both are in the dictionary: it is on a
+contact record (4.12 is collected at the time of contact, not at project start),
+and it is asked only when Field 2 is a non-homeless situation and Dependent B
+(leaving within 14 days) is yes.
+
+What changed: the HMIS study now reads Dependent D into
+`safety_other_housing_resources` in its base mapping, from the 4.12 record
+nearest project start, within 30 days (pooled result on /study). Dependent C
+still is not read into `natural_support` in the base mapping (NR-14 stands):
+"Has a subsequent residence been identified?" is element (ii) of paragraph (2),
+the imminent-loss category, and paragraph (4)(ii) asks something else, "Has no
+other residence." No FY2026 element asks that.
+
+What did not change: writing a GEAR answer to Dependent D stays DO NOT MAP
+(section 1.1), and in GEAR itself a record's silence on either element is still
+never inherited (section 5.4, rule 2).

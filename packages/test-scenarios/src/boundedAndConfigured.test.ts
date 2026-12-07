@@ -182,7 +182,7 @@ describe("IR-48: the support-need floor is reported beside indeterminate and cha
 
 /* ------------------------------- IR-49 ---------------------------------- */
 describe("IR-49: a pre-filled session asks the two Category 4 elements rather than inheriting an absence", () => {
-  it("the two elements are the ones no FY2026 HMIS element holds", () => {
+  it("the two elements are the ones an HMIS record does not hold at project start", () => {
     expect([...CATEGORY_4_ELEMENTS_NOT_IN_ANY_RECORD])
       .toEqual(["natural_support", "safety_other_housing_resources"]);
   });
@@ -264,6 +264,71 @@ describe("IR-49: a pre-filled session asks the two Category 4 elements rather th
     const base = mapping.slice(0, mapping.indexOf("if (opts.useCurrentLivingSituationDependents)"));
     expect(base).toContain('put("natural_support", NOT_ASKED)');
     expect(base).not.toContain("clsSubsequentResidence");
+  });
+
+  /* D-202 (2026-12-07). The study's base mapping reads 4.12 Dependent D into
+     safety_other_housing_resources: Dependent D asks element (iii) of 24 CFR
+     578.3 "homeless" (4) in the regulation's own words. Dependent C stays out
+     (NR-14, above). This pins the mapping by running it, not by reading it:
+     a record, through the mapper, through the real engine. The live rule
+     above is untouched: the study's sessions carry no record source, and a
+     live pre-fill still asks both elements rather than inherit an absence. */
+  it.skipIf(!existsSync(MAPPING))("4.12 Dependent D is read into element (iii) in the study's base mapping, and decides only what it can (D-202; skipped where the study harness is not present)", async () => {
+    const m = await import(/* @vite-ignore */ MAPPING.href);
+    const row = (over: Record<string, unknown>) => ({
+      person: 0, household: 0, projectType: 4, entryDays: 20400, relationshipToHoH: 1,
+      livingSituation: 335, lengthOfStay: 2, losUnderThreshold: null, previousStreetESSH: null,
+      dateToStreetESSHDays: null, timesHomeless: 1, monthsHomeless: 101, disablingCondition: 0,
+      exitDays: null, destination: null, dvSurvivor: 1, currentlyFleeing: 1, incomeAnySource: 0,
+      clsLeave14Days: null, clsSubsequentResidence: null, clsResourcesToObtain: null,
+      hhAdults: 1, hhChildren: 0, hhUnknownAge: 0, ageAtEntry: 30, veteranHousehold: 0,
+      raceGroup: "", sex: null, inScope: true, ...over
+    });
+    const mapped = (over: Record<string, unknown>, variant = false) =>
+      m.mapEnrollment(row(over), { useCurrentLivingSituationDependents: variant }).input.answers;
+    const run = (over: Record<string, unknown>) => {
+      const input = m.mapEnrollment(row(over)).input;
+      return runAssessment({ ...input, instrumentVersion: instrument.instrumentVersion }, instrument, demoConfig);
+    };
+
+    /* The mapping itself, every code the dictionary allows and the blank. */
+    expect(mapped({ clsResourcesToObtain: 1 }).safety_other_housing_resources.answer).toEqual({ state: "answered", value: "yes" });
+    expect(mapped({ clsResourcesToObtain: 0 }).safety_other_housing_resources.answer).toEqual({ state: "answered", value: "no" });
+    expect(mapped({ clsResourcesToObtain: 8 }).safety_other_housing_resources.answer).toEqual({ state: "unknown" });
+    expect(mapped({ clsResourcesToObtain: 9 }).safety_other_housing_resources.answer).toEqual({ state: "declined" });
+    expect(mapped({ clsResourcesToObtain: 99 }).safety_other_housing_resources.answer).toEqual({ state: "not_asked" });
+    expect(mapped({}).safety_other_housing_resources.answer).toEqual({ state: "not_asked" });
+    /* A code the dictionary does not list is not a yes or a no. */
+    expect(mapped({ clsResourcesToObtain: 2 }).safety_other_housing_resources.answer.state).not.toBe("answered");
+    /* Dependent C is never read in the base mapping, even when it says yes;
+       the labelled variant still reads it. */
+    expect(mapped({ clsSubsequentResidence: 1, clsResourcesToObtain: 1 }).natural_support.answer).toEqual({ state: "not_asked" });
+    expect(mapped({ clsSubsequentResidence: 1 }, true).natural_support.answer).toEqual({ state: "answered", value: "yes" });
+
+    /* Through the engine. Fleeing, doubled up, so Category 1 does not win and
+       the Category 4 test is reached. */
+    const ids = (p: ReturnType<typeof run>) => p.hudCategory.reasoning.map((r) => r.ruleId);
+    /* Dependent D yes: they have the resources, element (iii) is not met, so
+       Category 4 is ruled out (HC-R3b), never recorded. */
+    const has = run({ clsResourcesToObtain: 1 });
+    expect(ids(has)).toContain("HC-R3b");
+    expect(ids(has)).not.toContain("HC-R3a");
+    expect(has.hudCategory.value).not.toBe("category_4_safety");
+    /* Dependent D no: element (iii) is met, and element (ii) is still not on
+       any record, so it stays unable to determine, naming only (ii). */
+    const lacks = run({ clsResourcesToObtain: 0 });
+    expect(lacks.hudCategory.value).toBe("unable_to_determine");
+    expect(ids(lacks)).toContain("HC-R3a");
+    const r3a = lacks.hudCategory.reasoning.find((r) => r.ruleId === "HC-R3a")!.statement;
+    expect(r3a).toContain("natural_support");
+    expect(r3a).not.toContain("safety_other_housing_resources");
+    /* No 4.12 record: both elements missing, as before D-202. */
+    const none = run({});
+    expect(none.hudCategory.value).toBe("unable_to_determine");
+    expect(none.hudCategory.reasoning.find((r) => r.ruleId === "HC-R3a")!.statement).toContain("safety_other_housing_resources");
+    /* No answer from the study mapping ever reaches Category 4: element (ii)
+       has no HMIS home. */
+    for (const d of [0, 1, 8, 9, 99, null]) expect(run({ clsResourcesToObtain: d }).hudCategory.value).not.toBe("category_4_safety");
   });
 });
 

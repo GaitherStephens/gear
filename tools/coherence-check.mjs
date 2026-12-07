@@ -1211,6 +1211,10 @@ const RETIRED = [
   "Are you taking a GEAR assessment?",
   "There is nothing to pass.",
   "works out chronic homelessness status",
+  /* Principle 10 named the page-view record and stopped, while Google
+     Analytics and the error reporter ran on the same pages (claims check,
+     2026-12-07, D-202). The sentence naming them now sits between these two. */
+  "None of that says who you are. Anything you print",
 ];
 /* The tool was renamed GEAR on 2026-11-30 (v0.100.0). Every retired phrase
    that named it HEAT is retired under its new name too, so a rename cannot
@@ -1458,7 +1462,7 @@ const CANONICAL = [
     text: "<b>Public beta.</b> Offered as is.",
     on: contentPages },
   { concept: "privacy",
-    text: "Your answers stay on your device. They are never saved and never sent, and closing the page erases them. GEAR sends two bare counts: one that the assessment page was opened, one that it was finished. No answers are in them. The other pages record that a page was opened, when, and whether anyone read it. None of that says who you are. Anything you print or save is your own copy and outlives the page.",
+    text: "Your answers stay on your device. They are never saved and never sent, and closing the page erases them. GEAR sends two bare counts: one that the assessment page was opened, one that it was finished. No answers are in them. The other pages record that a page was opened, when, and whether anyone read it. None of that says who you are. Google Analytics and an error reporter also run on these pages, never on the assessment. The About page has the details. Anything you print or save is your own copy and outlives the page.",
     on: ["index.html", "about.html"] },
   { concept: "no score",
     text: "No vulnerability score, no rank, and no queue position exists anywhere in GEAR.",

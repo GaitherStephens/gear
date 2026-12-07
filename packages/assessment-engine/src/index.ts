@@ -87,7 +87,8 @@ export function runAssessment(
   localConfig: LocalConfig
 ): AssessmentResultPayload {
   /* An absence that arrived with a record is not an answer, and the two
-     Category 4 elements no HMIS element holds are dropped back to unanswered
+     Category 4 elements an HMIS record does not hold at project start are
+     dropped back to unanswered
      before anything reads them (IR-49). Applied here, at the pipeline entry
      and beside the pruning rule, so every consumer gets it rather than only
      the client that remembered. Idempotent: it deletes, it never writes. */

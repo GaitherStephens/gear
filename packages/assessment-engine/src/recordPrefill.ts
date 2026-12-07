@@ -13,7 +13,12 @@ import { type AssessmentInput, getAnswer, answeredEquals } from "./answers.js";
    currently fleeing violence. About 5,000 of them reached the Category 4 test and
    returned unable to determine under HC-R3a, on elements (ii) "has no other
    residence" and (iii) "lacks the resources or support networks to obtain
-   other permanent housing". No FY2026 HMIS element holds either one. The
+   other permanent housing". Nothing collected at project start holds either
+   one. (ii) has no FY2026 HMIS element at all. (iii) is asked in the same
+   words by 4.12 Current Living Situation Dependent D, but only at a contact,
+   only for someone in a non-homeless situation who must leave within 14 days,
+   and so almost never for this population: re-measured 2026-12-07 (D-202),
+   fewer than 100 of the about 5,000 carried it. The
    record had nothing to say, and the session inherited that nothing as though
    it were a finished answer: 27.1 percent of every fleeing report in the
    study, on the one paragraph of the definition written for survivors.
@@ -53,9 +58,13 @@ import { type AssessmentInput, getAnswer, answeredEquals } from "./answers.js";
     session that is not a pre-fill has always been. */
 export type AnswerSource = "asked" | "record";
 
-/** The two elements of 24 CFR 578.3 "homeless" (4) that no FY2026 HMIS element
-    holds, and that a pre-filled session therefore asks rather than inherits
-    whenever a report of fleeing is on the record. */
+/** The two elements of 24 CFR 578.3 "homeless" (4) that an HMIS record does not
+    hold at project start, and that a pre-filled session therefore asks rather
+    than inherits whenever a report of fleeing is on the record. (The name is
+    older than D-202: element (iii) can arrive from a 4.12 Dependent D answer
+    on a contact record, and then it is an answer from a record, shown for
+    confirmation like any other. What this list stops is an ABSENCE being
+    inherited, and that is unchanged.) */
 export const CATEGORY_4_ELEMENTS_NOT_IN_ANY_RECORD: readonly string[] = [
   CORE.naturalSupport,
   "safety_other_housing_resources"
@@ -85,9 +94,9 @@ export function buildRecordPrefillReport(input: AssessmentInput): RecordPrefillR
       const a = getAnswer(input, id);
       /* An answer the person gave in this session needs nothing. An answer
          from a record needs confirming, and is already on the list above. What
-         is named here is the ABSENCE that arrived with the record: no FY2026
-         element carries these two, so a pre-filled session reaches them with
-         nothing, and nothing is not an answer. */
+         is named here is the ABSENCE that arrived with the record: nothing
+         collected at project start carries these two, so a pre-filled session
+         reaches them with nothing, and nothing is not an answer. */
       return a.state !== "answered" && sourceOf(input, id) === "record";
     });
 

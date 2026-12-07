@@ -158,7 +158,7 @@ positions. `tools/language-check.mjs` holds the person-first rule and
 
 ### 10. Your answers stay with you
 
-> Your answers stay on your device. They are never saved and never sent, and closing the page erases them. GEAR sends two bare counts: one that the assessment page was opened, one that it was finished. No answers are in them. The other pages record that a page was opened, when, and whether anyone read it. None of that says who you are. Anything you print or save is your own copy and outlives the page.
+> Your answers stay on your device. They are never saved and never sent, and closing the page erases them. GEAR sends two bare counts: one that the assessment page was opened, one that it was finished. No answers are in them. The other pages record that a page was opened, when, and whether anyone read it. None of that says who you are. Google Analytics and an error reporter also run on these pages, never on the assessment. The About page has the details. Anything you print or save is your own copy and outlives the page.
 
 **What keeps it.** There is no server to store an answer in: the assessment
 runs in the browser and the record lives in memory only. That claim is measured
