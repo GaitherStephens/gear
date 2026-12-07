@@ -17,6 +17,12 @@
          noticeUntil. After that date this gate FAILS while either is still
          anywhere, which is how the notice comes off on time;
      (c) internalIdentifiers in configs/rename.json: machine keys that keep the old name, each with its reason.
+         An entry is a fixed `text`, or a `pattern` (a regular expression) for
+         the one place a minifier renames the code around the name: the
+         variable in standard:m.literal("HEAT") is whatever esbuild picked for
+         that build. A pattern must contain the old name itself, so it can
+         never become a way to allow the name in general; the self-test below
+         proves it lets that shape through and nothing near it.
    Environment variable names (HEAT_*) never match: the pattern needs a word
    boundary on both sides and "_" is a word character.
 
@@ -63,9 +69,17 @@ const NOTICE_TEXTS = [R.notice?.en, R.notice?.es, R.titleSuffix].filter(Boolean)
 /* The notice sentence as it appears inside a JS string or JSON value too. */
 const encodings = (t) => [t, JSON.stringify(t).slice(1, -1)];
 
+const ID_PATTERNS = R.internalIdentifiers.filter((id) => id.pattern).map((id) => {
+  if (!id.pattern.includes(OLD)) {
+    console.error(`name-check: internalIdentifiers pattern ${id.pattern} does not name "${OLD}" literally; a pattern may only widen the code around the name, never the name.`);
+    process.exit(1);
+  }
+  return new RegExp(id.pattern, "g");
+});
 function allowedOutside(s) {
   for (const t of NOTICE_TEXTS) for (const e of encodings(t)) s = blank(s, e);
-  for (const id of R.internalIdentifiers) s = blank(s, id.text);
+  for (const id of R.internalIdentifiers) if (id.text) s = blank(s, id.text);
+  for (const re of ID_PATTERNS) s = s.replace(re, (m) => " ".repeat(m.length));
   return s;
 }
 
@@ -91,6 +105,12 @@ const MUST_FAIL = [
   "What HEAT's result says",
   "Linea uno.\\nHEAT cuenta que se abrió una página.",
   "standard: \"HEAT\"",          // not the exact allowlisted spelling
+  /* The minified-literal pattern lets one shape through and nothing near it. */
+  "x.literal(\"HEAT\")",                    // no standard key
+  "label:m.literal(\"HEAT\")",              // a different key
+  "standard:m.literal(\"HEAT is here\")",   // more than the name in the literal
+  "standard:m.literal(\"HEAT\") HEAT",      // the name again beside an allowed span
+  "standard:9m.literal(\"HEAT\")",          // not an identifier
 ];
 const MUST_PASS = [
   "Have you ever needed care because of the heat? Heat stroke counts.",
@@ -99,6 +119,9 @@ const MUST_PASS = [
   "/api/heat-count",
   "GEAR is not approved or endorsed by HUD.",
   "standard:\"HEAT\"",           // allowlisted internal identifier
+  "standard:m.literal(\"HEAT\")",          // the minified schema literal, as built
+  "standard:p.literal(\"HEAT\")",          // the same after the minifier renames it
+  "{standard:$e.literal(\"HEAT\"),id:1}",  // a two-character name with $, in context
 ];
 function selftest() {
   const bad = [];

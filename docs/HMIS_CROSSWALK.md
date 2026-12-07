@@ -3,6 +3,9 @@
 > GEAR was named HEAT until 2026-11-30. This document is pinned to a version released under the old name; the name in its text has been updated, and nothing else in it moved.
 
 Status: r1, 2026-09-03. Pinned to GEAR v0.66.0, instrument 0.31.0-pilot.
+r3, 2026-12-07: the one item added since (`safety_other_housing_resources`) is
+mapped and the summary counts in section 6 are for instrument 0.43.0-pilot; see
+the r3 note at the end.
 **Read the r2 revision note at the end before using this document against
 instrument 0.36.0-pilot or 0.37.0-pilot: three rows have moved, and two of them
 will corrupt a pre-fill if the old text is followed. Sections 5.4 and 5.5 were added at
@@ -93,6 +96,7 @@ Two things in GEAR have **no HMIS code at all** and must not be flattened into 9
 | `safety_fleeing_violence` | Is someone hurting you, scaring you, or making you do things you do not want to do? | **4.11 Domestic Violence**, Field 2 and Dependent B | LOSSY |
 | `safety_leave_help` (module) | Do you want help leaving the unsafe situation? | none | NONE |
 | `dv_provider_pref` (module) | Would you rather work with an advocate? | see below | DO NOT MAP |
+| `safety_other_housing_resources` (module, added r3) | Could you get into another safe place to live, with your own money or with help from people you know? | see below | DO NOT MAP |
 
 **`safety_fleeing_violence` value mapping.**
 
@@ -131,6 +135,16 @@ provider records in a comparable database rather than HMIS. A routing preference
 written into a locally defined HMIS field is a disclosure with no protection
 around it. GEAR already keeps this off the printed sheet the person carries. Keep
 it out of HMIS as well.
+
+**`safety_other_housing_resources` is DO NOT MAP** (r3, 2026-12-07: the item
+arrived at instrument 0.32.0-pilot and this table did not have a row for it until
+then). It is the third element of 24 CFR 578.3 "homeless" (4): whether the person
+lacks the resources or support networks to obtain other permanent housing. GEAR
+asks it only after a yes to `safety_fleeing_violence`, so any answer to it, a
+decline included, tells a reader of the record that the person said they are
+fleeing. 4.12 Dependent D asks a similar question, but only when 4.12 Field 2 is a
+non-homeless situation (section 2.3). For the same reason as `dv_provider_pref`
+and the Category 4 value in section 2.3, keep it out of HMIS.
 
 ## 1.2 Living situation, history and the chronic homelessness arithmetic
 
@@ -619,7 +633,7 @@ rather than "meets."
 |---|---|---|
 | Dependent B | Going to have to leave current living situation within 14 days? | **Collected.** yes to 1, no to 0, unknown to 8, declined to 9, not asked to 99 |
 | Dependent C | Has a subsequent residence been identified? | Not collected |
-| Dependent D | Resources or support networks to obtain other permanent housing? | Not collected |
+| Dependent D | Resources or support networks to obtain other permanent housing? | Not collected for 4.12. `safety_other_housing_resources` asks the same idea on the safety path only, and is DO NOT MAP (section 1.1) |
 | Dependent E | Lease or ownership interest in a permanent housing unit in the last 60 days? | Not collected |
 | Dependent F | Moved 2 or more times in the last 60 days? | Not collected |
 
@@ -1129,11 +1143,11 @@ check the list rather than trust it.
 
 | | Count |
 |---|---|
-| GEAR items in the instrument at 0.31.0-pilot | 37 (24 core, 13 across 8 modules) |
+| GEAR items in the instrument at 0.43.0-pilot (r3) | 38 (24 core, 14 across 9 modules) |
 | Items with a CLOSE mapping to an FY2026 element | 5 |
 | Items with a LOSSY mapping | 9 |
 | Items with no HMIS counterpart | 18 |
-| Items marked DO NOT MAP | 5 |
+| Items marked DO NOT MAP | 6 |
 | GEAR determinations with a direct HMIS element | 0 |
 | Distinct lossy mappings called out in section 3 | 15 |
 | FY2026 elements or element groups GEAR deliberately does not collect | 13, listed in section 4 |
@@ -1223,3 +1237,18 @@ because the instrument version in the header moved again.
   do-not-map list: it has no HMIS element and never had one.
 - **IR-56** added a `sensitive` flag to soft supports. Soft supports are not
   written to HMIS by any mapping in this document.
+
+### r3 note, 2026-12-07: the item the tables missed
+
+A claims check of the published page found the coverage line still reading
+37 items, 13 across 8 modules, while the running instrument (0.43.0-pilot) has
+38: 24 core and 14 across 9 modules. The extra item is
+`safety_other_housing_resources`, added at 0.32.0-pilot for the third element of
+the Category 4 definition, and no table here had a row for it, so the four
+fidelity counts added up to 37. It now has a row in section 1.1 (DO NOT MAP, with
+the reason), the 4.12 Dependent D row in section 2.3 says where the same idea is
+asked, and section 6 counts 38 items and 6 DO NOT MAP. No other row moved. The
+page generator (`tools/build-evidence-pages.mjs`) now counts the items from the
+instrument file, prints the instrument version beside the count, fails the build
+if the four fidelity counts do not add up to that count, and fails it if any
+item has no row in section 1, so this cannot drift quietly again.

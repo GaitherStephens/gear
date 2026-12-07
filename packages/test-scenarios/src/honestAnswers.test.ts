@@ -207,6 +207,64 @@ const MOVED_BY_THIS_CHANGE: Record<string, { from: string; to: string; why: stri
   "safety_fleeing_violence=yes": {
     from: "446c1f610dd5b537", to: "507d24b394dda9b9",
     why: "Two moves, both required. (1) 24 CFR 578.3 “homeless” (4) is conjunctive and GEAR read one of its three elements while its printed sentence asserted all three. Element (ii) is now read from natural_support and element (iii) from a new question on this path, and with element (iii) unanswered in this session the category is unable_to_determine instead of category_4_safety. That is more correct in the strict sense: the record does not contain what the paragraph requires, and recording the category anyway was the tool asserting facts nobody had collected. Nothing a survivor receives narrows, because safety routing (IA-R2), the DV provider choice and every support key on the fleeing answer alone and are untouched. (2) IA-R2 is now marked sensitive, so its statement stays off every printed copy in both views, which is the VAWA half of this release."
+  },
+
+  /* --- v0.106.0 (decision D-200, feedback flag 581), thirteen sessions ---
+
+     Every one moved by a reason sentence, one checklist line, or the RRH
+     disposition for someone who still has a place to stay. No chronicity
+     value, status, arithmetic or reasoning moved in any of them. */
+  "disabling_condition:not_asked": {
+    from: "422faab10835eb01", to: "16a1155fe091ddf6",
+    why: "Decision D-200 (Gaither, 2026-12-07, from feedback flag 581: results must never imply an answer that was not given). (1) The disability documentation line is on the chronicity checklist only when the long-lasting condition question was put (answered, declined or not known). In this session it was never asked, so the line is no longer listed. The determination (unable to determine, with the disability question named as the one that would settle it), its status, the arithmetic, the reasoning and the PSH option are byte for byte what they were; only the checklist lost one line, and the outstanding-document count in prioritizationFacts went from 2 to 1 with it."
+  },
+  "housing_trajectory=institutional_discharge": {
+    from: "17e16be9f01c4cf7", to: "c4685ac7dba865c8",
+    why: "Decision D-200 (Gaither, 2026-12-07, from feedback flag 581: results must never imply an answer that was not given). (4) The medical respite offer (SS-R17) still fires on any facility exit; fired on the facility answer alone, its reason now says plainly that the facility answer brought it up and that it fits only if they are still healing. The rule, its trigger and its sensitive flag are unchanged; only the reason sentence moved."
+  },
+  "income_any:declined": {
+    from: "d1c8faaff1df072c", to: "8557ec641a1d9976",
+    why: "Decision D-200 (Gaither, 2026-12-07, from feedback flag 581: results must never imply an answer that was not given). (2) The ID-R4 reason said 'income supports would need development' for anyone without a yes, which read a declined income answer as no income. It now says income was not answered and to ask about it. Disposition and determinations unchanged; only the reason sentence moved."
+  },
+  "income_any:not_asked": {
+    from: "d1c8faaff1df072c", to: "8557ec641a1d9976",
+    why: "Decision D-200 (Gaither, 2026-12-07, from feedback flag 581: results must never imply an answer that was not given). (2) Same reason sentence as income_any:declined: an income question never asked is worded as not answered, never as no income. Only the sentence moved."
+  },
+  "income_any:unknown": {
+    from: "d1c8faaff1df072c", to: "8557ec641a1d9976",
+    why: "Decision D-200 (Gaither, 2026-12-07, from feedback flag 581: results must never imply an answer that was not given). (2) Same reason sentence as income_any:declined: an 'I do not know' about income is worded as not answered, never as no income. Only the sentence moved."
+  },
+  "living_situation=doubled_up": {
+    from: "a6361aa05ff3d818", to: "76e6aabb72570bd8",
+    why: "Decision D-200 (Gaither, 2026-12-07, from feedback flag 581: results must never imply an answer that was not given). (3) Rapid re-housing no longer leads for someone who is staying with family or friends or in their own place and is not fleeing violence: the ID-R4 option is 'consider' with a reason that says it becomes the conversation only if this place is lost, because RRH serves people who are literally homeless (Category 1) or fleeing violence (Category 4). The option, its rule id, its open item and every determination are unchanged; only the disposition and the reason sentence of ID-R4 moved."
+  },
+  "living_situation=own_housing": {
+    from: "a34fca11de56cc09", to: "fedf6612c5ae8af0",
+    why: "Decision D-200 (Gaither, 2026-12-07, from feedback flag 581: results must never imply an answer that was not given). (3) Rapid re-housing no longer leads for someone who is staying with family or friends or in their own place and is not fleeing violence: the ID-R4 option is 'consider' with a reason that says it becomes the conversation only if this place is lost, because RRH serves people who are literally homeless (Category 1) or fleeing violence (Category 4). The option, its rule id, its open item and every determination are unchanged; only the disposition and the reason sentence of ID-R4 moved."
+  },
+  "matrix:doubled_up/occ0": {
+    from: "3111ee8d2e101dfc", to: "a71e9da796e8deb5",
+    why: "Decision D-200 (Gaither, 2026-12-07, from feedback flag 581: results must never imply an answer that was not given). Same move as living_situation=doubled_up, on the matrix row with zero occasions. (3) Rapid re-housing no longer leads for someone who is staying with family or friends or in their own place and is not fleeing violence: the ID-R4 option is 'consider' with a reason that says it becomes the conversation only if this place is lost, because RRH serves people who are literally homeless (Category 1) or fleeing violence (Category 4). The option, its rule id, its open item and every determination are unchanged; only the disposition and the reason sentence of ID-R4 moved."
+  },
+  "matrix:doubled_up/occ1": {
+    from: "a014d7b204956664", to: "4537c08a4baa125b",
+    why: "Decision D-200 (Gaither, 2026-12-07, from feedback flag 581: results must never imply an answer that was not given). Same move as living_situation=doubled_up, one occasion. (3) Rapid re-housing no longer leads for someone who is staying with family or friends or in their own place and is not fleeing violence: the ID-R4 option is 'consider' with a reason that says it becomes the conversation only if this place is lost, because RRH serves people who are literally homeless (Category 1) or fleeing violence (Category 4). The option, its rule id, its open item and every determination are unchanged; only the disposition and the reason sentence of ID-R4 moved."
+  },
+  "matrix:doubled_up/occ4": {
+    from: "22d2cac6aa546f66", to: "663c76dbb69e5442",
+    why: "Decision D-200 (Gaither, 2026-12-07, from feedback flag 581: results must never imply an answer that was not given). Same move as living_situation=doubled_up, four occasions. (3) Rapid re-housing no longer leads for someone who is staying with family or friends or in their own place and is not fleeing violence: the ID-R4 option is 'consider' with a reason that says it becomes the conversation only if this place is lost, because RRH serves people who are literally homeless (Category 1) or fleeing violence (Category 4). The option, its rule id, its open item and every determination are unchanged; only the disposition and the reason sentence of ID-R4 moved."
+  },
+  "matrix:own_housing/occ0": {
+    from: "a719b6580f34b568", to: "df82033acfc821c8",
+    why: "Decision D-200 (Gaither, 2026-12-07, from feedback flag 581: results must never imply an answer that was not given). Same move as living_situation=own_housing, zero occasions. (3) Rapid re-housing no longer leads for someone who is staying with family or friends or in their own place and is not fleeing violence: the ID-R4 option is 'consider' with a reason that says it becomes the conversation only if this place is lost, because RRH serves people who are literally homeless (Category 1) or fleeing violence (Category 4). The option, its rule id, its open item and every determination are unchanged; only the disposition and the reason sentence of ID-R4 moved."
+  },
+  "matrix:own_housing/occ1": {
+    from: "d68e70f4258be27f", to: "0ca14ef96f1998a3",
+    why: "Decision D-200 (Gaither, 2026-12-07, from feedback flag 581: results must never imply an answer that was not given). Same move as living_situation=own_housing, one occasion. (3) Rapid re-housing no longer leads for someone who is staying with family or friends or in their own place and is not fleeing violence: the ID-R4 option is 'consider' with a reason that says it becomes the conversation only if this place is lost, because RRH serves people who are literally homeless (Category 1) or fleeing violence (Category 4). The option, its rule id, its open item and every determination are unchanged; only the disposition and the reason sentence of ID-R4 moved."
+  },
+  "matrix:own_housing/occ4": {
+    from: "ed82acc0fbc764ab", to: "c46179cb9a5e9700",
+    why: "Decision D-200 (Gaither, 2026-12-07, from feedback flag 581: results must never imply an answer that was not given). Same move as living_situation=own_housing, four occasions. (3) Rapid re-housing no longer leads for someone who is staying with family or friends or in their own place and is not fleeing violence: the ID-R4 option is 'consider' with a reason that says it becomes the conversation only if this place is lost, because RRH serves people who are literally homeless (Category 1) or fleeing violence (Category 4). The option, its rule id, its open item and every determination are unchanged; only the disposition and the reason sentence of ID-R4 moved."
   }
 };
 

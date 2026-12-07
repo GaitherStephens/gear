@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import { CORE, InstrumentSpecSchema } from "@heat/instrument-schema";
 import { evaluateImmediateAction } from "./evaluateImmediateAction.js";
 import { evaluateHousingSupportNeed } from "./evaluateHousingSupportNeed.js";
+import { runAssessment } from "./index.js";
+import type { LocalConfig } from "@heat/output-schema";
+import localConfigJson from "../../../configs/demo-coc/local-config.json";
 import type { AssessmentInput, AnswerState } from "./answers.js";
 import instrumentJson from "../../../instruments/core/0.1.0-pilot/core.json";
 
@@ -106,5 +109,25 @@ describe("decline is never coerced to 'no'", () => {
     );
     expect(result.value).toBe("indeterminate");
     expect(result.status).toBe("unable_to_determine");
+  });
+
+  /* D-200 (2), from feedback flag 581: the RRH reason said "income supports
+     would need development" to everyone without a yes, which read a skipped
+     income answer as no income. */
+  it("income: a declined, unknown or unasked income never reads as no income", () => {
+    const rrhReason = (over: Record<string, AnswerState>) => {
+      const p = runAssessment(makeInput({ [CORE.livingSituation]: { state: "answered", value: "unsheltered" }, ...over }),
+        instrument, localConfigJson as LocalConfig);
+      return p.interventionDiscussion.options.find((o) => o.projectType === "rrh")!.reasons[0]!.statement;
+    };
+    const no = rrhReason({ [CORE.incomeAny]: { state: "answered", value: "no" } });
+    expect(no).toMatch(/income supports would need development/);
+    for (const state of ["declined", "unknown", "not_asked"] as const) {
+      const r = rrhReason({ [CORE.incomeAny]: { state } });
+      expect(r, state).toMatch(/income was not answered/);
+      expect(r, state).not.toMatch(/income supports would need development|no income/i);
+    }
+    const p = runAssessment(makeInput({ [CORE.incomeAny]: { state: "declined" } }), instrument, localConfigJson as LocalConfig);
+    expect(p.flags).not.toContain("zero_income");
   });
 });

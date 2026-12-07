@@ -12,7 +12,7 @@
   "titleSuffix": " (formerly HEAT)",
   "internalIdentifiers": [
     { "text": "standard:\"HEAT\"", "why": "the instrument's standard field (z.literal in packages/instrument-schema), bundled into assessment.js; a machine key, never displayed" },
-    { "text": "standard:m.literal(\"HEAT\")", "why": "the same schema literal, minified into assessment.js" },
+    { "pattern": "standard:[A-Za-z_$][A-Za-z0-9_$]*\\.literal\\(\"HEAT\"\\)", "why": "the same schema literal, minified into assessment.js. A pattern, not a fixed string, because the minifier picks the variable's name (m, p, $e...) and renames it whenever the bundle changes; the pattern allows exactly this shape, a standard key holding <any identifier>.literal(\"HEAT\"), and nothing else (name-check self-test)" },
     { "text": "HEAT read (i) and asserted (ii) and (iii)", "why": "an instrument item's purpose field (docs only, never displayed) describing a defect fixed in 0.32.0-pilot, bundled into assessment.js with the instrument" }
   ]
 }

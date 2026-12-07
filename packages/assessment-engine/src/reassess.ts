@@ -1,7 +1,7 @@
 import { CORE } from "@heat/instrument-schema";
 import { monthsBetween } from "@heat/chronicity-engine";
 import type { ChronicityResult, CompletenessResult, ImmediateActionResult, ReassessmentResult, SupportNeedResult } from "@heat/output-schema";
-import { type AssessmentInput, getAnswer, answeredEquals, answeredNumber, answeredValue } from "./answers.js";
+import { type AssessmentInput, getAnswer, answeredEquals, answeredNumber, answeredValue, answeredBoundedNumber } from "./answers.js";
 
 /**
  * Reassessment guidance: the clinical "return precautions" + score-driven
@@ -83,7 +83,20 @@ export function buildReassessment(
   }
   // RA-R2: currently non-qualifying; history remains live inside the window.
   if (chronicRules.includes("CH-R8")) {
-    add("RA-R2", "If they return to staying on the street or in a shelter, reassess right away: earlier episodes still count inside the 3-year window.");
+    /* D-200 (5), from flag 581: "return" and "earlier episodes" were said to
+       people who reported none. Same rule, same trigger; the sentence now
+       matches what the record holds. A floor ("more than a year") counts as
+       history; a number is read as given; nothing answered is said as
+       nothing answered, never as a history or as none. */
+    const occ = answeredBoundedNumber(CORE.occasions3yr, getAnswer(input, CORE.occasions3yr)).value;
+    const mo = answeredBoundedNumber(CORE.monthsHomeless3yr, getAnswer(input, CORE.monthsHomeless3yr)).value;
+    const someHistory = (occ !== null && occ > 0) || (mo !== null && mo > 0);
+    const reportedNone = !someHistory && (occ === 0 || mo === 0);
+    add("RA-R2", someHistory
+      ? "If they return to staying on the street or in a shelter, reassess right away: earlier episodes still count inside the 3-year window."
+      : reportedNone
+        ? "If they end up staying on the street or in a shelter, reassess right away."
+        : "If they end up staying on the street or in a shelter, reassess right away: any earlier time there in the past 3 years counts too, so ask about it then.");
   }
   // RA-R3: institutional stay.
   if (chronicRules.includes("CH-R9")) {

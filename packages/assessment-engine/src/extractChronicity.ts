@@ -95,6 +95,19 @@ export function extractHudCategoryInput(input: AssessmentInput): HudCategoryInpu
 }
 
 /**
+ * Whether the disabling-condition question was put to the person: answered,
+ * declined, or "I do not know". not_asked and not_applicable are not. The one
+ * reader of this for the engines, so the checklist (chronicity engine) and the
+ * PSH open item (discussion set) cannot disagree about it (decision D-200).
+ * Read it on PRUNED input (runAssessment prunes at entry), where an answer to
+ * the chronicity module with its gate closed has already become not_asked.
+ */
+export function disabilityQuestionPut(input: AssessmentInput): boolean {
+  const s = getAnswer(input, CORE.disablingCondition).state;
+  return s === "answered" || s === "declined" || s === "unknown";
+}
+
+/**
  * Distills raw answers into the chronicity engine's plain input.
  * The chronicity engine never sees the assessment engine's types (policy isolation).
  */
@@ -109,6 +122,9 @@ export function extractChronicityInput(input: AssessmentInput): ChronicityInput 
     disablingCondition = "missing";
     if (isMissing(disabling)) missingItems.push(CORE.disablingCondition);
   }
+  /* Put to the person at all? The input here is already pruned, so an answer
+     to a module question whose gate did not pass reads not_asked (D-200). */
+  const disablingConditionAsked = disabilityQuestionPut(input);
 
   const currentSituation = distillSituation(input);
 
@@ -194,5 +210,5 @@ export function extractChronicityInput(input: AssessmentInput): ChronicityInput 
     missingItems.push(CORE.livingSituation);
   }
 
-  return { disablingCondition, currentSituation, ...distillInstitution(input), episodeStartMonth, occasions, cumulativeMonths, cumulativeMonthsBound, missingItems };
+  return { disablingCondition, disablingConditionAsked, currentSituation, ...distillInstitution(input), episodeStartMonth, occasions, cumulativeMonths, cumulativeMonthsBound, missingItems };
 }

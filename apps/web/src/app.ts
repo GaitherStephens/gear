@@ -4251,7 +4251,14 @@ function buildActionSheet(payload: AssessmentResultPayload): HTMLDivElement {
     }
   }
   const docs = payload.chronicity.documentationChecklist.filter((d) => !isCountingRule(d));
-  if (docs.length > 0) today.push({ text: `Start documentation now: ${docs.length} document${docs.length === 1 ? "" : "s"} (list below). First: ${docs[0]}` });
+  /* D-200 (1), from flag 581: the engine lists the disability line only when
+     the question was put. Asked and answered no, declined or not known, it
+     is still on the list, but it must not LEAD the order for someone who did
+     not report a long-lasting condition. */
+  const firstDoc = gatedYes("disabling_condition")
+    ? docs[0]
+    : (docs.find((d) => !/^Disability documentation/.test(d)) ?? docs[0]);
+  if (docs.length > 0) today.push({ text: `Start documentation now: ${docs.length} document${docs.length === 1 ? "" : "s"} (list below). First: ${firstDoc}` });
   // Upcoming: the protective factor leads (what worked before changes
   // tomorrow's conversation more than any offer), then offers, then the clock.
   if (housingWorkedYes()) {
@@ -5806,7 +5813,15 @@ function showResults() {
          Worker guidance: none of it is ever asked of the participant. */
       const disFold = fold("What the disability documentation has to show (three ways to meet it)",
         "the three ways");
-      disFold.append(el("p", "help", "GEAR records that a long-lasting condition was reported. It never asks what the condition is. So a yes there is a self-report, not a finding. The file is what establishes the disability, and it can do that in any one of three ways."));
+      /* D-200 (1), from flag 581: this sentence said a condition WAS reported
+         on every page. The engine now lists the line only when the question
+         was put, and the sentence says what the answer actually was. */
+      const disAns = gated("disabling_condition");
+      disFold.append(el("p", "help", gatedYes("disabling_condition")
+        ? "GEAR records that a long-lasting condition was reported. It never asks what the condition is. So a yes there is a self-report, not a finding. The file is what establishes the disability, and it can do that in any one of three ways."
+        : disAns?.state === "answered"
+          ? "The answer to the long-lasting condition question was no. This line matters only if a program that requires a disability, such as PSH, is pursued. Then the file has to show the disability, in any one of three ways."
+          : "The long-lasting condition question was asked and not answered. GEAR never asks what a condition is. This line matters only if a program that requires a disability, such as PSH, is pursued. Then the file has to show the disability, in any one of three ways."));
       const disUl = el("ul");
       /* Plain-language renderings of 42 U.S.C. 11360(10)(A). The VERBATIM
          statutory text is in docs/CHRONICITY_RULES.md, which is tier 3 and
@@ -5827,7 +5842,9 @@ function showResults() {
       disUl.append(el("li", "", "Or HIV or AIDS, or a condition that comes from it. The four tests above do not apply to it either."));
       disFold.append(disUl);
       disFold.append(el("p", "fine", "The law: McKinney-Vento section 401(10), 42 U.S.C. 11360(10). The rules at 24 CFR 578.3 and 578.103 still use its old number, 401(9). The papers that count, and who may write them, are listed in 24 CFR 578.103(a)(4)(i)(B). None of this is ever asked of the person."));
-      dc.append(disFold);
+      /* Only beside a disability line: never asked, the engine lists none
+         (D-200), and a fold explaining it would raise what nobody asked. */
+      if (docsCollect.some((d) => /^Disability documentation/.test(d))) dc.append(disFold);
       nodes.push(dc);
     }
     // Decision blockers, never documents: what has to be answered before the
@@ -5839,6 +5856,12 @@ function showResults() {
     const allItemsForGap = [...instrument.core, ...instrument.modules.flatMap((m) => m.items)];
     if (payload.immediateAction.status === "provisional") openQ.push("Safety screen incomplete");
     for (const o of payload.interventionDiscussion.options) {
+      /* D-200, from flag 581: a "consider" option blocks nothing, so its open eligibility
+         questions stay in its own row under Disposition and are not listed
+         here as decision blockers (PSH "consider" put "Disability-related
+         eligibility documentation" on the page of people never asked about a
+         disability). */
+      if (o.disposition === "consider") continue;
       for (const u of o.unresolvedEligibility) if (!openQ.includes(u)) openQ.push(u);
     }
     // Each open item is headed by WHICH kind of non-answer it is, never a flat

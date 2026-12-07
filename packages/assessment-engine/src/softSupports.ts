@@ -156,11 +156,18 @@ export function buildSoftSupports(input: AssessmentInput): SoftSupport[] {
   }
   // HRSA-funded medical respite standard: too ill for the street, not sick
   // enough for a hospital bed.
-  if (eq(CORE.healthColdInjury, "yes") || eq(CORE.healthOverdoseYear, "yes") ||
-      eq(CORE.housingTrajectory, "institutional_discharge")) {
+  const healthEvent = eq(CORE.healthColdInjury, "yes") || eq(CORE.healthOverdoseYear, "yes");
+  if (healthEvent || eq(CORE.housingTrajectory, "institutional_discharge")) {
     addSensitive("medical_respite", "SS-R17",
       "A medical respite bed, where the community has one: a place to recover that is not the street.",
-      "A recent health event or facility exit was reported. Recovery housing while healing, where available; never a requirement.");
+      /* D-200 (4), from flag 581: the offer still fires on any facility exit
+         (the rule did not change), but that answer lumps a hospital with a
+         jail, a treatment program and foster care, and has no date. Fired on
+         it alone, the reason says plainly that the facility answer brought it
+         up and leaves the judgement to the worker. */
+      healthEvent
+        ? "A recent health event or facility exit was reported. Recovery housing while healing, where available; never a requirement."
+        : "The facility answer brought this up: right before losing housing, they were in a hospital, jail, treatment program or foster care. It fits only if they are still healing from an illness or injury; never a requirement.");
   }
 
   // Protective factor (strengths-based; the plan starts from what worked).

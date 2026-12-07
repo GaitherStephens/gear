@@ -247,14 +247,41 @@ ${plainBox("No one person's record left the owner's machine. Every number is a r
 /* ---------------------------------------------------------------------------
    4. THE HMIS CROSSWALK PAGE.
 --------------------------------------------------------------------------- */
+/* THE ITEM COUNT IS READ FROM THE INSTRUMENT, NOT TYPED (v0.106.0). The page
+   said "37 (24 core, 13 across 8 modules)" for twelve instrument versions after
+   a 38th item arrived, because the figure was a string copied from the
+   pinned document. Now the count and its version come from core.json, the
+   document's section 6 has to carry the same count, the four fidelity counts
+   have to add up to it, and every item has to have a row in section 1. */
+const instrumentFile = JSON.parse(read("instruments/core/0.1.0-pilot/core.json"));
+const coreCount = instrumentFile.core.length;
+const moduleItems = instrumentFile.modules.reduce((n, m) => n + m.items.length, 0);
+const itemCount = coreCount + moduleItems;
+const itemsFigure = `${itemCount} (${coreCount} core, ${moduleItems} across ${instrumentFile.modules.length} modules)`;
+function crosswalkCount(label) {
+  const m = new RegExp(`^\\| ${label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} \\| (\\d+) \\|$`, "m").exec(crosswalkDoc);
+  if (!m) { fail.push(`crosswalk count "${label}" is not in section 6 of the HMIS crosswalk document.`); return "?"; }
+  return m[1];
+}
 const C = {
-  items: fromCrosswalkDoc("37 (24 core, 13 across 8 modules)"),
-  close: fromCrosswalkDoc("| Items with a CLOSE mapping to an FY2026 element | 5 |"),
-  lossy: fromCrosswalkDoc("| Items with a LOSSY mapping | 9 |"),
-  none: fromCrosswalkDoc("| Items with no HMIS counterpart | 18 |"),
-  dnm: fromCrosswalkDoc("| Items marked DO NOT MAP | 5 |"),
+  items: fromCrosswalkDoc(`| GEAR items in the instrument at ${instrumentFile.instrumentVersion} (r3) | ${itemsFigure} |`) && itemsFigure,
+  close: crosswalkCount("Items with a CLOSE mapping to an FY2026 element"),
+  lossy: crosswalkCount("Items with a LOSSY mapping"),
+  none: crosswalkCount("Items with no HMIS counterpart"),
+  dnm: crosswalkCount("Items marked DO NOT MAP"),
   dets: fromCrosswalkDoc("| GEAR determinations with a direct HMIS element | 0 |"),
 };
+{
+  const sum = [C.close, C.lossy, C.none, C.dnm].reduce((n, v) => n + Number(v), 0);
+  if (sum !== itemCount) {
+    fail.push(`HMIS crosswalk section 6: CLOSE ${C.close} + LOSSY ${C.lossy} + NONE ${C.none} + DO NOT MAP ${C.dnm} = ${sum}, but instrument ${instrumentFile.instrumentVersion} has ${itemCount} items. Map every item, then recount.`);
+  }
+  const section1 = crosswalkDoc.slice(crosswalkDoc.indexOf("# 1. GEAR items to HMIS data elements"), crosswalkDoc.indexOf("# 2. GEAR determinations to HMIS"));
+  for (const it of [...instrumentFile.core, ...instrumentFile.modules.flatMap((m) => m.items)]) {
+    const rows = section1.split("\n").filter((l) => l.startsWith("|") && l.includes(`\`${it.id}\``));
+    if (rows.length === 0) fail.push(`HMIS crosswalk section 1 has no table row naming item ${it.id}.`);
+  }
+}
 
 const hmisMain = `<main id="main" tabindex="-1" class="wrap">
   <div class="col">
@@ -296,11 +323,11 @@ ${item("absence", "The three absence codes, which are the same in both systems",
     <h2 class="qgrid__head" id="coverage">${ICON.chart}Coverage, stated as a summary rather than argued</h2>
 ${plainBox("Most GEAR questions have no home in HMIS. That is the honest shape of the overlap.")}
 ${item("counts", "The instrument against FY2026", [
-  ["GEAR items", `${C.items} at the version this document was pinned to`],
-  ["CLOSE mapping to an FY2026 element", "5"],
-  ["LOSSY mapping", "9"],
-  ["No HMIS counterpart at all", "18"],
-  ["DO NOT MAP", "5"],
+  ["GEAR items", `${C.items} at instrument ${instrumentFile.instrumentVersion}, the version this site runs`],
+  ["CLOSE mapping to an FY2026 element", C.close],
+  ["LOSSY mapping", C.lossy],
+  ["No HMIS counterpart at all", C.none],
+  ["DO NOT MAP", C.dnm],
   ["GEAR determinations with a direct HMIS element", "0. Not one of the six determinations GEAR produces has a field of its own in HMIS"],
   ["EXACT", "No GEAR item is EXACT end to end, because even the closest ones carry a wording or scope difference. Four individual option values are: unsheltered to 116, safe haven to 118, transitional housing to 302, and the three absence codes"],
 ])}

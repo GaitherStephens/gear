@@ -48,11 +48,24 @@ const CHRONIC = {
   disabling_condition: "yes"
 } as const;
 
-function run(over: Record<string, string | number> = {}) {
+function run(over: Record<string, string | number> = {}, drop: string[] = []) {
   const answers: AssessmentInput["answers"] = {};
   for (const [itemId, value] of Object.entries({ ...CHRONIC, ...over })) {
+    if (drop.includes(itemId)) continue;
     answers[itemId] = { itemId, answer: { state: "answered", value } as AnswerState, provenance: "participant_reported" };
   }
+  return runAssessment({
+    instrumentVersion: instrument.instrumentVersion, mode: "assessor_administered",
+    asOf: "2026-07-15", answers
+  }, instrument, localConfig);
+}
+/** The chronic base with some items in a non-answer state instead. */
+function runStates(states: Record<string, "declined" | "unknown">) {
+  const answers: AssessmentInput["answers"] = {};
+  for (const [itemId, value] of Object.entries(CHRONIC)) {
+    answers[itemId] = { itemId, answer: { state: "answered", value } as AnswerState, provenance: "participant_reported" };
+  }
+  for (const [itemId, state] of Object.entries(states)) answers[itemId] = { itemId, answer: { state }, provenance: "participant_reported" };
   return runAssessment({
     instrumentVersion: instrument.instrumentVersion, mode: "assessor_administered",
     asOf: "2026-07-15", answers
@@ -144,14 +157,62 @@ describe("the disability element is explicit in what the worker reads", () => {
     }
   });
 
-  it("the documentation checklist always names disability documentation, whatever the outcome", () => {
+  /* TEST CHANGED BY DECISION D-200 (Gaither, 2026-12-07, from feedback flag
+     581). Until v0.106.0 this pinned the disability line as UNCONDITIONAL:
+     on every checklist, whatever the outcome. A visitor read it on a page
+     where no condition had been asked about, as if one had been reported.
+     The decided behaviour: the line (and the PSH open item that cites it)
+     appears when a long-lasting condition was reported, or when the
+     question was put at all, which happens only once the chronic thresholds
+     are reached or cannot be ruled out. Never asked, never listed. Both
+     sides are pinned below. */
+  const DIS = /^Disability documentation/;
+  const pshOpen = (r: ReturnType<typeof run>) =>
+    r.interventionDiscussion.options.find((o) => o.projectType === "psh")!.unresolvedEligibility;
+
+  it("D-200: the disability documentation line is listed whenever the question was put", () => {
     for (const over of [
       {}, { disabling_condition: "no" }, { months_homeless_3yr: 1, occasions_3yr: 1, episode_start: "2026-07" },
       { living_situation: "institution", inst_stay_length: "two_to_90_days", inst_prior_situation: "yes" }
     ]) {
       const r = run(over);
-      expect(r.chronicity.documentationChecklist.some((d) => /Disability documentation/.test(d)), JSON.stringify(over)).toBe(true);
+      expect(r.chronicity.documentationChecklist.some((d) => DIS.test(d)), JSON.stringify(over)).toBe(true);
     }
+    // Asked and not answered: a decline or an "I do not know" is still a question put.
+    for (const state of ["declined", "unknown"] as const) {
+      const r = runStates({ disabling_condition: state });
+      expect(r.chronicity.documentationChecklist.some((d) => DIS.test(d)), state).toBe(true);
+    }
+  });
+
+  it("D-200: asked and answered yes, the line is listed and leads; asked and no, the PSH open item still names it", () => {
+    const yes = run();
+    expect(yes.chronicity.documentationChecklist[0]).toMatch(DIS);
+    const no = run({ disabling_condition: "no" });
+    expect(no.interventionDiscussion.options.find((o) => o.projectType === "psh")!.disposition).toBe("consider");
+    expect(pshOpen(no)).toContain("Disability-related eligibility documentation");
+  });
+
+  it("D-200: never asked, there is no disability line and no PSH disability open item", () => {
+    // A short history while staying with family: the chronicity module never
+    // opens, so the question is never put.
+    const short = { living_situation: "doubled_up", housing_trajectory: "doubled_up",
+      months_since_permanent_housing: 2, months_homeless_3yr: 0, occasions_3yr: 0, episode_start: "2026-06" };
+    const never = run(short, ["disabling_condition"]);
+    expect(never.chronicity.documentationChecklist.some((d) => DIS.test(d))).toBe(false);
+    expect(never.chronicity.documentationChecklist.length).toBeGreaterThan(0);
+    expect(pshOpen(never)).not.toContain("Disability-related eligibility documentation");
+    expect(JSON.stringify(never)).not.toMatch(/Disability documentation|Disability-related eligibility/);
+    // An answer left over from a module whose gate has closed is pruned to
+    // never-asked by the engine, so a stale yes cannot bring the line back.
+    const stale = run(short);
+    expect(stale.chronicity.documentationChecklist.some((d) => DIS.test(d))).toBe(false);
+    // Thresholds reached but the question not put (the session stopped):
+    // still never asked, still not listed, and the determination names the
+    // question as the one that would settle it rather than assuming an answer.
+    const notPut = run({}, ["disabling_condition"]);
+    expect(notPut.chronicity.value).toBe("unable_to_determine");
+    expect(notPut.chronicity.documentationChecklist.some((d) => DIS.test(d))).toBe(false);
   });
 
   it("a determination resting on a self-reported yes still has the documentation outstanding", () => {

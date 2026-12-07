@@ -35,10 +35,10 @@ the old name on purpose.
 
 ## Status
 
-**Status:** v0.105.4, **Public beta**, instrument 0.43.0-pilot. A beta: not
+**Status:** v0.106.0, **Public beta**, instrument 0.43.0-pilot. A beta: not
 validated against housing outcomes, and not approved or endorsed by HUD.
 
-- **Release:** v0.105.4, Public beta. What a candidate version means is in
+- **Release:** v0.106.0, Public beta. What a candidate version means is in
   [`docs/RELEASE_POLICY.md`](docs/RELEASE_POLICY.md).
 - **Instrument:** 0.43.0-pilot. Every question is in
   [`instruments/core/0.1.0-pilot/`](instruments/core/0.1.0-pilot/) and on the

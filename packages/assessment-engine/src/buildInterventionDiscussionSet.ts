@@ -1,4 +1,4 @@
-import { CORE } from "@heat/instrument-schema";
+import { CORE, isHousedSituation } from "@heat/instrument-schema";
 import type {
   ChronicityResult,
   DiscussionSetResult,
@@ -8,7 +8,8 @@ import type {
   RuleRef,
   SupportNeedResult
 } from "@heat/output-schema";
-import { type AssessmentInput, getAnswer, answeredEquals, isMissing } from "./answers.js";
+import { type AssessmentInput, getAnswer, answeredEquals, answeredValue, isMissing } from "./answers.js";
+import { disabilityQuestionPut } from "./extractChronicity.js";
 
 /**
  * Intervention Discussion Set: decision support, never placement.
@@ -40,19 +41,46 @@ export function buildInterventionDiscussionSet(
       ref("ID-R2", [], "Entered information is insufficient to discuss PSH fit; complete missing items first.")
     ], ["Chronicity determination incomplete"], []));
   } else {
+    /* D-200 (flag 581): this open item named disability papers on the page of
+       people who were never asked about a condition. It stays when the
+       question was put (the same test the checklist line reads), and drops
+       when it was not, since nothing on the record raises it. */
+    const pshOpen = disabilityQuestionPut(input) ? ["Disability-related eligibility documentation"] : [];
     options.push(option("psh", "consider", [
       ref("ID-R3", [], "Current responses do not independently establish a strong PSH-support indication; review functional-support needs and local prioritization policy.")
-    ], ["Disability-related eligibility documentation"], []));
+    ], pshOpen, []));
   }
 
   // RRH
-  const hasIncomeSignal = answeredEquals(getAnswer(input, CORE.incomeAny), "yes");
+  const income = getAnswer(input, CORE.incomeAny);
+  const hasIncomeSignal = answeredEquals(income, "yes");
+  /* D-200 (3), from flag 581: someone staying with family or friends, or in
+     their own place, is not literally homeless (Category 1, 24 CFR 578.3
+     "homeless" (1)), and rapid re-housing is for people who are, or who are
+     fleeing violence (Category 4). The CoC component, 24 CFR 578.37(a)(1)(ii),
+     funds rental help to move "a homeless individual or family" into
+     permanent housing; that paragraph names no category itself, and the
+     Category 1 and Category 4 reading is HUD's (the ESG component says it in
+     so many words at 24 CFR 576.104, paragraph (1) or paragraph (4) of the
+     576.2 definition). "Raise RRH first" on that page named a program the
+     person cannot enter today. It stays on the list as "consider" (it becomes
+     the conversation the day the place is lost); it no longer leads.
+     Fleeing violence keeps RRH exactly as before, wherever they sleep. */
+  const housedTonight =
+    isHousedSituation(answeredValue(getAnswer(input, CORE.livingSituation))) &&
+    !answeredEquals(getAnswer(input, CORE.safetyFleeingViolence), "yes");
   options.push(option("rrh",
-    supportNeed.value === "moderate" || (highNeed && !chronicMet) ? "discuss_first" : "consider",
-    [ref("ID-R4", [CORE.incomeAny],
-      hasIncomeSignal
+    !housedTonight && (supportNeed.value === "moderate" || (highNeed && !chronicMet)) ? "discuss_first" : "consider",
+    [ref("ID-R4", housedTonight ? [CORE.incomeAny, CORE.livingSituation] : [CORE.incomeAny],
+      housedTonight
+        ? "Has a place to stay for now; rapid re-housing is for people who are literally homeless or fleeing violence, so it becomes the conversation only if this place is lost."
+        : hasIncomeSignal
         ? "Income present; time-limited rental assistance fits and is worth discussing, subject to local openings."
-        : "RRH remains discussable; income supports would need development.")],
+        /* D-200 (2): a skipped or unknown income answer is not a "no" (answers.ts:
+           declining is never scored as absence), so it must not read as one. */
+        : answeredEquals(income, "no")
+          ? "RRH remains discussable; income supports would need development."
+          : "RRH remains discussable; income was not answered, so ask about it before the RRH talk.")],
     ["Local RRH program eligibility"], []));
 
   // Emergency shelter

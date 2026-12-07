@@ -24,6 +24,15 @@ export * from "./hudCategory.js";
 export interface ChronicityInput {
   /** Distilled disabling-condition answer. "missing" covers declined/unknown/not_asked. */
   disablingCondition: "yes" | "no" | "missing";
+  /** Whether the disabling-condition question was put at all: true for an
+      answer, a decline or an "I do not know"; false when it was never asked
+      (the chronicity module did not open, so the thresholds were not reached).
+      It tells "missing because declined" from "missing because never asked",
+      which disablingCondition cannot. Read for ONE thing, whether the
+      disability documentation line belongs on the checklist (decision D-200).
+      Optional so a caller that has never heard of it reads the old behavior:
+      absent means asked, and the line stays. */
+  disablingConditionAsked?: boolean | undefined;
   /** Current living situation, distilled for 578.3 qualification:
       "qualifying" = street / emergency shelter / safe haven / a motel or hotel
       paid for by a program or charity (578.3 "homeless" (1)(ii) treats the
@@ -88,17 +97,39 @@ export interface ChronicityInput {
 
 /** Documentation checklist with the real recordkeeping thresholds
     (24 CFR 578.103(a)(4) as added by 80 FR 75791). */
+/* THE DISABILITY LINE. The instrument deliberately asks nothing diagnostic
+   (CPD-17-01 forbids requiring a diagnosis at assessment), so a yes to
+   disabling_condition is a REPORT and never a finding that McKinney-Vento
+   401(10) (42 U.S.C. 11360(10)) is satisfied. Any determination resting on that
+   yes still needs this documentation. The three statutory pathways the file
+   can establish are worker-facing guidance and are written where the worker
+   reads the checklist (apps/web/src/app.ts, the Documentation needed card);
+   they are not folded into this string, which every consumer of the payload
+   has been reading unchanged.
+
+   WHEN IT IS ON THE LIST (decision D-200, 2026-12-07, from feedback flag 581).
+   It was unconditional until then, so the checklist named disability papers
+   for people who were never asked about a condition, and the page read as if
+   one had been reported. It is now on the list when a long-lasting condition
+   was reported, or when the question was put at all (the chronicity module
+   opens only when the time without housing reaches the chronic thresholds, or
+   when the answers that would rule them out are missing). Never asked, never
+   listed. See disabilityDocumentationApplies below. */
+export const DISABILITY_DOCUMENTATION_LINE =
+  "Disability documentation per 24 CFR 578.3 homeless-individual-with-a-disability definition";
+
+/** Whether the disability documentation line belongs on this checklist
+    (decision D-200). A reported yes always puts it there; so does a question
+    that was put and answered no, declined or not known, because the chronic
+    rules were close enough to need it. A question never asked does not. */
+export function disabilityDocumentationApplies(
+  input: Pick<ChronicityInput, "disablingCondition" | "disablingConditionAsked">
+): boolean {
+  return input.disablingCondition === "yes" || input.disablingConditionAsked !== false;
+}
+
 const BASE_CHECKLIST = [
-  /* THE DISABILITY LINE IS UNCONDITIONAL AND ALWAYS HAS BEEN. The instrument
-     deliberately asks nothing diagnostic (CPD-17-01 forbids requiring a
-     diagnosis at assessment), so a yes to disabling_condition is a REPORT and
-     never a finding that McKinney-Vento 401(10) (42 U.S.C. 11360(10)) is satisfied. Any
-     determination resting on that yes still needs this documentation. The three
-     statutory pathways the file can establish are worker-facing guidance
-     and are written where the worker reads the checklist (apps/web/src/app.ts,
-     the Documentation needed card); they are not folded into this string,
-     which every consumer of the payload has been reading unchanged. */
-  "Disability documentation per 24 CFR 578.3 homeless-individual-with-a-disability definition",
+  DISABILITY_DOCUMENTATION_LINE,
   "Homelessness history evidence in the required order: third-party documentation (HMIS or comparable, outreach worker written observation, provider referral) first, intake worker observation second, self-certification last (24 CFR 578.103(a)(4))",
   "Self-certification may cover at most 3 of the 12 months for most households (at least 9 months third-party for 75% of a project's households in an operating year); breaks between occasions may be fully self-reported",
   "Records of institutional stays: fewer than 90 days with street/shelter immediately before entry counts toward the 12-month total and is not a break; 90 days or more is a break with no credit"
@@ -128,6 +159,11 @@ export function evaluateChronicity(input: ChronicityInput, asOf: string): Chroni
   const contradictions: Contradiction[] = [];
 
   const continuous = monthsBetween(input.episodeStartMonth, asOf);
+  /* This record's own checklist: the base lines, less the disability line
+     when the question was never put (D-200). Every return below reads it. */
+  const checklist = disabilityDocumentationApplies(input)
+    ? BASE_CHECKLIST
+    : BASE_CHECKLIST.filter((d) => d !== DISABILITY_DOCUMENTATION_LINE);
 
   /* -------------------------------------------------------------------------
      INSTITUTIONAL TIME, 24 CFR 578.3 "chronically homeless" (1)(ii).
@@ -338,7 +374,7 @@ export function evaluateChronicity(input: ChronicityInput, asOf: string): Chroni
     construct: "chronicity" as const,
     rulesVersion: CHRONICITY_RULES_VERSION,
     contradictions,
-    documentationChecklist: BASE_CHECKLIST,
+    documentationChecklist: checklist,
     affectedByMissingItems: input.missingItems,
     not_for_eligibility_or_prioritization: true as const
   };
@@ -505,7 +541,7 @@ export function evaluateChronicity(input: ChronicityInput, asOf: string): Chroni
         });
         return {
           ...base,
-          documentationChecklist: [...BASE_CHECKLIST, "Length of the current institutional stay (the months it adds decide the 12-month total)"],
+          documentationChecklist: [...checklist, "Length of the current institutional stay (the months it adds decide the 12-month total)"],
           status: "unable_to_determine", value: "unable_to_determine", arithmetic, reasoning
         };
       }
@@ -518,7 +554,7 @@ export function evaluateChronicity(input: ChronicityInput, asOf: string): Chroni
       });
       return {
         ...base,
-        documentationChecklist: [...BASE_CHECKLIST, "Institutional stay length (fewer than 90 days?) and living situation immediately before entry"],
+        documentationChecklist: [...checklist, "Institutional stay length (fewer than 90 days?) and living situation immediately before entry"],
         status: "unable_to_determine", value: "unable_to_determine", arithmetic, reasoning
       };
     }
