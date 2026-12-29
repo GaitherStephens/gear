@@ -35,6 +35,13 @@ for (const j of cfg.journeys) {
         );
       }
       if (s.expect_not_text) {
+        // A click on a submit button starts a page load. Reading the page in
+        // that instant found no <body> (2026-12-21, "Cannot read properties
+        // of null"), and reading it before the answer arrived proved nothing.
+        // Let the answer land, then read the page that is really there.
+        await page.waitForTimeout(1500);
+        await page.waitForLoadState("load", { timeout: 20000 }).catch(() => {});
+        await page.waitForFunction(() => !!document.body, null, { timeout: 20000 });
         const has = await page.evaluate((arg) => document.body.innerText.includes(arg), s.expect_not_text);
         if (has) throw new Error(`page contains forbidden text: ${s.expect_not_text}`);
       }

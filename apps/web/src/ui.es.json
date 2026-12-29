@@ -330,7 +330,23 @@
     "If you think this page is wrong, you can ask for a review. Ask the housing help office how.": "Si cree que esta página está mal, puede pedir una revisión. Pregunte cómo en la oficina de ayuda con la vivienda.",
     "You can question anything here. Change any answer above and this page works itself out again. It never counts against you, and it never changes your options.": "Usted puede cuestionar todo lo que hay aquí. Cambie cualquier respuesta de arriba y esta página se calcula sola otra vez. Nunca cuenta en su contra, y nunca cambia sus opciones.",
     "Your answers stay on this device.\nThey are never saved.\nThey are never sent.\nClosing this page erases them.\nThis page loads nothing from other companies.\nThis page counts nothing.\nA page you print is your own copy.\nIt stays after this page is gone.": "Sus respuestas quedan en este aparato.\nNunca se guardan.\nNunca se envían.\nSi cierra esta página, se borran.\nEsta página no carga nada de otras empresas.\nEsta página no cuenta nada.\nUna página que usted imprime es su propia copia.\nQueda con usted cuando esta página se cierre.",
-    "Your answers stay on this device. They are never saved and they are never sent. Closing this page erases them. This page loads nothing from other companies. No page tracking, no session recording, no error reporting, and no counts. A page you print or save is your own copy, and it stays after this page is gone.": "Sus respuestas quedan en este aparato. Nunca se guardan y nunca se envían. Si cierra esta página, se borran. Esta página no carga nada de otras empresas. No hay rastreo de páginas, ni grabación de la sesión, ni reportes de errores, ni conteos. Una página que usted imprime o guarda es su propia copia, y queda con usted después de que esta página se cierre."
+    "Your answers stay on this device. They are never saved and they are never sent. Closing this page erases them. This page loads nothing from other companies. No page tracking, no session recording, no error reporting, and no counts. A page you print or save is your own copy, and it stays after this page is gone.": "Sus respuestas quedan en este aparato. Nunca se guardan y nunca se envían. Si cierra esta página, se borran. Esta página no carga nada de otras empresas. No hay rastreo de páginas, ni grabación de la sesión, ni reportes de errores, ni conteos. Una página que usted imprime o guarda es su propia copia, y queda con usted después de que esta página se cierre.",
+    "Show me how": "Muéstreme cómo",
+    "Back": "Atrás",
+    "Read to me": "Léamelo",
+    "Close": "Cerrar",
+    "Next step": "Paso siguiente",
+    "Done": "Listo",
+    "Look here": "Mire aquí",
+    "Step {0} of {1}": "Paso {0} de {1}",
+    "You answer one question at a time. Press the button to see how it works first. Nothing you see there is saved.": "Usted contesta una pregunta a la vez. Oprima el botón para ver primero cómo funciona. Nada de lo que vea ahí se guarda.",
+    "First, say who is answering. This example picks “I am answering for myself.”": "Diga quién va a dar las respuestas. En este ejemplo, es usted.",
+    "Then press Start.": "Después oprima Empezar.",
+    "You see one question at a time. Read it. Take as long as you need.": "Usted ve una pregunta a la vez. Léala. Tome todo el tiempo que necesite.",
+    "Are the words too hard? Press this for simpler words.": "¿Las palabras son muy difíciles? Oprima aquí para ver palabras más sencillas.",
+    "Pick one answer. This example picks “I prefer not to answer.” That is always okay. It is never counted as a “no.”": "Elija una respuesta. Este ejemplo elige “Prefiero no responder”. Eso siempre está bien. Nunca se cuenta como un “no”.",
+    "Press Continue for the next question. You can go back and change an answer.": "Oprima Continuar para ver la pregunta siguiente. Puede volver atrás y cambiar una respuesta.",
+    "At the end you get a page that explains what your answers mean. Press here later to see samples. The example is over. Nothing was saved.": "Al final recibe una página que explica qué significan sus respuestas. Oprima aquí después para ver ejemplos. Este ejemplo terminó. No se guardó nada."
   },
   "untranslated": []
 }

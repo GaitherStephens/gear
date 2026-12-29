@@ -1228,6 +1228,15 @@ footer.site a { display: inline-flex; align-items: center; min-height: 24px; }
 /* The door-and-arrow mark carries the same weight as the words: this button
    is found under pressure, so it must be recognisable before it is read. */
 .quickexit .radio__icon { color: inherit; }
+/* "Show me how" keeps a bar at the bottom of the screen. The way out sits on
+   top of that bar, never under it (--sm-h is the bar's height, show-me.js). */
+.secondary[data-show-me] { margin-bottom: 16px; }
+html.sm-on .quickexit { bottom: calc(var(--sm-h, 0px) + 12px); }
+html.sm-on :is(.flagfab, .backtop) { visibility: hidden; }
+/* The footer waits below the fold until the questions are drawn, so it does not
+   jump down the page. Only while the loading line is there, and only where
+   scripts can run, so the finished page measures the same (STD-51). */
+@media (scripting: enabled) { #app:has(#app-loading) { min-height: 100vh; } }
 .quickexit .radio__icon svg { width: 17px; height: 17px; }
 .quickexit:hover, .quickexit:focus-visible { border-color: var(--cyan); }
 /* ...and the dialog stops short of the button, so on a small phone the button

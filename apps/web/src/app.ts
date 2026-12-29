@@ -910,7 +910,8 @@ let navPos = ((): number => {
 /** Called by setScreen for every screen drawn. */
 function navRecord(key: string | null, changed: boolean): void {
   // The intro and the samples are never steps: there is nothing to go back to.
-  if (key === null || isSample) return;
+  // Nor is the worked example ("Show me how"): it is put away when it ends.
+  if (key === null || isSample || exampleOn) return;
   const step: NavStep = { key, render: renderCurrent };
   try {
     const here = navMarkOf(history.state);
@@ -1427,6 +1428,7 @@ function markChromeLanguage(lang: Lang): void {
 /** Apply a language to this document. Idempotent, and safe to call before any
     screen has been drawn. */
 function applyLang(next: Lang, redraw: boolean) {
+  if (next !== getLang()) window.ShowMe?.stop();
   const changed = setLang(next);
   docEl.lang = getLang();
   markChromeLanguage(getLang());
@@ -2023,6 +2025,10 @@ function showIntro(modeError = false, proxyFieldErrors: string[] = []) {
      englishEscape() for what it is and why it is not behind t(). */
   const escape = englishEscape();
   if (escape) c.append(escape);
+  const example = exampleButton();
+  if (example) {
+    c.append(el("p", "", t("You answer one question at a time. Press the button to see how it works first. Nothing you see there is saved.")), example);
+  }
   c.append(
     el("p", "", t("This is GEAR, the Gaither Entry Assessment Record. It is a beta, offered as it is. The questions are real. GEAR does not decide who gets housing. Your community decides that.")),
     /* THE NAME CHANGE NOTICE (v0.100.0). One quiet line for the pilot group who
@@ -2231,7 +2237,9 @@ function showIntro(modeError = false, proxyFieldErrors: string[] = []) {
     showQuestion();
     focusHeading();
   }));
-  c.append(button(t("New here? See four sample results first"), "secondary", () => { showSample(DEFAULT_PERSONA); }));
+  const samples = button(t("New here? See four sample results first"), "secondary", () => { showSample(DEFAULT_PERSONA); });
+  samples.id = "sample-link";
+  c.append(samples);
   const introHasError = modeError || proxyFieldErrors.length > 0;
   setScreen(t("Before you start"), introHasError, null, c);
   focusHeading();
@@ -2240,6 +2248,94 @@ function showIntro(modeError = false, proxyFieldErrors: string[] = []) {
     : proxyFieldErrors.length > 0
       ? t("There is a problem. Answer the two questions about how you know this person.")
       : t("Start of the assessment. Choose who is answering, then press Start."));
+}
+
+/* ---------------- "Show me how" ----------------
+   One worked example on the real screens, one step for each press (the network
+   standard, STD-53; the bar and the ring are apps/web/show-me.js). For somebody
+   who learns from being shown rather than from reading.
+
+   FOUR PROMISES IT KEEPS.
+   1. It records nothing. An answer is recorded by Continue, and Continue, like
+      every other control in the assessment, does nothing while the example is
+      open. No entry is added to the tab's history and neither count is sent.
+   2. LEAVE QUICKLY WORKS THE WHOLE TIME, both the button and the line on the
+      safety question. They are the only two controls that do.
+   3. The first screen comes back exactly as the person had it.
+   4. The one answer it picks is "I prefer not to answer", because the thing a
+      nervous reader most needs to see is that it is allowed. */
+interface ShowMeKit {
+  define(name: string, walk: unknown): void;
+  words(w: Record<string, string>): void;
+  stop(): void;
+}
+declare global { interface Window { ShowMe?: ShowMeKit } }
+let exampleOn = false;
+interface ExampleState {
+  nodes: ChildNode[]; radios: { input: HTMLInputElement; checked: boolean }[];
+  mode: AdministrationMode | null; render: () => void;
+}
+
+function exampleButton(): HTMLElement | null {
+  const kit = window.ShowMe;
+  if (!kit) return null; // the file did not load: no dead button
+  kit.words({
+    name: t("Show me how"), back: t("Back"), read: t("Read to me"), close: t("Close"),
+    next: t("Next step"), done: t("Done"), look: t("Look here"),
+    step: ti`Step ${"{i}"} of ${"{n}"}`
+  });
+  const first = (s: ExampleState): void => {
+    if (docEl.dataset.heatItem !== undefined) setScreen(t("Before you start"), false, null, ...(s.nodes as HTMLElement[]));
+    for (const r of s.radios) r.input.checked = r.input.id === "mode-input";
+  };
+  const question = (declined: boolean) => (): void => {
+    if (docEl.dataset.heatItem === undefined) { mode = "self_administered"; index = 0; showQuestion(); }
+    for (const i of Array.from(root.querySelectorAll<HTMLInputElement>('input[name="answer"]'))) {
+      i.checked = declined && i.value === ALT_DECLINED;
+    }
+  };
+  const label = (value: string): string => `#app .radio:has(input[value="${value}"])`;
+  kit.define("main", {
+    keep: ".quickexit",
+    begin: (): ExampleState => {
+      exampleOn = true;
+      root.addEventListener("click", holdStill, true);
+      root.addEventListener("submit", holdStill, true);
+      return {
+        nodes: Array.from(root.childNodes),
+        radios: Array.from(root.querySelectorAll<HTMLInputElement>("input[type=radio]"))
+          .map((input) => ({ input, checked: input.checked })),
+        mode, render: renderCurrent
+      };
+    },
+    steps: [
+      { at: label("self_administered"), act: first, say: t("First, say who is answering. This example picks “I am answering for myself.”") },
+      { at: "#app .primary", act: first, say: t("Then press Start.") },
+      { at: "#app form legend", act: question(false), say: t("You see one question at a time. Read it. Take as long as you need.") },
+      { at: `#${EASY_TOGGLE_ID}`, act: question(false), say: t("Are the words too hard? Press this for simpler words.") },
+      { at: label(ALT_DECLINED), act: question(true), say: t("Pick one answer. This example picks “I prefer not to answer.” That is always okay. It is never counted as a “no.”") },
+      { at: "#app form .primary", act: question(true), say: t("Press Continue for the next question. You can go back and change an answer.") },
+      { at: "#sample-link", act: first, say: t("At the end you get a page that explains what your answers mean. Press here later to see samples. The example is over. Nothing was saved.") }
+    ],
+    end: (s: ExampleState): void => {
+      root.removeEventListener("click", holdStill, true);
+      root.removeEventListener("submit", holdStill, true);
+      first(s);
+      for (const r of s.radios) r.input.checked = r.checked;
+      mode = s.mode; renderCurrent = s.render; captureScreenState = null;
+      exampleOn = false;
+    }
+  });
+  const b = button(t("Show me how"), "secondary", () => { /* show-me.js starts it */ });
+  b.dataset.showMe = "main";
+  return b;
+}
+/** While the example is open, the assessment's own controls do nothing. The
+    way out is the exception, always. */
+function holdStill(e: Event): void {
+  if (e.target instanceof Element && e.target.closest("[data-leave]")) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
 }
 
 /* ---------------- question rendering ---------------- */
@@ -2553,6 +2649,7 @@ function showQuestion(errors: FieldError[] = []) {
     const exitLine = el("p", "help noprint");
     const exitBtn = el("button", "linkbtn", t("Need to leave this page fast? “Leave quickly” erases everything.")) as HTMLButtonElement;
     exitBtn.type = "button";
+    exitBtn.dataset.leave = ""; // works during the worked example too
     exitBtn.addEventListener("click", () => quickExit());
     exitLine.append(exitBtn);
     fieldset.append(exitLine);
@@ -6568,7 +6665,8 @@ let lastEsc = 0;
 window.addEventListener("keydown", (e) => {
   if (e.key !== "Escape") return;
   const dismissable = document.getElementById("heattip")
-    || document.querySelector(".gd-flag-wrap:not([hidden])");
+    || document.querySelector(".gd-flag-wrap:not([hidden])")
+    || (exampleOn ? docEl : null);
   if (dismissable) { lastEsc = 0; return; }
   /* A confirmation is the third thing an Escape can have to close, and it is
      the only one this file closes itself: the tip and the feedback dialog own
