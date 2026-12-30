@@ -1,29 +1,36 @@
 /* Gaither site standard: the "Show me how" walk (pairs with show-me.js).
-   One look on every site, on purpose: the same thing in the same place. */
-.sm-start{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 18px;border:2px solid #01ccff;border-radius:999px;background:#0b1a24;color:#fff;font:600 1rem/1.25 "Inter Variable",Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none}
+   The same thing in the same place on every site, in that site's own look. This file has no look of its own:
+   a site maps its colors and shapes to --sm-* in its main stylesheet (on :root, so a theme switch carries along).
+     --sm-bg bar and button face    --sm-fg words         --sm-soft quiet words    --sm-line plain button edge
+     --sm-accent main button, ring  --sm-on words on it   --sm-page page background (the gap around the ring)
+     --sm-radius  --sm-bw edge width  --sm-weight  --sm-size  --sm-focus (only when the site's focus ring is not the accent)    The font is the page's own. */
+.sm-start{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 18px;border:var(--sm-bw,1px) solid var(--sm-accent,#01ccff);border-radius:var(--sm-radius,10px);background:var(--sm-bg,#0b1a24);color:var(--sm-fg,#fff);font-family:inherit;font-size:var(--sm-size,1rem);font-weight:var(--sm-weight,600);line-height:1.25;cursor:pointer;text-decoration:none}
 html:not(.sm-ready) .sm-start{visibility:hidden}
-.sm-start:hover{background:#12303f}
-.sm-start svg{width:19px;height:19px;flex:none;fill:none;stroke:#01ccff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sm-start:hover{background:color-mix(in srgb,var(--sm-accent,#01ccff) 12%,var(--sm-bg,#0b1a24))}
+.sm-start svg{width:19px;height:19px;flex:none;fill:none;stroke:var(--sm-accent,#01ccff);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sm-bar,.sm-bar *,.sm-ring,.sm-ring *{box-sizing:border-box}
-.sm-bar{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;gap:14px 28px;flex-wrap:wrap;padding:14px max(16px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:#0b1a24;color:#fff;border-top:4px solid #01ccff;font-family:"Inter Variable",Inter,system-ui,sans-serif;text-align:left}
-.sm-bar[hidden],.sm-ring[hidden],.sm-btn[hidden]{display:none!important}
+/* two quick presses on Next step are two presses, never a double-tap zoom (iPhone, 2026-12-30) */
+.sm-start,.sm-bar,.sm-bar *{touch-action:manipulation}
+.sm-bar{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;gap:14px 28px;flex-wrap:wrap;padding:14px max(16px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:var(--sm-bg,#0b1a24);color:var(--sm-fg,#fff);border-top:3px solid var(--sm-accent,#01ccff);box-shadow:0 -6px 24px rgba(0,0,0,.16);text-align:left}
+.sm-bar[hidden],.sm-ring[hidden],.sm-btn[hidden],.sm-tag[hidden]{display:none!important}
 .sm-words{flex:1 1 420px;max-width:720px;min-width:0}
 .sm-bar p{margin:0;color:inherit;max-width:none}
-.sm-count{font-size:0.875rem;font-weight:600;line-height:1.4;color:#8be4ff!important;letter-spacing:0}
+.sm-count{font-size:0.875rem;font-weight:600;line-height:1.4;color:var(--sm-soft,#8be4ff)!important;letter-spacing:0}
 .sm-say{font-size:1.25rem;line-height:1.4;font-weight:500;outline:none;box-shadow:none!important}
 .sm-row{display:flex;flex-wrap:wrap;gap:10px}
-.sm-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;margin:0;padding:8px 16px;border:2px solid #6f8794;border-radius:10px;background:transparent;color:#fff;font:600 1rem/1.2 "Inter Variable",Inter,system-ui,sans-serif;cursor:pointer;text-transform:none;letter-spacing:0;box-shadow:none}
-.sm-btn:hover{background:#1b3442}
+.sm-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;margin:0;padding:8px 16px;border:var(--sm-bw,1px) solid var(--sm-line,#6f8794);border-radius:var(--sm-radius,10px);background:transparent;color:var(--sm-fg,#fff);font-family:inherit;font-size:1rem;font-weight:var(--sm-weight,600);line-height:1.2;cursor:pointer;text-transform:none;letter-spacing:0;box-shadow:none}
+.sm-btn:hover{border-color:var(--sm-accent,#01ccff);background:color-mix(in srgb,var(--sm-accent,#01ccff) 12%,var(--sm-bg,#0b1a24))}
 .sm-btn svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.sm-btn.sm-next{background:#01ccff;border-color:#01ccff;color:#06222d;min-width:142px;flex-direction:row-reverse}
-.sm-btn.sm-next:hover{background:#6fe1ff}
+.sm-btn.sm-next{background:var(--sm-accent,#01ccff);border-color:var(--sm-accent,#01ccff);color:var(--sm-on,#06222d);min-width:142px;flex-direction:row-reverse}
+.sm-btn.sm-next:hover{background:var(--sm-accent,#01ccff);filter:brightness(1.07)}
 .sm-btn:disabled{opacity:.6;cursor:default}
-.sm-btn:focus-visible,.sm-start:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
-.sm-ring{position:fixed;left:0;top:0;z-index:2147482999;pointer-events:none;border:4px solid #ff8a1f;border-radius:10px;box-shadow:0 0 0 2px #fff,inset 0 0 0 2px #fff}
-.sm-tag{position:absolute;left:-4px;bottom:calc(100% + 4px);padding:3px 10px;border-radius:7px;background:#ff8a1f;color:#1c0d00;font:700 0.875rem/1.35 "Inter Variable",Inter,system-ui,sans-serif;white-space:nowrap}
-.sm-ring.sm-in .sm-tag{bottom:auto;top:0;left:0;border-radius:4px 0 7px 0}
+.sm-btn:focus-visible,.sm-start:focus-visible{outline:3px solid var(--sm-focus,var(--sm-accent,#01ccff));outline-offset:2px}
+.sm-ring{position:fixed;left:0;top:0;z-index:2147482999;pointer-events:none;border:4px solid var(--sm-accent,#01ccff);border-radius:var(--sm-radius,10px);box-shadow:0 0 0 2px var(--sm-page,#fff),inset 0 0 0 2px var(--sm-page,#fff)}
+.sm-tag{position:absolute;left:-4px;bottom:calc(100% + 4px);padding:3px 10px;border-radius:min(7px,var(--sm-radius,7px));background:var(--sm-accent,#01ccff);color:var(--sm-on,#06222d);font-size:0.875rem;font-weight:700;line-height:1.35;white-space:nowrap}
+.sm-ring.sm-in .sm-tag{bottom:auto;top:0;left:0;border-radius:0 0 min(7px,var(--sm-radius,7px)) 0}
 .sm-ring.sm-end:not(.sm-in) .sm-tag{left:auto;right:-4px}
-.sm-ring.sm-end.sm-in .sm-tag{left:auto;right:0;border-radius:0 4px 0 7px}
+.sm-ring.sm-under .sm-tag{bottom:auto;top:calc(100% + 4px)}
+.sm-ring.sm-end.sm-in .sm-tag{left:auto;right:0;border-radius:0 0 0 min(7px,var(--sm-radius,7px))}
 html.sm-on body{padding-bottom:var(--sm-h,0px)!important}
 html.sm-on :is(.gd-flag-fab,.gd-totop,.rocky-chat,.ai-fab){visibility:hidden!important}
 @media (max-width:640px){.sm-bar{gap:10px;padding-top:10px}.sm-words{flex-basis:100%;max-height:27vh;overflow-y:auto}.sm-say{font-size:1.125rem}.sm-row{width:100%;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.sm-btn{padding:6px 8px;font-size:0.9375rem;grid-column:span 2;min-height:44px}.sm-btn.sm-next{grid-column:1/-1;min-height:48px}}

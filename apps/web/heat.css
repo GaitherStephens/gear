@@ -1997,3 +1997,6 @@ html[data-services-off~="visits"] span[data-shown-when-off~="visits"],
 html[data-services-off~="speed"] span[data-shown-when-off~="speed"],
 html[data-services-off~="errorReporting"] span[data-shown-when-off~="errorReporting"],
 html[data-services-off~="analytics"] span[data-shown-when-off~="analytics"] { display: inline; }
+
+/* "Show me how" wears this site's own look (D-257): show-me.css reads these. */
+:root { --sm-bg: var(--card-bg); --sm-fg: var(--fg); --sm-soft: var(--muted); --sm-line: var(--line-strong); --sm-accent: var(--cyan); --sm-on: var(--btn-ink); --sm-page: var(--bg); --sm-radius: 10px; --sm-bw: 1px; --sm-weight: 600; }

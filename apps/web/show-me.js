@@ -72,7 +72,7 @@
     if (!run) return;
     var t = run.target && doc.contains(run.target) ? run.target : (run.target = find(run.step.at));
     if (!seen(t)) { ring.hidden = true; return; }
-    var r = t.getBoundingClientRect(), pad = 4;
+    var r = t.getBoundingClientRect(), pad = 6;   // the border and its gap: nothing of the part is covered
     var x = Math.max(3, r.left - pad), y = r.top - pad;
     var w = Math.min(innerWidth - 3, r.right + pad) - x;
     var floor = bar.box.getBoundingClientRect().top - 4;
@@ -80,8 +80,35 @@
     ring.hidden = h < 8 || w < 8; if (ring.hidden) return;
     ring.style.transform = "translate(" + Math.round(x) + "px," + Math.round(y) + "px)";
     ring.style.width = Math.round(w) + "px"; ring.style.height = Math.round(h) + "px";
-    ring.classList.toggle("sm-in", y < 30);   // no room above: the words sit inside the ring
-    ring.classList.toggle("sm-end", /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName));   // a field's name sits above its left end: keep off it
+    var s = run.spot || "";
+    ring.classList.toggle("sm-under", /under/.test(s));
+    ring.classList.toggle("sm-end", /end/.test(s));
+    ring.classList.toggle("sm-in", /in/.test(s) || (!/under/.test(s) && y < 30));   // no room above: the words sit inside the ring
+    ring.firstChild.hidden = s === "none";
+  }
+
+  // "Look here" goes where it covers nothing: above the ring, below it, then inside it. With no free spot it stays away:
+  // the ring already shows the place. Chosen once a step, so it never hops.
+  function covers(r) {
+    if (r.left < 0 || r.top < 0 || r.right > innerWidth || r.bottom > bar.box.getBoundingClientRect().top) return true;
+    for (var i = 0; i <= 12; i++) for (var j = 0; j <= 4; j++) {
+      var x = r.left + 1 + (r.width - 2) * i / 12, y = r.top + 1 + (r.height - 2) * j / 4, all = doc.elementsFromPoint(x, y);
+      for (var k = 0; k < all.length; k++) {
+        var e = all[k], box = e.getBoundingClientRect();
+        if (/^(INPUT|SELECT|TEXTAREA|BUTTON|IMG)$/.test(e.tagName) || (/^svg$/i.test(e.tagName) && box.width < 60)) return true;
+        for (var c = e.firstChild; c; c = c.nextSibling) if (c.nodeType === 3 && c.data.trim()) {
+          var g = doc.createRange(); g.selectNodeContents(c);
+          var q = g.getClientRects(); for (var m = 0; m < q.length; m++) if (x >= q[m].left && x <= q[m].right && y >= q[m].top && y <= q[m].bottom) return true;
+        }
+        if (/^(rgb\(|rgba\(.*, 1\))/.test(getComputedStyle(e).backgroundColor)) break;   // solid: nothing behind it shows
+      }
+    }
+    return false;
+  }
+  function choose() {
+    var t = run.target, field = t && /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName), all = field ? ["end", "", "under end", "under"] : ["", "end", "under", "under end", "in", "in end"];
+    for (var i = 0; i < all.length; i++) { run.spot = all[i]; place(); if (ring.hidden) { run.spot = null; return; } if (!covers(ring.firstChild.getBoundingClientRect())) return; }
+    run.spot = "none"; place();
   }
 
   // The lowest line a step may use: the top of the bar, or of the control the walk keeps in reach.
@@ -105,7 +132,7 @@
     bar.say.textContent = typeof s.say === "function" ? s.say(run.state) : s.say;
     bar.back.hidden = run.i === 0; label(bar.next, run.i + 1 === n ? W.done : W.next);
     bar.next.disabled = false; bar.box.removeAttribute("aria-busy");
-    room(); reveal(run.target); place(); hush();
+    room(); reveal(run.target); choose(); hush();
     bar.say.focus({ preventScroll: true });
   }
 
@@ -147,8 +174,9 @@
     if (b) { e.preventDefault(); start(b.getAttribute("data-show-me"), b); }
   });
   doc.addEventListener("keydown", function (e) { if (run && e.key === "Escape") { e.stopPropagation(); finish(false); } }, true);
-  window.addEventListener("scroll", place, { passive: true, capture: true });
-  window.addEventListener("resize", function () { room(); place(); });
+  // a turned phone, or a part that was off the screen when the step began: pick the spot again
+  window.addEventListener("scroll", function () { if (run && run.spot === null && run.target) choose(); else place(); }, { passive: true, capture: true });
+  window.addEventListener("resize", function () { room(); if (run && run.target) choose(); else place(); });
   window.addEventListener("pagehide", hush);
   try { if (synth) { synth.getVoices(); synth.addEventListener("voiceschanged", checkVoices); } } catch (e) { /* no voice */ }
 
